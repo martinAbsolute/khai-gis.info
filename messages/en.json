@@ -19,7 +19,8 @@
     "close": "Close",
     "previous": "Previous",
     "next": "Next",
-    "openPhoto": "Open photo"
+    "openPhoto": "Open photo",
+    "backToTop": "Back to top"
   },
   "Nav": {
     "home": "Home",
@@ -46,14 +47,14 @@
   },
   "Footer": {
     "ctaTitle": "Want to study with us?",
-    "ctaText": "Leave your phone number and we will call you to talk about admission.",
     "phoneLabel": "Phone number",
     "phonePlaceholder": "+380 __ ___ __ __",
     "submit": "Call me back",
     "navigate": "Navigate",
     "contacts": "Contact",
     "rights": "All rights reserved.",
-    "developers": "Developers"
+    "developers": "Developers",
+    "ctaNote": "And we will contact you"
   },
   "Forms": {
     "notConnectedTitle": "This form is not connected yet",
@@ -63,13 +64,9 @@
     "invalidEmail": "Enter a valid email address"
   },
   "Home": {
-    "heroEyebrow": "KhAI · Faculty of Rocket and Space Technology",
     "heroTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
-    "admissionsBadge": "Admissions 2026",
     "admissionsText": "Apply to Geodesy and Land Management (G18) and Space Monitoring of the Earth (E4)",
     "admissionsCta": "How to apply",
-    "latestNews": "Latest news",
-    "allNews": "All news",
     "stats": {
       "disciplines": "disciplines",
       "years": "years of work",
@@ -78,7 +75,6 @@
       "graduates": "graduates"
     },
     "programs": {
-      "eyebrow": "Study",
       "title": "Education programs",
       "description": "The department offers two bachelor's programs with the option to continue to master's and PhD studies.",
       "geodesyTitle": "Geodesy and Land Management",
@@ -90,14 +86,12 @@
       "learnMore": "How to apply"
     },
     "team": {
-      "eyebrow": "People",
       "title": "Faculty",
       "description": "The department brings together highly qualified specialists: professors, doctors of sciences and PhDs.",
       "previous": "Previous",
       "next": "Next"
     },
     "about": {
-      "eyebrow": "About us",
       "title": "About the department",
       "tabDepartment": "Department 407",
       "tabHistory": "History",
@@ -111,12 +105,10 @@
       "imageAlt3": "Geodesy and navigation systems"
     },
     "partners": {
-      "eyebrow": "Collaboration",
       "title": "Our partners",
       "description": "The department works with Ukrainian and international companies on student internships, graduate employment and research."
     },
     "employment": {
-      "eyebrow": "Careers",
       "title": "Career paths",
       "geodeticTitle": "Geodetic survey companies",
       "geodeticText": "Surveyors, process engineers",

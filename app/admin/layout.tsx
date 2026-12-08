@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import { Onest, Unbounded } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
-
-const onest = Onest({ subsets: ["latin", "cyrillic"], variable: "--font-onest", display: "swap" });
-const unbounded = Unbounded({ subsets: ["latin", "cyrillic"], variable: "--font-unbounded", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Редакторам · ХАІ ГІС", template: "%s · Редакторам · ХАІ ГІС" },
@@ -14,7 +10,7 @@ export const metadata: Metadata = {
 /** Editors' area. Not localized, never indexed (see also the X-Robots-Tag header in next.config.ts). */
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="uk" className={cn(onest.variable, unbounded.variable)}>
+    <html lang="uk" className={fontVariables}>
       <body className="min-h-dvh bg-muted">{children}</body>
     </html>
   );

@@ -46,11 +46,11 @@ export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-da
       </header>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-10 px-4 py-12 text-center">
-        <h1 className="font-heading text-5xl font-bold tracking-tight sm:text-7xl">{t("title")}</h1>
+        <h1 className="font-heading text-5xl font-black tracking-tight uppercase sm:text-7xl">{t("title")}</h1>
         <Countdown />
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-white/80 ring-1 ring-white/20 transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex items-center gap-2 rounded-sm px-4 py-2 text-xs font-bold tracking-wider text-white/80 uppercase ring-1 ring-white/20 transition-colors hover:bg-white/10 hover:text-white"
         >
           <ArrowLeftIcon className="size-4" aria-hidden="true" />
           {t("back")}

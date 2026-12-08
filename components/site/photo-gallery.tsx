@@ -31,7 +31,7 @@ export function PhotoGallery({ photos, className }: { photos: Photo[]; className
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-muted ring-1 ring-border focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="group relative block aspect-[4/3] w-full overflow-hidden bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               aria-label={`${t("openPhoto")}: ${photo.alt}`}
             >
               <Image
@@ -57,7 +57,7 @@ export function PhotoGallery({ photos, className }: { photos: Photo[]; className
         >
           <DialogTitle className="sr-only">{current?.alt}</DialogTitle>
           {current ? (
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg">
+            <div className="relative aspect-[3/2] w-full overflow-hidden">
               <Image src={current.src} alt={current.alt} fill sizes="64rem" className="object-contain" />
             </div>
           ) : null}

@@ -95,7 +95,7 @@ export function ContactForm() {
           />
           {errors.message ? <FieldError>{errors.message}</FieldError> : null}
         </Field>
-        <Button type="submit" className="h-11 self-start rounded-xl px-6 text-base font-semibold">
+        <Button type="submit" className="h-11 self-start px-8 text-sm font-bold tracking-wider uppercase">
           <SendIcon aria-hidden="true" />
           {t("send")}
         </Button>

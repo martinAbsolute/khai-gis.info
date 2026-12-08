@@ -40,7 +40,7 @@ export function LoginForm() {
             <AlertDescription>Вхід ще не підключено. Адмін-панель зʼявиться найближчим часом.</AlertDescription>
           </Alert>
         ) : null}
-        <Button type="submit" className="h-11 w-full rounded-xl text-base font-semibold">
+        <Button type="submit" className="h-11 w-full text-sm font-bold tracking-wider uppercase">
           <LogInIcon aria-hidden="true" />
           Увійти
         </Button>

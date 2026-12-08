@@ -58,3 +58,12 @@ with `hooks/use-mobile.ts`, `hooks/use-highlighted-code.ts` and
   prefix is handled for you.
 - `/admin` is the editors' area: its own root layout, not localized, never
   indexed. News, gallery and museum data will come from Convex.
+
+### Design language
+
+The look follows the old khai-gis.info (Bootstrap theme, Proxima Nova):
+uppercase Montserrat Black section titles in `text-brand-blue` under a short
+green `.title-bar` (use `SectionHeading` / `PageHeader`), grey body copy,
+green (`brand` / `primary`) accents, crimson inline links (`.prose-copy a`),
+square corners, and a dark `ink` footer. Keep new pages in that language
+rather than adding rounded cards or new accent colours.

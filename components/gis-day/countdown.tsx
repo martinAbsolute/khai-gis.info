@@ -79,7 +79,7 @@ export function Countdown() {
               />
             </svg>
             <div className="text-center">
-              <span className="block font-heading text-4xl font-semibold tabular-nums">
+              <span className="block font-heading text-4xl font-black tabular-nums">
                 {now ? String(part.value).padStart(part.key === "days" ? 1 : 2, "0") : "–"}
               </span>
               <span className="text-xs tracking-wider text-white/70 uppercase">{part.label}</span>

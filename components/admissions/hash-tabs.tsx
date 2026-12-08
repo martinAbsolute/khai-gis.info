@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export type HashTab = { value: string; label: string; icon: ReactNode; content: ReactNode };
 
 /**
- * Vertical tabs on desktop, scrollable pills on mobile. The active tab is
+ * A stack of icon tabs (beside the content on desktop, above it on mobile). The active tab is
  * mirrored in the URL hash (/admissions#master) so tabs can be linked to.
  * All panels stay in the HTML for search engines.
  */
@@ -33,16 +33,16 @@ export function HashTabs({ tabs, label }: { tabs: HashTab[]; label: string }) {
       orientation="vertical"
       className="flex-col gap-8 lg:flex-row lg:gap-12"
     >
-      <div className="-mx-4 overflow-x-auto px-4 lg:sticky lg:top-24 lg:mx-0 lg:w-64 lg:shrink-0 lg:self-start lg:overflow-visible lg:px-0">
+      <div className="lg:sticky lg:top-28 lg:w-64 lg:shrink-0 lg:self-start">
         <TabsList
           aria-label={label}
-          className="h-auto! w-max flex-row gap-1 rounded-2xl bg-muted p-1.5 lg:w-full lg:flex-col"
+          className="h-auto! w-full flex-col gap-0 rounded-none bg-transparent p-0"
         >
           {tabs.map(({ value: v, label: l, icon }) => (
             <TabsTrigger
               key={v}
               value={v}
-              className="h-11 justify-start gap-3 rounded-xl px-4 text-sm data-active:bg-background data-active:text-primary data-active:shadow-sm lg:w-full"
+              className="h-auto justify-start gap-4 rounded-none border border-border bg-background px-4 py-3 text-left text-xs font-semibold tracking-wider whitespace-normal text-foreground/70 uppercase not-first:border-t-0 hover:text-primary data-active:bg-secondary data-active:text-primary data-active:shadow-none w-full max-lg:py-2 max-lg:[&_img]:size-10"
             >
               {icon}
               {l}

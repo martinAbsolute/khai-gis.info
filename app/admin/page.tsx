@@ -14,9 +14,9 @@ export default function AdminLoginPage() {
         <Link href="/" className="rounded-md">
           <Logo alt="ХАІ ГІС — на головну" className="h-14" eager />
         </Link>
-        <div className="w-full rounded-3xl bg-background p-8 shadow-xl shadow-ink/5 ring-1 ring-border">
+        <div className="w-full border-t-4 border-brand bg-background p-8 shadow-xl shadow-black/5">
           <div className="mb-6 flex flex-col gap-1.5 text-center">
-            <h1 className="font-heading text-xl font-semibold">Вхід для редакторів</h1>
+            <h1 className="font-heading text-xl font-black text-brand-blue uppercase">Вхід для редакторів</h1>
             <p className="text-sm text-muted-foreground">Керування новинами, галереєю та музеєм</p>
           </div>
           <LoginForm />

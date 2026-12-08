@@ -5,21 +5,8 @@ export function Container({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)} {...props} />;
 }
 
-/** Small uppercase label above a heading, in brand green. */
-export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-primary uppercase before:h-px before:w-6 before:bg-current",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
+/** The old site's section title: green bar, uppercase blue title, grey description. */
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "center",
@@ -27,7 +14,6 @@ export function SectionHeading({
   className,
   as: Heading = "h2",
 }: {
-  eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   align?: "center" | "start";
@@ -38,48 +24,39 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex max-w-3xl flex-col gap-3",
+        "flex max-w-3xl flex-col gap-5",
         align === "center" ? "mx-auto items-center text-center" : "items-start",
         className,
       )}
     >
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-      <Heading id={id} className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+      <span aria-hidden="true" className="title-bar" />
+      <Heading
+        id={id}
+        className="font-heading text-[min(2.25rem,calc((100vw-2rem)/12))] leading-[1.05] font-black tracking-tight text-brand-blue uppercase sm:text-[2.6rem]"
+      >
         {title}
       </Heading>
       {description ? (
-        <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{description}</p>
       ) : null}
     </div>
   );
 }
 
-/** Title band at the top of inner pages. */
+/** Title at the top of inner pages, centred like the old site (no band). */
 export function PageHeader({
   title,
   description,
-  eyebrow,
   children,
 }: {
   title: ReactNode;
   description?: ReactNode;
-  eyebrow?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden border-b bg-muted/60">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-border)_1px,transparent_0)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      />
-      <Container className="relative py-12 sm:py-16">
-        <div className="flex max-w-3xl flex-col gap-3">
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-          {description ? <p className="text-lg leading-relaxed text-muted-foreground">{description}</p> : null}
-          {children}
-        </div>
-      </Container>
-    </div>
+    <Container className="pt-14 pb-4 sm:pt-20">
+      <SectionHeading as="h1" title={title} description={description} />
+      {children ? <div className="mx-auto mt-4 max-w-2xl text-center">{children}</div> : null}
+    </Container>
   );
 }

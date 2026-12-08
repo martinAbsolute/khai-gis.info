@@ -19,7 +19,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
       aria-label={t("switchTo")}
       title={t("switchTo")}
       className={cn(
-        "inline-flex h-9 min-w-11 items-center justify-center rounded-full border border-current/25 px-3 text-xs font-semibold tracking-wider uppercase transition-colors hover:border-current/60",
+        "inline-flex h-9 min-w-11 items-center justify-center rounded-sm border border-current/25 px-3 text-xs font-semibold tracking-wider uppercase transition-colors hover:border-current/60",
         className,
       )}
     >

@@ -6,10 +6,11 @@
 
 @theme inline {
   --font-sans: var(--font-onest);
-  --font-heading: var(--font-unbounded);
+  --font-heading: var(--font-montserrat);
 
   --color-brand: var(--brand);
   --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
 
@@ -54,50 +55,53 @@
 }
 
 /*
- * KhAI GIS palette. Light only.
- * - brand:       logo green (#4caf50), for decoration and accents on dark surfaces
- * - primary:     a deeper green that passes WCAG AA with white text (buttons, links)
- * - brand-blue:  logo blue (#439ac4)
- * - ink:         deep navy used for the hero overlay and footer
+ * KhAI GIS palette, taken from the old site. Light only.
+ * - brand:       #4caf50, the logo green: bars, icons, numbers on dark
+ * - primary:     a deeper green that passes WCAG AA with white text
+ * - brand-blue:  #449bc1, uppercase section titles (large text only)
+ * - brand-red:   the old crimson for inline links, darkened a touch for AA
+ * - ink:         #222, footer and dark bands
+ * Neutral greys, square-ish corners.
  */
 :root {
-  --brand: oklch(0.67 0.16 145);
-  --brand-blue: oklch(0.64 0.1 236);
-  --ink: oklch(0.2 0.035 250);
-  --ink-foreground: oklch(0.97 0.005 250);
+  --brand: #4caf50;
+  --brand-blue: #449bc1;
+  --brand-red: #e0023b;
+  --ink: #222222;
+  --ink-foreground: #f2f2f2;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.21 0.025 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.025 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.025 250);
-  --primary: oklch(0.5 0.14 148);
-  --primary-foreground: oklch(0.99 0.01 148);
-  --secondary: oklch(0.965 0.025 150);
-  --secondary-foreground: oklch(0.32 0.08 150);
-  --muted: oklch(0.972 0.006 240);
-  --muted-foreground: oklch(0.48 0.025 250);
-  --accent: oklch(0.955 0.03 150);
-  --accent-foreground: oklch(0.3 0.08 150);
+  --background: #ffffff;
+  --foreground: #222222;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --primary: #2e8532;
+  --primary-foreground: #ffffff;
+  --secondary: #eef7ee;
+  --secondary-foreground: #1f5e22;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --accent: #eef7ee;
+  --accent-foreground: #1f5e22;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.01 240);
-  --input: oklch(0.88 0.012 240);
-  --ring: oklch(0.6 0.14 148);
-  --chart-1: oklch(0.67 0.16 145);
-  --chart-2: oklch(0.64 0.1 236);
-  --chart-3: oklch(0.5 0.14 148);
-  --chart-4: oklch(0.45 0.09 236);
-  --chart-5: oklch(0.8 0.1 145);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.985 0.003 240);
-  --sidebar-foreground: oklch(0.21 0.025 250);
-  --sidebar-primary: oklch(0.5 0.14 148);
-  --sidebar-primary-foreground: oklch(0.99 0.01 148);
-  --sidebar-accent: oklch(0.955 0.03 150);
-  --sidebar-accent-foreground: oklch(0.3 0.08 150);
-  --sidebar-border: oklch(0.91 0.01 240);
-  --sidebar-ring: oklch(0.6 0.14 148);
+  --border: #e3e3e3;
+  --input: #d6d6d6;
+  --ring: #4caf50;
+  --chart-1: #4caf50;
+  --chart-2: #449bc1;
+  --chart-3: #2e8532;
+  --chart-4: #2c6f8f;
+  --chart-5: #a5d6a7;
+  --radius: 0.25rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #222222;
+  --sidebar-primary: #2e8532;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef7ee;
+  --sidebar-accent-foreground: #1f5e22;
+  --sidebar-border: #e3e3e3;
+  --sidebar-ring: #4caf50;
 }
 
 @layer base {
@@ -142,9 +146,16 @@
   .prose-copy {
     @apply max-w-[68ch] space-y-4 text-base leading-relaxed text-muted-foreground;
   }
-  .prose-copy a,
+  /* Inline links in running text: the old site's crimson. */
+  .prose-copy a {
+    @apply text-brand-red underline-offset-4 hover:underline;
+  }
   .link {
     @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary;
+  }
+  /* Short green bar that sits above section titles. */
+  .title-bar {
+    @apply block h-1 w-10 bg-brand;
   }
   .prose-copy ul {
     @apply list-none space-y-2 pl-0;

@@ -52,19 +52,22 @@ export function SiteHeader() {
 
   const transparent = overHero && !scrolled;
 
+  // Old-site nav: small uppercase labels, green carets, a solid green box
+  // for the current page.
   const triggerClass = cn(
     navigationMenuTriggerStyle(),
-    "bg-transparent",
+    "h-9 rounded-sm bg-transparent px-3 text-[0.8rem] font-medium tracking-wide uppercase",
+    "hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent [&_svg]:size-3.5 [&_svg]:text-brand",
     transparent
-      ? "text-white/90 hover:bg-white/10 hover:text-white focus:bg-white/10 data-popup-open:bg-white/10"
-      : "text-foreground/80 hover:text-foreground",
+      ? "text-white hover:text-brand data-popup-open:text-brand"
+      : "text-foreground/75 hover:text-primary data-popup-open:text-primary",
   );
 
   const linkClass = (active: boolean) =>
     cn(
       triggerClass,
       active &&
-        (transparent ? "text-white" : "text-primary hover:text-primary"),
+        "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary data-active:bg-primary data-active:hover:bg-primary data-active:focus:bg-primary",
     );
 
   return (
@@ -73,16 +76,16 @@ export function SiteHeader() {
         "sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300",
         transparent
           ? "border-b border-transparent bg-transparent text-white"
-          : "border-b border-border/70 bg-background/90 text-foreground shadow-[0_1px_12px_-6px_rgb(0_0_0/0.12)] backdrop-blur-md",
+          : "border-b border-border bg-background/95 text-foreground shadow-[0_2px_10px_-4px_rgb(0_0_0/0.12)] backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0 rounded-md" aria-label={t("home")}>
-          <Logo inverted={transparent} eager alt={tc("department")} className="h-11" />
+          <Logo inverted={transparent} eager alt={tc("department")} className="h-12" />
         </Link>
 
         <NavigationMenu aria-label={t("mainNav")} className="ml-auto hidden xl:flex" align="center">
-          <NavigationMenuList className="gap-0.5">
+          <NavigationMenuList className="gap-1">
             {primaryLinks.map((link) => (
               <NavigationMenuItem key={link.key}>
                 <NavigationMenuLink
@@ -142,7 +145,10 @@ export function SiteHeader() {
         </NavigationMenu>
 
         <div className="ml-auto flex items-center gap-2 xl:ml-2">
-          <SocialLinks className="hidden 2xl:flex" />
+          <SocialLinks
+            className="hidden xl:flex"
+            itemClassName={transparent ? "text-white hover:text-brand" : "text-foreground/60 hover:text-primary"}
+          />
           <LanguageSwitch />
           <MobileMenu pathname={pathname} />
         </div>
@@ -164,8 +170,8 @@ function MobileMenu({ pathname }: { pathname: string }) {
         render={<Link href={link.href} />}
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
         className={cn(
-          "flex min-h-11 items-center rounded-lg px-3 text-base font-medium transition-colors hover:bg-muted",
-          isActive(pathname, link.href) && "bg-secondary text-secondary-foreground",
+          "flex min-h-11 items-center rounded-sm px-3 text-base font-medium transition-colors hover:bg-muted",
+          isActive(pathname, link.href) && "bg-primary text-primary-foreground hover:bg-primary",
         )}
       >
         {t(link.key)}
@@ -211,7 +217,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
                     href={project.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-muted"
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-muted"
                   >
                     {project.title[locale]}
                     <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

@@ -1,0 +1,47 @@
+import type { Locale } from "@/i18n/routing";
+
+/** A string in every site language. Structured content keeps both side by side. */
+export type Localized = Record<Locale, string>;
+
+export function pick(value: Localized, locale: Locale): string {
+  return value[locale];
+}
+
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://khai-gis.info"
+).replace(/\/$/, "");
+
+export const social = {
+  instagram: { href: "https://www.instagram.com/khaigis/", handle: "@khaigis" },
+  facebook: { href: "https://www.facebook.com/gisKHAI/" },
+  youtube: { href: "https://www.youtube.com/channel/UCgfZNxNYJhfUOsF13orovWQ/featured" },
+} as const;
+
+export const contact = {
+  phones: [
+    { display: "+380 (96) 727 53 77", tel: "+380967275377", messengers: true },
+    { display: "+380 (68) 605 67 88", tel: "+380686056788", messengers: false },
+  ],
+  /** Educational and laboratory building of KhAI, 17 Chkalova St. */
+  coordinates: { lat: 50.0434059, lng: 36.289739 },
+  street: { uk: "вул. Чкалова, 17", en: "17 Chkalova St." } satisfies Localized,
+  city: { uk: "Харків", en: "Kharkiv" } satisfies Localized,
+  postalCode: "61070",
+} as const;
+
+export const studentProjects: Array<{ href: string; title: Localized }> = [
+  {
+    href: "https://heisdejavu.github.io/Kahovske_resoir_geo/index.html",
+    title: {
+      uk: "Геопортал моніторингу самозаліснених ділянок",
+      en: "Self-forested areas monitoring geoportal",
+    },
+  },
+  {
+    href: "https://denissh02.github.io/Diploma_Saul-Hoze/",
+    title: {
+      uk: "Геопортал моніторингу лісовтрат Харківської області",
+      en: "Kharkiv region forest loss monitoring geoportal",
+    },
+  },
+];

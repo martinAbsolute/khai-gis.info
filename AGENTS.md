@@ -29,3 +29,32 @@ Convex agent skills for common tasks can be installed by running
 `npx convex ai-files install`.
 
 <!-- convex-ai-end -->
+
+## Project conventions
+
+### Vendored UI components — change as little as possible
+
+`components/ui/**` is the full shadcn/ui set (style `base-nova`, built on
+[Base UI](https://base-ui.com), installed with `shadcn add --all`), together
+with `hooks/use-mobile.ts`, `hooks/use-highlighted-code.ts` and
+`lib/highlighter.tsx`. Treat these files as **vendored**:
+
+- Don't restyle or refactor them. Style at the call site with `className`, or
+  wrap them in a component under `components/site/` or a feature folder.
+- Change the look globally through the theme tokens in `app/globals.css`,
+  not by editing component files.
+- If a change is unavoidable (a real bug, an accessibility fix), keep it small
+  and add a `// local change:` comment so it survives an update with
+  `pnpm dlx shadcn@latest add <name> --overwrite` (diff before overwriting).
+- They are excluded from ESLint on purpose (see `eslint.config.mjs`).
+
+### Content and i18n
+
+- Ukrainian is the default locale at unprefixed URLs; English lives under `/en`
+  (next-intl, `localePrefix: "as-needed"`, see `i18n/routing.ts` and `proxy.ts`).
+- UI strings live in `messages/{uk,en}.json`. Page content lives in
+  `lib/content/*.ts` as `{ uk, en }` pairs. Add both languages together.
+- Link with `Link` from `@/i18n/navigation`, not `next/link`, so the locale
+  prefix is handled for you.
+- `/admin` is the editors' area: its own root layout, not localized, never
+  indexed. News, gallery and museum data will come from Convex.

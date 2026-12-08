@@ -1,0 +1,247 @@
+{
+  "Metadata": {
+    "siteName": "KhAI GIS · Department 407",
+    "titleTemplate": "%s | KhAI GIS",
+    "homeTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth | KhAI",
+    "description": "Department 407 of the National Aerospace University “Kharkiv Aviation Institute”: geographic information systems, geodesy and land management, space monitoring of the Earth. Bachelor's, master's and PhD programs.",
+    "keywords": "KhAI Department 407, geographic information systems, GIS, space monitoring of the Earth, geodesy and land management, remote sensing, Kharkiv, admissions"
+  },
+  "Common": {
+    "department": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
+    "departmentShort": "Department 407",
+    "university": "National Aerospace University “Kharkiv Aviation Institute”",
+    "faculty": "Faculty of Rocket and Space Technology",
+    "readMore": "Read more",
+    "opensInNewTab": "(opens in a new tab)",
+    "skipToContent": "Skip to content",
+    "comingSoon": "Coming soon",
+    "pdf": "PDF",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "openPhoto": "Open photo"
+  },
+  "Nav": {
+    "home": "Home",
+    "news": "News",
+    "admissions": "Admissions",
+    "gallery": "Gallery",
+    "studentProjects": "Student projects",
+    "sections": "Sections",
+    "about": "About",
+    "programs": "Programs",
+    "team": "Faculty",
+    "international": "International relations",
+    "museum": "Museum",
+    "gisDay": "GIS Day",
+    "educationQuality": "Education quality",
+    "partners": "Partners",
+    "contacts": "Contact",
+    "openMenu": "Open menu",
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "language": "Language",
+    "switchTo": "Українська версія",
+    "followUs": "Follow us"
+  },
+  "Footer": {
+    "ctaTitle": "Want to study with us?",
+    "ctaText": "Leave your phone number and we will call you to talk about admission.",
+    "phoneLabel": "Phone number",
+    "phonePlaceholder": "+380 __ ___ __ __",
+    "submit": "Call me back",
+    "navigate": "Navigate",
+    "contacts": "Contact",
+    "rights": "All rights reserved.",
+    "developers": "Developers"
+  },
+  "Forms": {
+    "notConnectedTitle": "This form is not connected yet",
+    "notConnectedText": "Sending will be available soon. In the meantime, please call us or message us on Instagram.",
+    "invalidPhone": "Enter a phone number, e.g. +380 96 123 45 67",
+    "required": "Required",
+    "invalidEmail": "Enter a valid email address"
+  },
+  "Home": {
+    "heroEyebrow": "KhAI · Faculty of Rocket and Space Technology",
+    "heroTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
+    "admissionsBadge": "Admissions 2026",
+    "admissionsText": "Apply to Geodesy and Land Management (G18) and Space Monitoring of the Earth (E4)",
+    "admissionsCta": "How to apply",
+    "latestNews": "Latest news",
+    "allNews": "All news",
+    "stats": {
+      "disciplines": "disciplines",
+      "years": "years of work",
+      "firstPlaces": "1st places",
+      "firstPlacesLabel": "in international competitions",
+      "graduates": "graduates"
+    },
+    "programs": {
+      "eyebrow": "Study",
+      "title": "Education programs",
+      "description": "The department offers two bachelor's programs with the option to continue to master's and PhD studies.",
+      "geodesyTitle": "Geodesy and Land Management",
+      "geodesySpecialty": "Specialty G18 Geodesy and Land Management",
+      "geodesyText": "The Geodesy and Land Management program is a vital part of the country's economy. It trains specialists in geographic information systems and technologies (a rapidly growing field of IT), geodetic surveying and land management, land-resource administration, construction, cartography, agriculture, meteorology, environmental protection, municipal administration, defence, logistics and related fields.",
+      "spaceTitle": "Space Monitoring of the Earth",
+      "spaceSpecialty": "Specialty E4 Earth Sciences",
+      "spaceText": "The Space Monitoring of the Earth program is unique in Ukraine. It covers the entire technological process, from acquiring data from aircraft (including drones) and spacecraft to processing and interpreting it for military, construction, agricultural, administrative, environmental, healthcare, educational and other applications.",
+      "learnMore": "How to apply"
+    },
+    "team": {
+      "eyebrow": "People",
+      "title": "Faculty",
+      "description": "The department brings together highly qualified specialists: professors, doctors of sciences and PhDs.",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "about": {
+      "eyebrow": "About us",
+      "title": "About the department",
+      "tabDepartment": "Department 407",
+      "tabHistory": "History",
+      "tabStudy": "What students learn",
+      "p1": "The Department of Geoinformation Technologies and Space Monitoring of the Earth is part of the Faculty of Rocket and Space Technology at KhAI. The department is headed by Alexander Greben, PhD, Associate Professor.",
+      "p2": "The department is equipped with modern computing and geodetic equipment, including its own ground station for receiving remote sensing data from <noaa>NOAA</noaa> satellites.",
+      "p3": "The department holds a license for <arcgis>ArcGIS</arcgis>, the most powerful modern software package from <esri>Esri</esri> for analysing geoinformation data, processing satellite imagery and creating cartographic data.",
+      "p4": "The department's lecturers regularly complete intensive professional development courses at <viu>Vancouver Island University</viu> (Canada).",
+      "imageAlt1": "KhAI educational and laboratory building, a drone and a laser scanner",
+      "imageAlt2": "Geoinformatics and cartography",
+      "imageAlt3": "Geodesy and navigation systems"
+    },
+    "partners": {
+      "eyebrow": "Collaboration",
+      "title": "Our partners",
+      "description": "The department works with Ukrainian and international companies on student internships, graduate employment and research."
+    },
+    "employment": {
+      "eyebrow": "Careers",
+      "title": "Career paths",
+      "geodeticTitle": "Geodetic survey companies",
+      "geodeticText": "Surveyors, process engineers",
+      "cadastreTitle": "Land management and cadastre companies",
+      "cadastreText": "Land surveyors, cadastral engineers, land valuation specialists",
+      "itTitle": "IT companies",
+      "itText": "Software developers, system and database administrators, web developers",
+      "cartographyTitle": "Cartographic companies",
+      "cartographyText": "GIS specialists, cartographers, geocoders, technologists, managers",
+      "governmentTitle": "State and regional administrations",
+      "governmentText": "Specialists in environmental protection and land, water and forest resource management",
+      "agroTitle": "Agriculture",
+      "agroText": "Precision farming and harvest optimization specialists"
+    }
+  },
+  "News": {
+    "title": "Department news",
+    "description": "Events, international relations, articles and student life at KhAI Department 407.",
+    "internationalTitle": "International relations",
+    "internationalDescription": "International projects, exchanges and partnerships of KhAI Department 407.",
+    "all": "All news",
+    "emptyTitle": "No news yet",
+    "emptyText": "Department news will appear here. Follow us on Instagram so you don't miss anything.",
+    "followInstagram": "Instagram @khaigis",
+    "categories": {
+      "events": "Events",
+      "international": "International relations",
+      "articles": "Articles",
+      "studentLife": "Student life"
+    }
+  },
+  "Gallery": {
+    "title": "Gallery",
+    "description": "Photo albums from events, celebrations and studies at KhAI Department 407.",
+    "emptyTitle": "Albums are on their way",
+    "emptyText": "Photos from department events will be here soon."
+  },
+  "Museum": {
+    "title": "Museum",
+    "description": "Exhibits of the KhAI Department 407 museum: a history of geodetic and cartographic instruments.",
+    "emptyTitle": "The exhibition is being prepared",
+    "emptyText": "Museum exhibits will be here soon."
+  },
+  "Admissions": {
+    "title": "Admissions",
+    "description": "Study at KhAI Department 407: bachelor's, master's and PhD programs in geodesy and land management and space monitoring of the Earth. 2026 admission requirements, tuition fees and state-funded places.",
+    "rulesText": "Dear applicants and parents, you can find the admission rules",
+    "rulesLink": "on the official KhAI website",
+    "tabs": {
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "phd": "PhD",
+      "life": "Student life",
+      "careers": "Careers"
+    },
+    "documentKind": {
+      "program": "Educational and professional program",
+      "research-program": "Educational and scientific program",
+      "entrance": "Entrance examination program"
+    },
+    "campaign": "2026 admission campaign",
+    "specialty": "Specialty",
+    "aboutProgram": "About the program",
+    "programPage": "Program page on the KhAI website",
+    "features": "Why study with us",
+    "usefulLinks": "Useful links",
+    "sources": "Sources",
+    "documents": "Documents",
+    "careersTitle": "Where graduates work",
+    "careersIntro": "Most of the department's graduates work in these fields:",
+    "phdImageAlt": "PhD studies at KhAI",
+    "photoAlt": "{title}: photo {n}",
+    "openPdf": "View PDF"
+  },
+  "EducationQuality": {
+    "title": "Education quality assessment",
+    "description": "Student survey results and academic integrity reports of KhAI Department 407.",
+    "year": "{year} academic year"
+  },
+  "Contact": {
+    "title": "Contact",
+    "description": "How to find KhAI Department 407: address, phone numbers, Instagram and a contact form.",
+    "addressTitle": "Address",
+    "building": "KhAI Educational and Laboratory Building",
+    "rooms": "Room 208 — faculty office · Room 307 — head of department · Room 301 — GIS Centre",
+    "directions": "Get directions",
+    "phonesTitle": "Phone",
+    "messengers": "Telegram · Viber · WhatsApp",
+    "instagramTitle": "Instagram",
+    "instagramText": "Follow us for the latest news, photos from student life and to ask the department your questions.",
+    "formTitle": "Send us a message",
+    "formDescription": "We will answer questions about admission, studies and collaboration.",
+    "name": "Your name",
+    "email": "Email",
+    "subject": "Subject",
+    "audience": "You are",
+    "audiences": {
+      "applicant": "An applicant",
+      "student": "A student",
+      "university": "From another university",
+      "business": "From a company",
+      "other": "Other"
+    },
+    "message": "Message",
+    "send": "Send",
+    "mapLabel": "Map: KhAI Department 407 at 17 Chkalova St.",
+    "developersTitle": "Website developers",
+    "devNechausovRole": "Associate Professor of Department 407, PhD",
+    "devBahniukRole": "Department 407 student, Software Developer"
+  },
+  "GisDay": {
+    "title": "GIS Day",
+    "description": "The annual celebration of geographic information systems at KhAI Department 407 — counting down to GIS Day.",
+    "soon": "Coming soon",
+    "today": "Happy GIS Day!",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "date": "{date}",
+    "back": "Back to home"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address may contain a typo.",
+    "home": "Back to home"
+  }
+}

@@ -74,7 +74,12 @@ export function ContactForm() {
           </Field>
           <Field>
             <FieldLabel htmlFor="contact-audience">{t("audience")}</FieldLabel>
-            <NativeSelect id="contact-audience" name="audience" className="h-11 w-full text-base">
+            <NativeSelect
+              id="contact-audience"
+              name="audience"
+              // The class lands on the wrapper; size the select itself like the inputs.
+              className="w-full [&_select]:h-11 [&_select]:text-base md:[&_select]:text-sm"
+            >
               {audiences.map((a) => (
                 <NativeSelectOption key={a} value={a}>
                   {t(`audiences.${a}`)}

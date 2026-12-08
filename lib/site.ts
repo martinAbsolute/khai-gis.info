@@ -22,9 +22,9 @@ export const contact = {
     { display: "+380 (96) 727 53 77", tel: "+380967275377", messengers: true },
     { display: "+380 (68) 605 67 88", tel: "+380686056788", messengers: false },
   ],
-  /** Educational and laboratory building of KhAI, 17 Chkalova St. */
+  /** KhAI educational and laboratory building, 17 Vadyma Manka St. (formerly Chkalova St.) */
   coordinates: { lat: 50.0434059, lng: 36.289739 },
-  street: { uk: "вул. Чкалова, 17", en: "17 Chkalova St." } satisfies Localized,
+  street: { uk: "вул. Вадима Манька, 17", en: "17 Vadyma Manka St." } satisfies Localized,
   city: { uk: "Харків", en: "Kharkiv" } satisfies Localized,
   postalCode: "61070",
 } as const;

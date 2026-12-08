@@ -43,7 +43,7 @@ export function SectionHeading({
   );
 }
 
-/** Title at the top of inner pages, centred like the old site (no band). */
+/** Title at the top of inner pages: left-aligned (only the home page centres its sections). */
 export function PageHeader({
   title,
   description,
@@ -55,8 +55,8 @@ export function PageHeader({
 }) {
   return (
     <Container className="pt-14 pb-4 sm:pt-20">
-      <SectionHeading as="h1" title={title} description={description} />
-      {children ? <div className="mx-auto mt-4 max-w-2xl text-center">{children}</div> : null}
+      <SectionHeading as="h1" align="start" title={title} description={description} />
+      {children ? <div className="mt-8">{children}</div> : null}
     </Container>
   );
 }

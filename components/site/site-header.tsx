@@ -75,8 +75,8 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300",
         transparent
-          ? "border-b border-transparent bg-transparent text-white"
-          : "border-b border-border bg-background/95 text-foreground shadow-[0_2px_10px_-4px_rgb(0_0_0/0.12)] backdrop-blur-md",
+          ? "bg-transparent text-white"
+          : "bg-background/95 text-foreground shadow-[inset_0_-1px_0_var(--color-border),0_2px_10px_-4px_rgb(0_0_0/0.12)] backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">

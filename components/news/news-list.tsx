@@ -23,7 +23,7 @@ export async function NewsList({ category }: { category?: NewsCategory }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <nav aria-label={t("title")} className="flex flex-wrap justify-center gap-2">
+      <nav aria-label={t("title")} className="flex flex-wrap gap-2">
         {filters.map((filter) => (
           <Link
             key={filter.href}

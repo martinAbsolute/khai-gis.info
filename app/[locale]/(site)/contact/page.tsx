@@ -48,8 +48,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
       <Container className="pt-10 pb-20">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <div className="flex flex-col gap-10 text-center">
-            <section aria-labelledby="address-title" className="flex flex-col items-center gap-3">
+          <div className="flex flex-col gap-10">
+            <section aria-labelledby="address-title" className="flex flex-col items-start gap-3">
               <span className={iconBadge}>
                 <MapPinIcon className="size-6" aria-hidden="true" />
               </span>
@@ -74,16 +74,16 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </a>
             </section>
 
-            <section aria-labelledby="phones-title" className="flex flex-col items-center gap-3">
+            <section aria-labelledby="phones-title" className="flex flex-col items-start gap-3">
               <span className={iconBadge}>
                 <PhoneIcon className="size-6" aria-hidden="true" />
               </span>
               <h2 id="phones-title" className="font-heading text-sm font-extrabold tracking-wide uppercase">
                 {t("phonesTitle")}
               </h2>
-              <ul className="flex flex-col items-center gap-2">
+              <ul className="flex flex-col items-start gap-2">
                 {contact.phones.map((phone) => (
-                  <li key={phone.tel} className="flex flex-col items-center">
+                  <li key={phone.tel} className="flex flex-col items-start">
                     <a href={`tel:${phone.tel}`} className="font-semibold tabular-nums hover:text-primary">
                       {phone.display}
                     </a>
@@ -100,7 +100,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </ul>
             </section>
 
-            <section aria-labelledby="instagram-title" className="flex flex-col items-center gap-3">
+            <section aria-labelledby="instagram-title" className="flex flex-col items-start gap-3">
               <span className="flex size-14 items-center justify-center rounded-full bg-[linear-gradient(135deg,#833AB4,#E1306C_55%,#F77737)] text-white">
                 <BrandIcon name="instagram" className="size-6" />
               </span>
@@ -130,8 +130,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
       <section id="developers" aria-labelledby="developers-title" className="border-t bg-muted/70 py-16 sm:py-20">
         <Container>
-          <SectionHeading id="developers-title" title={t("developersTitle")} />
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <SectionHeading id="developers-title" align="start" title={t("developersTitle")} />
+          <ul className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-2">
             {developers.map((dev) => (
               <li key={dev.photo} className="flex items-center gap-4 bg-background p-5">
                 <Image src={dev.photo} alt="" width={64} height={64} className="size-16 rounded-full object-cover" />

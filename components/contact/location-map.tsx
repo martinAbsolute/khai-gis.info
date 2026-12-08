@@ -34,7 +34,7 @@ export function LocationMap({
         container: container.current,
         style: "https://tiles.openfreemap.org/styles/liberty",
         center: [lng, lat],
-        zoom: 16,
+        zoom: 14,
         attributionControl: { compact: true },
         cooperativeGestures: true,
       });

@@ -48,7 +48,7 @@
   "Footer": {
     "ctaTitle": "Want to study with us?",
     "phoneLabel": "Phone number",
-    "phonePlaceholder": "+380 __ ___ __ __",
+    "phonePlaceholder": "+380 (__) ___ __ __",
     "submit": "Call me back",
     "navigate": "Navigate",
     "contacts": "Contact",
@@ -59,7 +59,7 @@
   "Forms": {
     "notConnectedTitle": "This form is not connected yet",
     "notConnectedText": "Sending will be available soon. In the meantime, please call us or message us on Instagram.",
-    "invalidPhone": "Enter a phone number, e.g. +380 96 123 45 67",
+    "invalidPhone": "Enter a phone number, e.g. +380 (96) 123 45 67",
     "required": "Required",
     "invalidEmail": "Enter a valid email address"
   },
@@ -106,7 +106,8 @@
     },
     "partners": {
       "title": "Our partners",
-      "description": "The department works with Ukrainian and international companies on student internships, graduate employment and research."
+      "description": "The department works with Ukrainian and international companies on student internships, graduate employment and research.",
+      "newTab": "opens in a new tab"
     },
     "employment": {
       "title": "Career paths",
@@ -155,8 +156,6 @@
   "Admissions": {
     "title": "Admissions",
     "description": "Study at KhAI Department 407: bachelor's, master's and PhD programs in geodesy and land management and space monitoring of the Earth. 2026 admission requirements, tuition fees and state-funded places.",
-    "rulesText": "Dear applicants and parents, you can find the admission rules",
-    "rulesLink": "on the official KhAI website",
     "tabs": {
       "bachelor": "Bachelor's",
       "master": "Master's",
@@ -181,7 +180,16 @@
     "careersIntro": "Most of the department's graduates work in these fields:",
     "phdImageAlt": "PhD studies at KhAI",
     "photoAlt": "{title}: photo {n}",
-    "openPdf": "View PDF"
+    "openPdf": "View PDF",
+    "rulesTitle": "Admission rules",
+    "rulesGreeting": "Dear applicants and parents,",
+    "rulesBody": "the admission rules are published on the official KhAI website.",
+    "rulesCta": "Open on khai.edu",
+    "newTab": "opens in a new tab",
+    "sections": "Sections",
+    "questionsTitle": "Have questions?",
+    "questionsText": "Call or message us and we will help you apply.",
+    "contactLink": "All contacts"
   },
   "EducationQuality": {
     "title": "Education quality assessment",
@@ -214,7 +222,7 @@
     },
     "message": "Message",
     "send": "Send",
-    "mapLabel": "Map: KhAI Department 407 at 17 Chkalova St.",
+    "mapLabel": "Map: KhAI Department 407 at 17 Vadyma Manka St.",
     "developersTitle": "Website developers",
     "devNechausovRole": "Associate Professor of Department 407, PhD",
     "devBahniukRole": "Department 407 student, Software Developer"

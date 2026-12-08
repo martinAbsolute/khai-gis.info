@@ -1,17 +1,12 @@
 import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Container, SectionHeading } from "@/components/site/section";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import { CarouselItem } from "@/components/ui/carousel";
+import { TeamCarousel } from "./team-carousel";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { history, partners, staff, studyTopics } from "@/lib/content/home";
 
@@ -85,41 +80,32 @@ export async function TeamSection() {
   const t = await getTranslations("Home.team");
   const locale = (await getLocale()) as Locale;
 
-  const control =
-    "static size-11 translate-none rounded-sm border-0 bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground disabled:bg-primary/40";
-
   return (
     <section id="team" aria-labelledby="team-title" className="overflow-hidden py-20 sm:py-24">
       <Container>
         <SectionHeading id="team-title" title={t("title")} description={t("description")} />
-        <Carousel opts={{ align: "start", dragFree: true }} aria-label={t("title")} className="mt-14">
-          <CarouselContent className="-ml-6">
-            {staff.map((person) => (
-              <CarouselItem key={person.photo} className="basis-[70%] pl-6 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
-                <figure className="flex h-full flex-col items-center text-center">
-                  <div className="relative aspect-[250/320] w-full overflow-hidden bg-muted">
-                    <Image
-                      src={person.photo}
-                      alt={person.name[locale]}
-                      fill
-                      sizes="(min-width: 1280px) 15rem, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 70vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption className="flex flex-col items-center gap-1.5 pt-5">
-                    <span className="font-heading text-sm leading-snug font-bold uppercase">{person.name[locale]}</span>
-                    {person.degree ? <span className="text-sm text-primary">{person.degree[locale]}</span> : null}
-                    <span className="text-sm text-muted-foreground">{person.role[locale]}</span>
-                  </figcaption>
-                </figure>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="mt-10 flex justify-center gap-2">
-            <CarouselPrevious aria-label={t("previous")} className={control} />
-            <CarouselNext aria-label={t("next")} className={control} />
-          </div>
-        </Carousel>
+        <TeamCarousel label={t("title")} previousLabel={t("previous")} nextLabel={t("next")}>
+          {staff.map((person) => (
+            <CarouselItem key={person.photo} className="basis-[70%] pl-6 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+              <figure className="flex h-full flex-col items-center text-center">
+                <div className="relative aspect-[250/320] w-full overflow-hidden bg-muted">
+                  <Image
+                    src={person.photo}
+                    alt={person.name[locale]}
+                    fill
+                    sizes="(min-width: 1280px) 15rem, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 70vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="flex flex-col items-center gap-1.5 pt-5">
+                  <span className="font-heading text-sm leading-snug font-bold uppercase">{person.name[locale]}</span>
+                  {person.degree ? <span className="text-sm text-primary">{person.degree[locale]}</span> : null}
+                  <span className="text-sm text-muted-foreground">{person.role[locale]}</span>
+                </figcaption>
+              </figure>
+            </CarouselItem>
+          ))}
+        </TeamCarousel>
       </Container>
     </section>
   );
@@ -212,15 +198,15 @@ export async function AboutSection() {
               key={panel.value}
               value={panel.value}
               keepMounted
-              className="grid items-center gap-10 text-base data-hidden:hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16"
+              className="grid items-center gap-10 text-base data-hidden:hidden lg:grid-cols-2 lg:gap-16"
             >
               <Image
                 src={panel.image.src}
                 alt={panel.image.alt}
                 width={432}
                 height={685}
-                sizes="(min-width: 1024px) 24rem, 80vw"
-                className="mx-auto h-auto max-h-[32rem] w-auto"
+                sizes="(min-width: 640px) 27rem, 85vw"
+                className="mx-auto h-auto w-full max-w-[22rem] sm:max-w-[27rem]"
               />
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between gap-4">
@@ -239,28 +225,45 @@ export async function AboutSection() {
 
 export async function PartnersSection() {
   const t = await getTranslations("Home.partners");
+  const locale = (await getLocale()) as Locale;
 
   return (
-    <section id="partners" aria-labelledby="partners-title" className="border-t py-20 sm:py-24">
+    <section id="partners" aria-labelledby="partners-title" className="bg-muted/70 py-20 sm:py-24">
       <Container>
         <SectionHeading id="partners-title" title={t("title")} description={t("description")} />
-        <ul className="mx-auto mt-12 flex max-w-3xl flex-wrap justify-center gap-6 sm:gap-8">
+        {/* A logo wall: hairline grid, logos in grey until hovered or focused. */}
+        <ul className="mt-14 grid grid-cols-2 gap-px border bg-border md:grid-cols-5">
           {partners.map((partner) => (
-            <li key={partner.name}>
+            <li key={partner.name} className="bg-background">
               <a
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={partner.name}
-                className="flex size-24 items-center justify-center rounded-full bg-background p-4 ring-2 ring-border transition-all hover:ring-brand sm:size-28"
+                className="group relative flex h-full flex-col items-center gap-5 px-4 pt-8 pb-6 text-center outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={250}
-                  height={250}
-                  sizes="7rem"
-                  className="max-h-full w-auto rounded-full object-contain"
+                <ArrowUpRightIcon
+                  aria-hidden="true"
+                  className="absolute top-3 right-3 size-4 text-brand opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+                <span className="relative block h-20 w-full max-w-40">
+                  <Image
+                    src={partner.logo}
+                    alt=""
+                    fill
+                    sizes="10rem"
+                    className="object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
+                  />
+                </span>
+                <span className="mt-auto flex flex-col gap-1">
+                  <span className="font-heading text-xs leading-snug font-bold text-foreground uppercase">
+                    {partner.name}
+                  </span>
+                  <span className="text-xs text-muted-foreground">{partner.field[locale]}</span>
+                  <span className="sr-only">({t("newTab")})</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
               </a>
             </li>
@@ -284,7 +287,7 @@ export async function EmploymentSection() {
   ];
 
   return (
-    <section aria-labelledby="employment-title" className="pb-20 sm:pb-24">
+    <section aria-labelledby="employment-title" className="py-20 sm:py-24">
       <Container>
         <SectionHeading id="employment-title" title={t("title")} />
         <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

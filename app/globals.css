@@ -11,6 +11,7 @@
   --color-brand: var(--brand);
   --color-brand-blue: var(--brand-blue);
   --color-brand-red: var(--brand-red);
+  --color-khai: var(--khai);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
 
@@ -60,6 +61,7 @@
  * - primary:     a deeper green that passes WCAG AA with white text
  * - brand-blue:  #449bc1, uppercase section titles (large text only)
  * - brand-red:   the old crimson for inline links, darkened a touch for AA
+ * - khai:        #004071, the university's navy, only next to the KhAI logo
  * - ink:         #222, footer and dark bands
  * Neutral greys, square-ish corners.
  */
@@ -67,6 +69,7 @@
   --brand: #4caf50;
   --brand-blue: #449bc1;
   --brand-red: #e0023b;
+  --khai: #004071;
   --ink: #222222;
   --ink-foreground: #f2f2f2;
 

@@ -12,10 +12,12 @@ import {
   SpecialtyCards,
 } from "@/components/admissions/blocks";
 import { HashTabs } from "@/components/admissions/hash-tabs";
+import { RulesBanner } from "@/components/admissions/rules-banner";
 import { PhotoGallery } from "@/components/site/photo-gallery";
 import { Container, PageHeader } from "@/components/site/section";
-import { bachelor, careers, master, phd, rulesHref, studentLife } from "@/lib/content/admissions";
+import { bachelor, careers, master, phd, studentLife } from "@/lib/content/admissions";
 import { pageMetadata } from "@/lib/seo";
+import { contact } from "@/lib/site";
 
 /** The old site's green line illustrations for each tab. */
 function tabIcon(n: number) {
@@ -169,17 +171,36 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
   return (
     <>
       <PageHeader title={t("title")} description={t("description")}>
-        <p className="font-heading text-sm font-bold tracking-wide uppercase">
-          {t("rulesText")}{" "}
-          <a href={rulesHref} target="_blank" rel="noopener noreferrer" className="text-brand-blue hover:underline">
-            {t("rulesLink")}
-          </a>
-          .
-        </p>
+        <RulesBanner
+          greeting={t("rulesGreeting")}
+          body={t("rulesBody")}
+          cta={t("rulesCta")}
+          newTab={t("newTab")}
+          title={t("rulesTitle")}
+        />
       </PageHeader>
       <Container className="py-12 sm:py-16">
         <HashTabs
           label={t("title")}
+          heading={t("sections")}
+          aside={
+            <div className="mt-6 flex flex-col gap-3 border-l-4 border-brand bg-muted px-5 py-4 text-sm">
+              <p className="font-heading text-xs font-bold tracking-wider uppercase">{t("questionsTitle")}</p>
+              <p className="leading-relaxed text-muted-foreground">{t("questionsText")}</p>
+              <ul className="flex flex-col gap-1">
+                {contact.phones.map((phone) => (
+                  <li key={phone.tel}>
+                    <a href={`tel:${phone.tel}`} className="font-semibold tabular-nums hover:text-primary">
+                      {phone.display}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/contact" className="link self-start text-xs font-bold tracking-wider uppercase">
+                {t("contactLink")}
+              </Link>
+            </div>
+          }
           tabs={[
             { value: "bachelor", label: t("tabs.bachelor"), icon: tabIcon(1), content: bachelorPanel },
             { value: "master", label: t("tabs.master"), icon: tabIcon(2), content: masterPanel },

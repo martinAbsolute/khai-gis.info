@@ -111,17 +111,17 @@ export const staff: StaffMember[] = [
   },
 ];
 
-export const partners: Array<{ name: string; href: string; logo: string }> = [
-  { name: "Esri", href: "https://www.esri.com/", logo: "/images/partners/esri.png" },
-  { name: "Навігаційно-геодезичний центр", href: "http://ngc.com.ua/", logo: "/images/partners/ngc.png" },
-  { name: "HERE Technologies", href: "https://www.here.com/", logo: "/images/partners/here.png" },
-  { name: "ScanEx", href: "https://www.scanex.ru/", logo: "/images/partners/scanex.png" },
-  { name: "Intetics", href: "https://intetics.com/", logo: "/images/partners/intetics.png" },
-  { name: "Intergraph", href: "https://hexagon.com/", logo: "/images/partners/intergraph.png" },
-  { name: "Leica Geosystems", href: "https://leica-geosystems.com/", logo: "/images/partners/leica.png" },
-  { name: "MapInfo", href: "https://www.precisely.com/product/precisely-mapinfo/mapinfo-pro", logo: "/images/partners/mapinfo.png" },
-  { name: "Jelvix", href: "https://jelvix.com/", logo: "/images/partners/jelvix.png" },
-  { name: "EOS Data Analytics", href: "https://eos.com/", logo: "/images/partners/eos.png" },
+export const partners: Array<{ name: string; href: string; logo: string; field: Localized }> = [
+  { name: "Esri", href: "https://www.esri.com/", logo: "/images/partners/esri.png", field: { uk: "ГІС-платформа ArcGIS", en: "ArcGIS platform" } },
+  { name: "Навігаційно-геодезичний центр", href: "http://ngc.com.ua/", logo: "/images/partners/ngc.png", field: { uk: "Геодезія та GNSS", en: "Geodesy and GNSS" } },
+  { name: "HERE Technologies", href: "https://www.here.com/", logo: "/images/partners/here.png", field: { uk: "Картографічні дані", en: "Map and location data" } },
+  { name: "ScanEx", href: "https://www.scanex.ru/", logo: "/images/partners/scanex.png", field: { uk: "Дистанційне зондування", en: "Remote sensing" } },
+  { name: "Intetics", href: "https://intetics.com/", logo: "/images/partners/intetics.png", field: { uk: "Розробка ПЗ", en: "Software engineering" } },
+  { name: "Intergraph", href: "https://hexagon.com/", logo: "/images/partners/intergraph.png", field: { uk: "Геопросторові рішення", en: "Geospatial solutions" } },
+  { name: "Leica Geosystems", href: "https://leica-geosystems.com/", logo: "/images/partners/leica.png", field: { uk: "Геодезичне обладнання", en: "Surveying instruments" } },
+  { name: "MapInfo", href: "https://www.precisely.com/product/precisely-mapinfo/mapinfo-pro", logo: "/images/partners/mapinfo.png", field: { uk: "Настільна ГІС", en: "Desktop GIS" } },
+  { name: "Jelvix", href: "https://jelvix.com/", logo: "/images/partners/jelvix.png", field: { uk: "Розробка ПЗ", en: "Software development" } },
+  { name: "EOS Data Analytics", href: "https://eos.com/", logo: "/images/partners/eos.png", field: { uk: "Супутникова аналітика", en: "Satellite analytics" } },
 ];
 
 export const studyTopics: Localized[] = [

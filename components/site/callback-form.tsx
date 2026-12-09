@@ -1,19 +1,23 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
-import { SendIcon } from "lucide-react";
+import { useState, useTransition, type ChangeEvent, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { LoaderCircleIcon, SendIcon } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
-import { notifyFormNotConnected } from "@/components/site/form-stub";
+import { honeypotProps, notifySendProblem } from "@/components/site/form-feedback";
+import { toast } from "@/components/ui/toast";
+import { requestCallback } from "@/lib/mail/actions";
 import { UA_PREFIX, caretAfterDigits, formatUaPhone, isValidUaPhone } from "@/lib/phone";
 
-/** "Leave your number and we will call you", inline in the dark footer band. UI only for now. */
+/** "Leave your number and we will call you", inline in the dark footer band. Emails the department. */
 export function CallbackForm() {
   const t = useTranslations("Footer");
   const tf = useTranslations("Forms");
+  const locale = useLocale();
   const [phone, setPhone] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
   function onChange(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget;
@@ -40,12 +44,24 @@ export function CallbackForm() {
       return;
     }
     setError(null);
-    // TODO(backend): store the callback request in Convex.
-    notifyFormNotConnected(tf);
+    const website = String(new FormData(event.currentTarget).get("website") ?? "");
+
+    startTransition(async () => {
+      const result = await requestCallback({ phone, website }, locale).catch(() => null);
+      if (result?.ok) {
+        setPhone("");
+        toast.add({ title: tf("callbackSentTitle"), description: tf("callbackSentText"), type: "success" });
+      } else if (result?.error === "invalid") {
+        setError(tf("invalidPhone"));
+      } else {
+        notifySendProblem(tf, result);
+      }
+    });
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="w-full max-w-lg">
+    <form onSubmit={onSubmit} noValidate aria-busy={pending || undefined} className="relative w-full max-w-lg">
+      <input {...honeypotProps} />
       <Field data-invalid={error ? true : undefined}>
         <FieldLabel htmlFor="callback-phone" className="sr-only">
           {t("phoneLabel")}
@@ -71,11 +87,16 @@ export function CallbackForm() {
             <InputGroupButton
               type="submit"
               size="icon-sm"
-              aria-label={t("submit")}
+              disabled={pending}
+              aria-label={pending ? tf("sending") : t("submit")}
               title={t("submit")}
               className="size-9 rounded-sm text-brand hover:bg-white/10 hover:text-brand"
             >
-              <SendIcon className="size-5" />
+              {pending ? (
+                <LoaderCircleIcon className="size-5 animate-spin" aria-hidden="true" />
+              ) : (
+                <SendIcon className="size-5" />
+              )}
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

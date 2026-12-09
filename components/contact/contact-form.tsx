@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
-import { SendIcon } from "lucide-react";
-import { notifyFormNotConnected } from "@/components/site/form-stub";
+import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { LoaderCircleIcon, SendIcon } from "lucide-react";
+import { honeypotProps, notifySendProblem } from "@/components/site/form-feedback";
+import { toast } from "@/components/ui/toast";
+import { sendContactMessage } from "@/lib/mail/actions";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -15,15 +17,23 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const audiences = ["applicant", "student", "university", "business", "other"] as const;
 
-/** Contact form — validated UI only until the backend lands. */
+/** Contact form: validated here and again on the server, then emailed to the department. */
 export function ContactForm() {
   const t = useTranslations("Contact");
   const tf = useTranslations("Forms");
+  const locale = useLocale();
   const [errors, setErrors] = useState<Errors>({});
+  const [pending, startTransition] = useTransition();
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    if (pending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const value = (key: string) => String(data.get(key) ?? "").trim();
 
     const next: Errors = {};
@@ -35,17 +45,42 @@ export function ContactForm() {
 
     if (Object.keys(next).length > 0) {
       const first = Object.keys(next)[0];
-      event.currentTarget.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // TODO(backend): store the message in Convex and notify the department.
-    notifyFormNotConnected(tf);
+
+    const input = {
+      name: value("name"),
+      email: value("email"),
+      subject: value("subject"),
+      audience: value("audience"),
+      message: value("message"),
+      website: value("website"),
+      elapsedMs: Date.now() - shownAt.current,
+    };
+    startTransition(async () => {
+      const result = await sendContactMessage(input, locale).catch(() => null);
+      if (result?.ok) {
+        form.reset();
+        toast.add({ title: tf("contactSentTitle"), description: tf("contactSentText"), type: "success" });
+      } else if (result?.error === "invalid") {
+        const fieldErrors: Errors = {};
+        for (const field of result.fields) {
+          if (field === "email") fieldErrors.email = tf("invalidEmail");
+          else if (field !== "phone") fieldErrors[field] = tf("required");
+        }
+        setErrors(fieldErrors);
+      } else {
+        notifySendProblem(tf, result);
+      }
+    });
   }
 
   const invalid = (key: keyof Errors) => (errors[key] ? true : undefined);
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form onSubmit={onSubmit} noValidate aria-busy={pending || undefined} className="relative">
+      <input {...honeypotProps} />
       <FieldGroup className="gap-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field data-invalid={invalid("name")}>
@@ -53,6 +88,7 @@ export function ContactForm() {
             <Input
               id="contact-name"
               name="name"
+              maxLength={100}
               autoComplete="name"
               required
               aria-invalid={invalid("name")}
@@ -65,6 +101,7 @@ export function ContactForm() {
             <Input
               id="contact-email"
               name="email"
+              maxLength={200}
               type="email"
               autoComplete="email"
               required
@@ -77,7 +114,7 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="contact-subject">{t("subject")}</FieldLabel>
-            <Input id="contact-subject" name="subject" className="h-11 text-base" />
+            <Input id="contact-subject" name="subject" maxLength={150} className="h-11 text-base" />
           </Field>
           <Field>
             <FieldLabel htmlFor="contact-audience">{t("audience")}</FieldLabel>
@@ -100,6 +137,7 @@ export function ContactForm() {
           <Textarea
             id="contact-message"
             name="message"
+            maxLength={5000}
             rows={6}
             required
             aria-invalid={invalid("message")}
@@ -107,9 +145,13 @@ export function ContactForm() {
           />
           {errors.message ? <FieldError>{errors.message}</FieldError> : null}
         </Field>
-        <Button type="submit" className="h-11 self-start px-8 text-sm font-bold tracking-wider uppercase">
-          <SendIcon aria-hidden="true" />
-          {t("send")}
+        <Button
+          type="submit"
+          disabled={pending}
+          className="h-11 self-start px-8 text-sm font-bold tracking-wider uppercase"
+        >
+          {pending ? <LoaderCircleIcon className="animate-spin" aria-hidden="true" /> : <SendIcon aria-hidden="true" />}
+          {pending ? tf("sending") : t("send")}
         </Button>
       </FieldGroup>
     </form>

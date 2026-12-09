@@ -5,7 +5,8 @@ import type { Locale } from "@/i18n/routing";
 import { CallbackForm } from "@/components/site/callback-form";
 import { footerLinks } from "@/components/site/navigation";
 import { SocialLinks } from "@/components/site/social-links";
-import { contact } from "@/lib/site";
+import { ArrowUpRightIcon } from "lucide-react";
+import { contact, studentServices } from "@/lib/site";
 
 async function currentYear() {
   "use cache";
@@ -20,7 +21,6 @@ export async function SiteFooter() {
   const tn = await getTranslations("Nav");
   const tc = await getTranslations("Common");
   const year = await currentYear();
-
 
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -50,6 +50,26 @@ export async function SiteFooter() {
           </ul>
         </nav>
 
+        <ul
+          aria-label={tn("studentServices")}
+          className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-wider uppercase"
+        >
+          {studentServices.map((service) => (
+            <li key={service.href}>
+              <a
+                href={service.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-white/70 transition-colors hover:text-brand"
+              >
+                {service.title[locale]}
+                <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+                <span className="sr-only">{tc("opensInNewTab")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
         <SocialLinks itemClassName="text-brand hover:bg-white/10 hover:text-white" />
 
         {/* Address and phones as separate groups, spaced apart rather than joined by separators. */}
@@ -59,7 +79,11 @@ export async function SiteFooter() {
           </span>
           <span className="flex gap-5">
             {contact.phones.map((phone) => (
-              <a key={phone.tel} href={`tel:${phone.tel}`} className="whitespace-nowrap tracking-normal transition-colors hover:text-brand">
+              <a
+                key={phone.tel}
+                href={`tel:${phone.tel}`}
+                className="tracking-normal whitespace-nowrap transition-colors hover:text-brand"
+              >
                 {phone.display}
               </a>
             ))}

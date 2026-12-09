@@ -27,6 +27,7 @@
     "news": "News",
     "admissions": "Admissions",
     "gallery": "Gallery",
+    "studentServices": "KhAI services",
     "studentProjects": "Student projects",
     "department": "Department",
     "students": "Students",
@@ -65,6 +66,10 @@
     "invalidEmail": "Enter a valid email address"
   },
   "Home": {
+    "services": {
+      "title": "For students",
+      "description": "Timetables, the learning platform and other KhAI services, one click away."
+    },
     "heroTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
     "ribbon": "Everyone is welcome to apply to our programmes ● Geodesy and Land Management ● (specialty G18) and ● Space Monitoring of the Earth ● (specialty E4 — Earth Sciences)",
     "admissionsCta": "How to apply",

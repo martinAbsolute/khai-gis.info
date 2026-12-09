@@ -8,13 +8,7 @@ const items: Array<{ name: BrandIconName; label: string; href: string }> = [
   { name: "youtube", label: "YouTube", href: social.youtube.href },
 ];
 
-export function SocialLinks({
-  className,
-  itemClassName,
-}: {
-  className?: string;
-  itemClassName?: string;
-}) {
+export function SocialLinks({ className, itemClassName }: { className?: string; itemClassName?: string }) {
   return (
     <ul className={cn("flex items-center gap-1", className)}>
       {items.map((item) => (
@@ -26,7 +20,7 @@ export function SocialLinks({
             aria-label={item.label}
             title={item.label}
             className={cn(
-              "inline-flex size-11 items-center justify-center rounded-full xl:size-9 transition-colors hover:bg-current/10",
+              "inline-flex size-11 items-center justify-center transition-colors hover:bg-current/10 xl:size-9",
               itemClassName,
             )}
           >

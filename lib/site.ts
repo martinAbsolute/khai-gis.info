@@ -7,9 +7,7 @@ export function pick(value: Localized, locale: Locale): string {
   return value[locale];
 }
 
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://khai-gis.info"
-).replace(/\/$/, "");
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://khai-gis.info").replace(/\/$/, "");
 
 export const social = {
   instagram: { href: "https://www.instagram.com/khaigis/", handle: "@khaigis" },
@@ -34,6 +32,56 @@ export const contact = {
     { number: "301", label: { uk: "Центр ГІС", en: "GIS Centre" } satisfies Localized },
   ],
 } as const;
+
+type ExternalLink = { href: string; title: Localized; description: Localized };
+
+/*
+ * KhAI's own student services. The timetable lives on the student union's site
+ * (profkomstud.khai.edu): /schedule/ opens the visitor's group and remembers it,
+ * /schedule/department/407 lists every class this department teaches.
+ */
+const mentor: ExternalLink = {
+  href: "https://mentor.khai.edu/",
+  title: { uk: "Освітня онлайн-платформа Mentor", en: "Mentor learning platform" },
+  description: {
+    uk: "Дистанційні курси, матеріали та завдання ХАІ.",
+    en: "KhAI's online courses, materials and assignments.",
+  },
+};
+
+const groupSchedule: ExternalLink = {
+  href: "https://profkomstud.khai.edu/schedule/",
+  title: { uk: "Розклад занять", en: "Class timetable" },
+  description: {
+    uk: "Пари вашої групи на поточний тиждень.",
+    en: "Your group's classes for the current week.",
+  },
+};
+
+/** Header and mobile menu: the two services students open most. */
+export const studentServices: ExternalLink[] = [groupSchedule, mentor];
+
+/** The homepage block for current students: every service, with what it is for. */
+export const studentServicesFull: ExternalLink[] = [
+  groupSchedule,
+  {
+    href: "https://profkomstud.khai.edu/schedule/department/407",
+    title: { uk: "Розклад кафедри 407", en: "Department 407 timetable" },
+    description: {
+      uk: "Усі дисципліни кафедри: викладачі, групи, тип занять.",
+      en: "Every course the department teaches: lecturers, groups, class type.",
+    },
+  },
+  {
+    href: "https://profkomstud.khai.edu/schedule/timing",
+    title: { uk: "Розклад дзвінків", en: "Class times" },
+    description: {
+      uk: "Час початку й кінця пар, чисельник чи знаменник.",
+      en: "When each class starts and ends, and which week it is.",
+    },
+  },
+  mentor,
+];
 
 /** Chat links for a phone number in international format (+380…). */
 export function messengerLinks(tel: string) {

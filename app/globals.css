@@ -107,7 +107,8 @@
   --chart-3: #2e8532;
   --chart-4: #2c6f8f;
   --chart-5: #a5d6a7;
-  --radius: 0.25rem;
+  /* Square corners everywhere, as on the old site: every vendored component reads this. */
+  --radius: 0;
   --sidebar: #fafafa;
   --sidebar-foreground: #222222;
   --sidebar-primary: #2e8532;
@@ -250,7 +251,7 @@
     @apply aspect-video h-auto w-full;
   }
   .rich-text table {
-    @apply block w-full overflow-x-auto border-collapse text-sm sm:table;
+    @apply block w-full border-collapse overflow-x-auto text-sm sm:table;
   }
   .rich-text :where(th, td) {
     @apply border px-3 py-2 text-left align-top;
@@ -262,4 +263,3 @@
     @apply m-0;
   }
 }
-

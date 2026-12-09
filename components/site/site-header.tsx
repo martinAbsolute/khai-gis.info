@@ -26,16 +26,9 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
-import { studentProjects } from "@/lib/site";
+import { studentProjects, studentServices } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const allHrefs = [admissionsLink, newsLink, galleryLink, contactLink, ...departmentLinks, ...studentLinks]
@@ -86,13 +79,40 @@ export function SiteHeader() {
     // The vendored trigger tints itself grey on hover, focus and while open; the old site never
     // did, so the background is pinned here (! beats every state variant at once).
     "bg-transparent! [&_svg]:-top-[1.5px] [&_svg]:size-3.5 [&_svg]:text-brand",
-    transparent
-      ? "text-white hover:text-brand data-popup-open:text-brand"
-      : "text-foreground/75 hover:text-primary data-popup-open:text-primary",
+    // Old-site hover: the whole item fills green with white text, like the current page's box.
+    "hover:bg-primary! hover:text-primary-foreground! focus-visible:bg-primary! focus-visible:text-primary-foreground! hover:[&_svg]:text-current",
+    "data-popup-open:bg-primary! data-popup-open:text-primary-foreground! data-popup-open:[&_svg]:text-current",
+    transparent ? "text-white" : "text-foreground/75",
   );
+
+  // Dropdown rows highlight the same way.
+  const menuRowClass =
+    "hover:bg-primary! hover:text-primary-foreground! focus:bg-primary! focus:text-primary-foreground! hover:[&_svg]:text-current! focus:[&_svg]:text-current!";
 
   const linkClass = (active: boolean) =>
     cn(triggerClass, active && "bg-primary! text-primary-foreground! [&_svg]:text-current");
+
+  const externalLink = (href: string, label: string) => (
+    <li key={href}>
+      <NavigationMenuLink
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={closeMenu}
+        className={cn("items-start justify-between gap-3 leading-snug", menuRowClass)}
+      >
+        {label}
+        <ArrowUpRightIcon className="mt-0.5 text-muted-foreground" aria-hidden="true" />
+        <span className="sr-only">{tc("opensInNewTab")}</span>
+      </NavigationMenuLink>
+    </li>
+  );
+
+  const menuHeading = (label: string) => (
+    <p className="border-t px-2.5 pt-3 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
+      {label}
+    </p>
+  );
 
   const groupActive = (links: NavLink[]) => links.some((link) => isActive(pathname, link.href));
 
@@ -121,7 +141,7 @@ export function SiteHeader() {
           active={active}
           aria-current={active ? "page" : undefined}
           onClick={closeMenu}
-          className="data-active:text-primary"
+          className={cn("data-active:text-primary", menuRowClass)}
         >
           {t(link.key)}
         </NavigationMenuLink>
@@ -149,12 +169,18 @@ export function SiteHeader() {
             inverted
             eager
             alt=""
-            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13", !transparent && "opacity-0")}
+            className={cn(
+              "col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13",
+              !transparent && "opacity-0",
+            )}
           />
           <Logo
             eager
             alt={tc("department")}
-            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13", transparent && "opacity-0")}
+            className={cn(
+              "col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13",
+              transparent && "opacity-0",
+            )}
           />
         </Link>
 
@@ -172,9 +198,7 @@ export function SiteHeader() {
                 {t("department")}
               </NavigationMenuTrigger>
               <NavigationMenuContent>
-                <ul className="grid w-[26rem] grid-cols-2 gap-0.5 p-1">
-                  {departmentLinks.map(menuLink)}
-                </ul>
+                <ul className="grid w-[26rem] grid-cols-2 gap-0.5 p-1">{departmentLinks.map(menuLink)}</ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem value="students">
@@ -184,25 +208,13 @@ export function SiteHeader() {
               <NavigationMenuContent>
                 <div className="grid w-80 gap-1 p-1">
                   <ul className="grid gap-0.5">{studentLinks.map(menuLink)}</ul>
-                  <p className="border-t px-2.5 pt-3 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
-                    {t("studentProjects")}
-                  </p>
+                  {menuHeading(t("studentServices"))}
                   <ul className="grid gap-0.5">
-                    {studentProjects.map((project) => (
-                      <li key={project.href}>
-                        <NavigationMenuLink
-                          href={project.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={closeMenu}
-                          className="items-start justify-between gap-3 leading-snug"
-                        >
-                          {project.title[locale]}
-                          <ArrowUpRightIcon className="mt-0.5 text-muted-foreground" aria-hidden="true" />
-                          <span className="sr-only">{tc("opensInNewTab")}</span>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
+                    {studentServices.map((service) => externalLink(service.href, service.title[locale]))}
+                  </ul>
+                  {menuHeading(t("studentProjects"))}
+                  <ul className="grid gap-0.5">
+                    {studentProjects.map((project) => externalLink(project.href, project.title[locale]))}
                   </ul>
                 </div>
               </NavigationMenuContent>
@@ -228,7 +240,10 @@ export function SiteHeader() {
 
 function MobileMenu({ pathname }: { pathname: string }) {
   const t = useTranslations("Nav");
+  const tc = useTranslations("Common");
+  const locale = useLocale() as "uk" | "en";
   const [open, setOpen] = useState(false);
+  const rowClass = "flex min-h-11 items-center rounded-sm px-3 text-base font-medium transition-colors hover:bg-muted";
 
   const item = (link: NavLink) => (
     <li key={link.key}>
@@ -236,10 +251,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
         nativeButton={false}
         render={<Link href={link.href} />}
         aria-current={isActive(pathname, link.href) ? "page" : undefined}
-        className={cn(
-          "flex min-h-11 items-center rounded-sm px-3 text-base font-medium transition-colors hover:bg-muted",
-          isActive(pathname, link.href) && "bg-primary text-primary-foreground hover:bg-primary",
-        )}
+        className={cn(rowClass, isActive(pathname, link.href) && "bg-primary text-primary-foreground hover:bg-primary")}
       >
         {t(link.key)}
       </SheetClose>
@@ -250,16 +262,17 @@ function MobileMenu({ pathname }: { pathname: string }) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
-          <Button variant="ghost" size="icon" className="size-11 xl:hidden hover:bg-current/10 hover:text-current" aria-label={t("openMenu")} />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-11 hover:bg-current/10 hover:text-current xl:hidden"
+            aria-label={t("openMenu")}
+          />
         }
       >
         <MenuIcon className="size-6" />
       </SheetTrigger>
-      <SheetContent
-        side="right"
-        showCloseButton={false}
-        className="w-full max-w-sm gap-0 overflow-y-auto sm:max-w-sm"
-      >
+      <SheetContent side="right" showCloseButton={false} className="w-full max-w-sm gap-0 overflow-y-auto sm:max-w-sm">
         {/* Same height as the site header, with the close button where the menu button was. */}
         <SheetHeader className="sticky top-0 z-10 h-(--header-h) shrink-0 flex-row items-center justify-between border-b bg-popover px-4 py-0">
           <SheetTitle className="font-heading text-base">{t("menu")}</SheetTitle>
@@ -281,8 +294,27 @@ function MobileMenu({ pathname }: { pathname: string }) {
             <div key={key} className="flex flex-col gap-4">
               <Separator />
               <div>
-                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t(key)}</p>
-                <ul className="flex flex-col gap-0.5">{links.map(item)}</ul>
+                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  {t(key)}
+                </p>
+                <ul className="flex flex-col gap-0.5">
+                  {links.map(item)}
+                  {key === "students"
+                    ? studentServices.map((service) => (
+                        <li key={service.href}>
+                          <SheetClose
+                            nativeButton={false}
+                            render={<a href={service.href} target="_blank" rel="noopener noreferrer" />}
+                            className={cn(rowClass, "justify-between gap-3")}
+                          >
+                            {service.title[locale]}
+                            <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                            <span className="sr-only">{tc("opensInNewTab")}</span>
+                          </SheetClose>
+                        </li>
+                      ))
+                    : null}
+                </ul>
               </div>
             </div>
           ))}

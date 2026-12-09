@@ -10,6 +10,7 @@ import { AboutCarousel } from "./about-carousel";
 import { TeamCarousel } from "./team-carousel";
 import { history, partners, studyTopics } from "@/lib/content/home";
 import { getVisibleStaff } from "@/lib/content-source";
+import { studentServicesFull } from "@/lib/site";
 
 function external(href: string) {
   return function ExternalLink(chunks: ReactNode) {
@@ -67,11 +68,56 @@ export async function ProgramsSection() {
                 className="mt-auto inline-flex items-center gap-1.5 self-start text-xs font-bold tracking-wider text-primary uppercase"
               >
                 {t("learnMore")}
-                <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRightIcon
+                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
             </article>
           ))}
         </div>
+      </Container>
+    </section>
+  );
+}
+
+/**
+ * Quick links for current students: the KhAI timetable and learning platform, which live on
+ * university sites. Each tile opens in a new tab and fills green on hover, like the header.
+ */
+export async function StudentServicesSection() {
+  const t = await getTranslations("Home.services");
+  const tc = await getTranslations("Common");
+  const locale = (await getLocale()) as Locale;
+
+  return (
+    <section id="students" aria-labelledby="students-title" className="border-b py-12 sm:py-14">
+      <Container className="grid gap-8 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-center lg:gap-12">
+        <SectionHeading id="students-title" title={t("title")} description={t("description")} align="start" />
+        <ul className="grid gap-px border bg-border sm:grid-cols-2 xl:grid-cols-4">
+          {studentServicesFull.map((service) => (
+            <li key={service.href} className="bg-background">
+              <a
+                href={service.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col gap-2 p-5 transition-colors outline-none hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground"
+              >
+                <span className="flex items-start justify-between gap-3 font-heading text-sm leading-snug font-bold uppercase">
+                  {service.title[locale]}
+                  <ArrowUpRightIcon
+                    className="size-4 shrink-0 text-primary transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-current group-focus-visible:text-current"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-primary-foreground/85 group-focus-visible:text-primary-foreground/85">
+                  {service.description[locale]}
+                </span>
+                <span className="sr-only">{tc("opensInNewTab")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -106,13 +152,13 @@ export async function TeamSection() {
               <figure className="flex h-full flex-col items-center text-center">
                 <div className="relative aspect-[250/320] w-full overflow-hidden bg-muted">
                   {person.photo ? (
-                  <Image
-                    src={person.photo.url}
-                    alt={person.name}
-                    fill
-                    sizes="(min-width: 1600px) 18rem, (min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 640px) 28vw, 66vw"
-                    className="object-cover"
-                  />
+                    <Image
+                      src={person.photo.url}
+                      alt={person.name}
+                      fill
+                      sizes="(min-width: 1600px) 18rem, (min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 640px) 28vw, 66vw"
+                      className="object-cover"
+                    />
                   ) : null}
                 </div>
                 <figcaption className="flex flex-col items-center gap-1.5 pt-5">
@@ -199,7 +245,10 @@ export async function AboutSection() {
               className="grid basis-full items-start gap-10 pl-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
             >
               <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
-                <span aria-hidden="true" className="absolute -top-3 -left-3 h-24 w-24 border-t-4 border-l-4 border-brand" />
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-3 -left-3 h-24 w-24 border-t-4 border-l-4 border-brand"
+                />
                 <Image
                   src={panel.image.src}
                   alt={panel.image.alt}

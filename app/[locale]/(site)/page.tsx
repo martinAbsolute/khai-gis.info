@@ -6,6 +6,7 @@ import {
   EmploymentSection,
   PartnersSection,
   ProgramsSection,
+  StudentServicesSection,
   TeamSection,
 } from "@/components/home/sections";
 import { PageStructuredData } from "@/components/site/page-structured-data";
@@ -24,6 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <PageStructuredData locale={locale} page="home" />
       <Hero />
       <ProgramsSection />
+      <StudentServicesSection />
       <TeamSection />
       <AboutSection />
       <PartnersSection />

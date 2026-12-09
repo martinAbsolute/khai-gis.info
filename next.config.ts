@@ -4,15 +4,15 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 /**
- * Former URLs → current ones. Former URLs were always locale-prefixed (/uk/..., /en/...);
- * Ukrainian is unprefixed and English lives under /en.
+ * Permanent redirects from the previous site's main pages. Its URLs always had a locale
+ * prefix (/uk/..., /en/...); Ukrainian is now unprefixed and English lives under /en.
+ * Individual news posts are not redirected.
  */
-const legacyPaths: Array<[from: string, to: string]> = [
-  ["/blog/international", "/news/international"],
-  ["/blog/:slug", "/news/:slug"],
-  ["/blog", "/news"],
+const formerPages: Array<[from: string, to: string]> = [
   ["/abit", "/admissions"],
   ["/stud", "/education-quality"],
+  ["/blog", "/news"],
+  ["/blog/international", "/news/international"],
   ["/gisdayteaser", "/gis-day"],
   ["/library", "/"],
   ["/internationalprojects", "/"],
@@ -31,13 +31,17 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async redirects() {
-    // Renamed paths. The /uk prefix itself is left to next-intl's
-    // proxy, which strips it (Ukrainian is unprefixed) and remembers the choice.
-    return legacyPaths
+    // /uk/... goes straight to the unprefixed URL, in one hop.
+    const locales = [
+      { prefix: "", target: "" },
+      { prefix: "/uk", target: "" },
+      { prefix: "/en", target: "/en" },
+    ];
+    return formerPages
       .flatMap(([from, to]) =>
-        ["", "/uk", "/en"].map((prefix) => ({
+        locales.map(({ prefix, target }) => ({
           source: `${prefix}${from}`,
-          destination: `${prefix}${to === "/" ? "" : to}` || "/",
+          destination: `${target}${to === "/" ? "" : to}` || "/",
           permanent: true,
         })),
       )

@@ -267,14 +267,18 @@ function Lightbox({
   );
 }
 
-/** The photo scaled to fit the stage (small originals scale up too); `hidden` only preloads it. */
+/**
+ * The original file, scaled to fit the stage (small originals scale up too). It bypasses the
+ * image optimizer on purpose: thumbnails are optimized, but an opened photo is shown at full
+ * quality and resolution. `hidden` only preloads it.
+ */
 function LightboxImage({ photo, hidden = false }: { photo: Photo; hidden?: boolean }) {
   return (
     <Image
       src={photo.src}
       alt={hidden ? "" : photo.alt}
       fill
-      sizes="(min-width: 640px) calc(100vw - 10rem), 100vw"
+      unoptimized
       loading="eager"
       draggable={false}
       aria-hidden={hidden || undefined}

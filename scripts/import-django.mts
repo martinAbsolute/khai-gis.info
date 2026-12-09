@@ -324,13 +324,11 @@ const localized = (uk: string) => (uk ? { uk } : undefined);
 type StagingRow = { kind: string; legacyId: number; data: unknown };
 const rows: StagingRow[] = [];
 
-/** English titles and tidied Ukrainian ones, by old id (scripts/import-django.titles.json). */
-type TitleOverrides = Record<"category" | "gallery" | "museum", Record<string, { uk?: string; en?: string }>>;
-const titleOverrides = JSON.parse(
-  readFileSync(new URL("./import-django.titles.json", import.meta.url), "utf8"),
-) as TitleOverrides;
-const titleOf = (kind: keyof TitleOverrides, id: number, uk: string) => {
-  const override = titleOverrides[kind][String(id)];
+/** English titles, tidied Ukrainian ones and corrected dates, by old id (scripts/import-django.overrides.json). */
+type Overrides = Record<"category" | "gallery" | "museum", Record<string, { uk?: string; en?: string; date?: string }>>;
+const overrides = JSON.parse(readFileSync(new URL("./import-django.overrides.json", import.meta.url), "utf8")) as Overrides;
+const titleOf = (kind: keyof Overrides, id: number, uk: string) => {
+  const override = overrides[kind][String(id)];
   return { uk: override?.uk ?? uk, ...(override?.en ? { en: override.en } : {}) };
 };
 
@@ -411,7 +409,7 @@ async function albumRows(kind: "gallery" | "museum", albums: Row[], items: Row[]
       data: {
         slug: str(a.slug),
         title: titleOf(kind, id, plainText(str(a.title))),
-        date: dayOf(a.created_at),
+        date: overrides[kind][String(id)]?.date ?? dayOf(a.created_at),
         ...(kind === "gallery" && a.category_id !== null ? { categoryLegacyId: Number(a.category_id) } : {}),
         items: uploaded.filter((x) => x !== null),
       },

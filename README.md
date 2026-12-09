@@ -11,10 +11,41 @@ vercel env pull .env.local   # Development CONVEX_DEPLOY_KEY
 pnpm dev                 # convex dev + next dev
 ```
 
-Deploys: Vercel runs `convex deploy --cmd 'pnpm run build'` (see `vercel.json`),
-using the per-environment `CONVEX_DEPLOY_KEY`.
+Deploys: Vercel pushes the Convex functions first (`convex deploy`), then runs
+`convex deploy --cmd 'pnpm run build'` (see `vercel.json`), using the
+per-environment `CONVEX_DEPLOY_KEY`. Functions go first because the build
+prerenders pages from Convex queries.
 
 Open http://localhost:3000.
+
+## Editors' area (/admin)
+
+News, galleries, museum and staff are edited at `/admin` and stored in Convex;
+photos and files go to Vercel Blob. Every signed-in user is an editor, admins
+also manage editors. Admins are created only from the CLI:
+
+```bash
+npx convex run users:createAdmin '{"username":"…","password":"…"}'          # dev
+npx convex run --prod users:createAdmin '{"username":"…","password":"…"}'   # production
+```
+
+Environment (see `.env.example`): `BLOB_READ_WRITE_TOKEN` and `REVALIDATE_SECRET`
+on Vercel; `SITE_URL` and the same `REVALIDATE_SECRET` on the Convex deployment,
+so publishing refreshes the cached public pages through `/api/revalidate`.
+
+## Importing the old site
+
+`scripts/import-django.mts` reads the old Django MySQL dump and `public_html`,
+uploads media to Blob (cached in `.import/uploads.json`) and writes
+`.import/rows.jsonl`. English album titles and corrected dates live in
+`scripts/import-django.overrides.json`. Then:
+
+```bash
+node scripts/import-django.mts <dump.sql> <public_html>
+npx convex import --table importRows --replace -y .import/rows.jsonl   # add --prod for production
+npx convex run importer:start                                          # upserts by old id; safe to re-run
+npx convex run importer:clear
+```
 
 ## Agent guidance
 

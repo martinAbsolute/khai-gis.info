@@ -90,7 +90,7 @@ async function AlbumTile({ kind, album, locale }: { kind: AlbumKind; album: Albu
         </Link>
       </h3>
       <p className="flex gap-4 text-sm text-muted-foreground">
-        <time dateTime={album.date}>{format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}</time>
+        <time dateTime={album.date.slice(0, 7)}>{format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}</time>
         <span>{count}</span>
       </p>
     </article>
@@ -180,7 +180,10 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
             <span className="flex flex-col gap-3">
               {album.description ? <span className="whitespace-pre-line">{album.description}</span> : null}
               <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                <time dateTime={album.date}>{format.dateTime(new Date(album.date), { dateStyle: "long" })}</time>
+                {/* Album dates are approximate (old albums were dated by upload), so month and year only. */}
+                <time dateTime={album.date.slice(0, 7)}>
+                  {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
+                </time>
                 <span>{museum ? t("exhibitCount", { count: album.items.length }) : t("photoCount", { count: album.items.length })}</span>
                 {album.category ? <span className="font-semibold tracking-wider text-primary uppercase">{album.category}</span> : null}
               </span>

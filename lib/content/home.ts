@@ -13,6 +13,11 @@ const assistant: Localized = { uk: "Асистент кафедри 407", en: "A
 const phdAssoc: Localized = { uk: "к.т.н., доцент", en: "PhD, Associate Professor" };
 const dscProf: Localized = { uk: "д.т.н., професор", en: "DSc, Professor" };
 
+/**
+ * The team as it was hard-coded before /admin existed. Only the import
+ * (scripts/import-django.mts) reads it, to seed an empty staff table; the site
+ * shows the team from Convex, edited in /admin/staff.
+ */
 export const staff: StaffMember[] = [
   {
     name: { uk: "Гребень Олександр Сергійович", en: "Alexander Greben" },

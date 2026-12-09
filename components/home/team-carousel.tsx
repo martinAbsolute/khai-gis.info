@@ -37,8 +37,14 @@ export function TeamCarousel({
     "static size-11 translate-none rounded-sm border-0 bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground";
 
   return (
-    <Carousel opts={{ align: "start", loop: true }} plugins={plugins} aria-label={label} className="mt-14">
-      <CarouselContent className="-ml-6">{children}</CarouselContent>
+    <Carousel opts={{ align: "center", loop: true }} plugins={plugins} aria-label={label} className="mt-14">
+      {/*
+        Scroll shadows: the row is centred with part of a card showing at each edge, and the
+        edges fade out, so cards slide in and out of view rather than being cut off.
+      */}
+      <div className="[--fade:14%] [mask-image:linear-gradient(to_right,transparent,black_var(--fade),black_calc(100%-var(--fade)),transparent)] sm:[--fade:8%] lg:[--fade:10%] xl:[--fade:6%]">
+        <CarouselContent className="ml-0">{children}</CarouselContent>
+      </div>
       <div className="mt-10 flex justify-center gap-2">
         <CarouselPrevious aria-label={previousLabel} className={control} />
         <CarouselNext aria-label={nextLabel} className={control} />

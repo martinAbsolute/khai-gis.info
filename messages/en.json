@@ -53,7 +53,6 @@
     "navigate": "Navigate",
     "contacts": "Contact",
     "rights": "All rights reserved.",
-    "developers": "Developers",
     "ctaNote": "And we will contact you"
   },
   "Forms": {
@@ -65,7 +64,7 @@
   },
   "Home": {
     "heroTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
-    "admissionsText": "Apply to Geodesy and Land Management (G18) and Space Monitoring of the Earth (E4)",
+    "ribbon": "Everyone is welcome to apply to our programmes ● Geodesy and Land Management ● (specialty G18) and ● Space Monitoring of the Earth ● (specialty E4 — Earth Sciences)",
     "admissionsCta": "How to apply",
     "stats": {
       "disciplines": "disciplines",
@@ -87,7 +86,7 @@
     },
     "team": {
       "title": "Faculty",
-      "description": "The department brings together highly qualified specialists: professors, doctors of sciences and PhDs.",
+      "description": "The department employs top-level specialists: professors, doctors of sciences and PhDs in engineering.",
       "previous": "Previous",
       "next": "Next"
     },
@@ -102,7 +101,9 @@
       "p4": "The department's lecturers regularly complete intensive professional development courses at <viu>Vancouver Island University</viu> (Canada).",
       "imageAlt1": "KhAI educational and laboratory building, a drone and a laser scanner",
       "imageAlt2": "Geoinformatics and cartography",
-      "imageAlt3": "Geodesy and navigation systems"
+      "imageAlt3": "Geodesy and navigation systems",
+      "previous": "Previous section",
+      "next": "Next section"
     },
     "partners": {
       "title": "Our partners",

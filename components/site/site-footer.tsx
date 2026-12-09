@@ -13,7 +13,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-/** Old-site footer: a dark call-back band, then centred links, socials and credits. */
+/** Old-site footer: a dark call-back band, then centred links, socials and copyright. */
 export async function SiteFooter() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Footer");
@@ -70,14 +70,9 @@ export async function SiteFooter() {
           </span>
         </address>
 
-        <div className="flex flex-col items-center gap-1.5 text-xs text-white/50">
-          <p>
-            © 2016–{year} {tc("departmentShort")}. {t("rights")} #KHAIGIS
-          </p>
-          <Link href="/contact#developers" className="text-[#ff4d74] transition-colors hover:text-white">
-            {t("developers")}
-          </Link>
-        </div>
+        <p className="text-xs text-white/50">
+          © 2016–{year} {tc("departmentShort")}. {t("rights")} #KHAIGIS
+        </p>
       </div>
     </footer>
   );

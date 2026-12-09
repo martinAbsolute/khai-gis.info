@@ -8,8 +8,8 @@ import { Container } from "@/components/site/section";
 import { getLatestPosts } from "@/lib/news";
 
 /**
- * Old-site hero: the terrain image, a centred uppercase title, the admissions
- * strip, the latest news, and the stats band along the bottom of the image.
+ * Old-site hero: the terrain image, a centred uppercase title, the scrolling
+ * admissions ribbon, the latest news, and the stats band along the bottom.
  */
 export async function Hero() {
   const t = await getTranslations("Home");
@@ -51,14 +51,31 @@ export async function Hero() {
           {t("heroTitle")}
         </h1>
 
+        {/* The old site's scrolling admissions ribbon: one link, two copies of the text on a loop. */}
         <Link
           href="/admissions"
-          className="group flex w-full max-w-4xl flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black/40 px-5 py-3 backdrop-blur-sm transition-colors hover:bg-black/55"
+          className="group relative block w-full max-w-4xl overflow-hidden bg-black/30 py-2.5 text-base font-bold text-brand backdrop-blur-[2px] transition-colors hover:bg-black/45 sm:text-lg"
         >
-          <span className="text-base font-bold text-brand sm:text-lg">{t("admissionsText")}</span>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-white uppercase">
-            {t("admissionsCta")}
-            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <span className="sr-only">
+            {t("ribbon")}. {t("admissionsCta")}
+          </span>
+          <span
+            aria-hidden="true"
+            className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused] motion-reduce:hidden"
+          >
+            {[0, 1].map((copy) => (
+              <span key={copy} className="flex shrink-0 items-center gap-3 pr-16 whitespace-nowrap">
+                {t("ribbon")}
+                <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-white uppercase">
+                  {t("admissionsCta")}
+                  <ArrowRightIcon className="size-4" />
+                </span>
+              </span>
+            ))}
+          </span>
+          {/* Reduced motion: the same text, still, wrapping as needed. */}
+          <span aria-hidden="true" className="hidden px-5 motion-reduce:block">
+            {t("ribbon")}
           </span>
         </Link>
 
@@ -71,7 +88,10 @@ export async function Hero() {
         ) : null}
       </Container>
 
-      {/* Stats band over the bottom of the image; a photo fades in on hover, as on the old site. */}
+      {/*
+        Stats band over the bottom of the image. On wide screens, as on the old site, hovering a
+        stat slides a white panel up behind it and a photo up and out above it, fading in.
+      */}
       <ul className="grid grid-cols-2 border-t border-white/15 bg-black/25 backdrop-blur-[2px] lg:grid-cols-4 lg:bg-transparent lg:backdrop-blur-none">
         {stats.map(({ value, label, href }, i) => (
           <li
@@ -80,22 +100,29 @@ export async function Hero() {
           >
             <a
               href={href}
-              className="group relative isolate flex h-full min-h-40 flex-col items-center justify-center gap-3 overflow-hidden px-4 py-8 text-center sm:min-h-44"
+              className="group relative isolate flex h-full min-h-40 flex-col items-center justify-center gap-3 px-4 py-8 text-center outline-none sm:min-h-44"
             >
-              <Image
-                src={`/images/home/stat-${i + 1}.jpg`}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="-z-10 object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-              />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-black/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute inset-x-0 bottom-full hidden aspect-[475/240] translate-y-1/2 overflow-hidden opacity-0 transition-[translate,opacity] duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 lg:block"
+              >
+                <Image src={`/images/home/stat-${i + 1}.jpg`} alt="" fill sizes="25vw" className="object-cover" />
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 hidden translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 lg:block"
               />
-              <Image src={`/images/home/icons/stat-${i + 1}.png`} alt="" width={45} height={45} className="size-11" />
+              <Image
+                src={`/images/home/icons/stat-${i + 1}.png`}
+                alt=""
+                width={45}
+                height={45}
+                className="size-11 transition-[filter] duration-300 lg:group-hover:invert-[.6] lg:group-focus-visible:invert-[.6]"
+              />
               <span className="font-heading text-xl font-black text-brand sm:text-2xl">{value}</span>
-              <span className="text-xs tracking-wider text-white/90 uppercase sm:text-sm">{label}</span>
+              <span className="text-xs tracking-wider text-white/90 uppercase transition-colors duration-300 sm:text-sm lg:group-hover:text-neutral-600 lg:group-focus-visible:text-neutral-600">
+                {label}
+              </span>
             </a>
           </li>
         ))}

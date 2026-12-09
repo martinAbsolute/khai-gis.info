@@ -12,6 +12,7 @@ export function SectionHeading({
   align = "center",
   id,
   className,
+  descriptionClassName,
   as: Heading = "h2",
 }: {
   title: ReactNode;
@@ -19,6 +20,7 @@ export function SectionHeading({
   align?: "center" | "start";
   id?: string;
   className?: string;
+  descriptionClassName?: string;
   as?: "h1" | "h2";
 }) {
   return (
@@ -37,7 +39,9 @@ export function SectionHeading({
         {title}
       </Heading>
       {description ? (
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">{description}</p>
+        <p className={cn("max-w-2xl text-base leading-relaxed text-muted-foreground", descriptionClassName)}>
+          {description}
+        </p>
       ) : null}
     </div>
   );

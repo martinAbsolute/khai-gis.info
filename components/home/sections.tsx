@@ -1,13 +1,13 @@
 import Image from "next/image";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { Container, SectionHeading } from "@/components/site/section";
 import { CarouselItem } from "@/components/ui/carousel";
+import { AboutCarousel } from "./about-carousel";
 import { TeamCarousel } from "./team-carousel";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { history, partners, staff, studyTopics } from "@/lib/content/home";
 
 function external(href: string) {
@@ -83,17 +83,30 @@ export async function TeamSection() {
   return (
     <section id="team" aria-labelledby="team-title" className="overflow-hidden py-20 sm:py-24">
       <Container>
-        <SectionHeading id="team-title" title={t("title")} description={t("description")} />
+        {/* The description runs on one line from tablet width up. */}
+        <SectionHeading
+          id="team-title"
+          title={t("title")}
+          description={t("description")}
+          className="max-w-none"
+          descriptionClassName="max-w-none md:text-[clamp(0.8rem,1.55vw,1rem)] md:whitespace-nowrap"
+        />
+      </Container>
+      {/* Full-bleed row (capped on very wide screens) so cards peek in at both faded edges. */}
+      <div className="mx-auto max-w-[100rem]">
         <TeamCarousel label={t("title")} previousLabel={t("previous")} nextLabel={t("next")}>
           {staff.map((person) => (
-            <CarouselItem key={person.photo} className="basis-[70%] pl-6 sm:basis-1/3 lg:basis-1/4 xl:basis-1/5">
+            <CarouselItem
+              key={person.photo}
+              className="basis-[66.666%] px-4 sm:basis-[28.57%] sm:px-5 lg:basis-[22.22%] lg:px-6 xl:basis-[18.18%] xl:px-7"
+            >
               <figure className="flex h-full flex-col items-center text-center">
                 <div className="relative aspect-[250/320] w-full overflow-hidden bg-muted">
                   <Image
                     src={person.photo}
                     alt={person.name[locale]}
                     fill
-                    sizes="(min-width: 1280px) 15rem, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 70vw"
+                    sizes="(min-width: 1600px) 18rem, (min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 640px) 28vw, 66vw"
                     className="object-cover"
                   />
                 </div>
@@ -106,7 +119,7 @@ export async function TeamSection() {
             </CarouselItem>
           ))}
         </TeamCarousel>
-      </Container>
+      </div>
     </section>
   );
 }
@@ -169,55 +182,37 @@ export async function AboutSection() {
     <section id="about" aria-labelledby="about-title" className="py-20 sm:py-24">
       <Container>
         <SectionHeading id="about-title" title={t("title")} />
-        <Tabs defaultValue="department" className="mt-10 gap-12">
-          {/* The old site's "Dept 407 ▸ History ▸ What we study" strip. */}
-          <div className="border-y bg-muted/70">
-            <TabsList
-              variant="line"
-              className="mx-auto h-auto! w-full flex-wrap justify-center gap-x-1 gap-y-0 bg-transparent p-0"
-            >
-              {panels.map((panel, i) => (
-                <Fragment key={panel.value}>
-                  {i > 0 ? (
-                    <span aria-hidden="true" className="text-xs text-brand">
-                      ▸
-                    </span>
-                  ) : null}
-                  <TabsTrigger
-                    value={panel.value}
-                    className="h-12 flex-none rounded-none px-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase after:hidden hover:text-primary data-active:text-brand-blue data-active:shadow-none sm:text-sm"
-                  >
-                    {panel.label}
-                  </TabsTrigger>
-                </Fragment>
-              ))}
-            </TabsList>
-          </div>
+        <AboutCarousel
+          label={t("title")}
+          slideTitles={panels.map((panel) => panel.label)}
+          previousLabel={t("previous")}
+          nextLabel={t("next")}
+        >
           {panels.map((panel) => (
-            <TabsContent
+            <CarouselItem
               key={panel.value}
-              value={panel.value}
-              keepMounted
-              className="grid items-center gap-10 text-base data-hidden:hidden lg:grid-cols-2 lg:gap-16"
+              className="grid basis-full items-center gap-10 pl-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
             >
-              <Image
-                src={panel.image.src}
-                alt={panel.image.alt}
-                width={432}
-                height={685}
-                sizes="(min-width: 640px) 27rem, 85vw"
-                className="mx-auto h-auto w-full max-w-[22rem] sm:max-w-[27rem]"
-              />
+              <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
+                <span aria-hidden="true" className="absolute -top-3 -left-3 h-24 w-24 border-t-4 border-l-4 border-brand" />
+                <Image
+                  src={panel.image.src}
+                  alt={panel.image.alt}
+                  width={432}
+                  height={685}
+                  sizes="(min-width: 640px) 26rem, 85vw"
+                  className="relative h-auto w-full"
+                />
+              </div>
               <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="font-heading text-xl font-black text-brand-blue uppercase">{panel.label}</h3>
-                  <span aria-hidden="true" className="h-6 w-1 shrink-0 bg-brand" />
-                </div>
+                <h3 className="font-heading text-2xl font-black text-brand-blue uppercase sm:text-3xl">
+                  {panel.label}
+                </h3>
                 {panel.content}
               </div>
-            </TabsContent>
+            </CarouselItem>
           ))}
-        </Tabs>
+        </AboutCarousel>
       </Container>
     </section>
   );

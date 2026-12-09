@@ -37,7 +37,7 @@ export function TeamCarousel({
     "static size-11 translate-none rounded-sm border-0 bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground";
 
   return (
-    <Carousel opts={{ align: "center", loop: true }} plugins={plugins} aria-label={label} className="mt-14">
+    <Carousel opts={{ align: "center", loop: true }} plugins={plugins} aria-label={label} className="mt-10">
       {/*
         Scroll shadows: the row is centred with part of a card showing at each edge, and the
         edges fade out, so cards slide in and out of view rather than being cut off.

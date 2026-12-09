@@ -47,7 +47,7 @@ export function AboutCarousel({
       setApi={setApi}
       opts={{ loop: true, duration: 28 }}
       aria-label={label}
-      className="mt-14"
+      className="mt-10"
     >
       {/* Slides can be dragged with the mouse; the hand cursor shows it. Text stays selectable. */}
       <CarouselContent className="-ml-10 cursor-grab active:cursor-grabbing">{children}</CarouselContent>

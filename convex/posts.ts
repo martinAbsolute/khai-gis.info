@@ -3,6 +3,7 @@ import { ConvexError, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, query, type MutationCtx } from "./_generated/server";
 import { requireEditor } from "./lib/access";
+import { bodyPreview } from "./lib/preview";
 import { resolvePublication, revalidate } from "./lib/publishing";
 import { isValidSlug, slugify } from "./lib/slug";
 import {
@@ -26,6 +27,8 @@ function toCard(post: Doc<"posts">, lang: "uk" | "en") {
     slug: post.slug,
     title: t.title,
     excerpt: t.excerpt,
+    /** The opening of the body, for the news list (the excerpt is a one-line teaser). */
+    preview: bodyPreview(t.body),
     date: post.date,
     category: post.category,
     cover: post.cover,

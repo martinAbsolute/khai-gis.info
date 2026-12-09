@@ -4,17 +4,19 @@ import { ArrowRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { NewsCard } from "@/components/news/news-card";
+import { NewsCarousel } from "@/components/home/news-carousel";
 import { Container } from "@/components/site/section";
 import { getLatestPosts } from "@/lib/news";
 
 /**
  * Old-site hero: the terrain image, a centred uppercase title, the scrolling
- * admissions ribbon, the latest news, and the stats band along the bottom.
+ * admissions ribbon, the latest news as a carousel, and the stats band along the bottom,
+ * all inside the first screen on desktop.
  */
 export async function Hero() {
   const t = await getTranslations("Home");
   const locale = (await getLocale()) as Locale;
-  const posts = await getLatestPosts(locale, 3);
+  const posts = await getLatestPosts(locale, 9);
 
   const stats = [
     { value: "62", label: t("stats.disciplines"), href: "#about" },
@@ -37,31 +39,38 @@ export async function Hero() {
         sizes="100vw"
         className="-z-20 object-cover object-center"
       />
-      {/* Just enough shade for the header and title; the image stays vivid. */}
+      {/* Shade under the header, then a black fade over the bottom third so the green and white type on top of it reads. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.18)_32%,rgb(0_0_0/0.12)_62%,rgb(0_0_0/0.4)_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(0_0_0/0.55)_0%,rgb(0_0_0/0.15)_28%,rgb(0_0_0/0.1)_55%,rgb(0_0_0/0.55)_78%,rgb(0_0_0/0.85)_100%)]"
       />
 
-      <Container className="flex flex-1 flex-col items-center justify-center gap-8 pt-32 pb-14 text-center">
+      {/*
+        Sized from the viewport height on wide screens, so the title, ribbon, news and stats band
+        all fit in the first screen, from 1280x720 laptops up.
+      */}
+      <Container className="flex flex-1 flex-col items-center justify-center gap-5 pt-[calc(var(--header-h)+1.5rem)] pb-8 text-center lg:gap-[clamp(1rem,2.6svh,2rem)] lg:pt-[calc(var(--header-h)+clamp(0.5rem,3svh,3rem))] lg:pb-[clamp(1rem,3svh,2.5rem)]">
         <h1
           id="hero-title"
-          className="max-w-4xl font-heading text-[min(2.25rem,calc((100vw-2rem)/11.5))] leading-[1.12] font-black tracking-tight uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-[3.2rem]"
+          className="max-w-4xl font-heading 2xl:max-w-5xl text-[min(2.25rem,calc((100vw-2rem)/11.5))] leading-[1.12] font-black tracking-tight uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-[clamp(2.25rem,5.4svh,3.2rem)]"
         >
           {t("heroTitle")}
         </h1>
 
-        {/* The old site's scrolling admissions ribbon: one link, two copies of the text on a loop. */}
+        {/*
+          The old site's scrolling admissions ribbon (a <marquee>): one link, two copies of the
+          text on a loop. It always scrolls, as it did there; hovering or focusing it stops it.
+        */}
         <Link
           href="/admissions"
-          className="group relative block w-full max-w-4xl overflow-hidden bg-black/30 py-2.5 text-base font-bold text-brand backdrop-blur-[2px] transition-colors hover:bg-black/45 sm:text-lg"
+          className="group relative block w-full max-w-4xl overflow-hidden 2xl:max-w-5xl bg-black/35 py-2 text-base font-bold text-brand backdrop-blur-[2px] transition-colors [mask-image:linear-gradient(90deg,transparent,black_4%,black_96%,transparent)] hover:bg-black/50 sm:text-lg"
         >
           <span className="sr-only">
             {t("ribbon")}. {t("admissionsCta")}
           </span>
           <span
             aria-hidden="true"
-            className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused] motion-reduce:hidden"
+            className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused]"
           >
             {[0, 1].map((copy) => (
               <span key={copy} className="flex shrink-0 items-center gap-3 pr-16 whitespace-nowrap">
@@ -73,17 +82,15 @@ export async function Hero() {
               </span>
             ))}
           </span>
-          {/* Reduced motion: the same text, still, wrapping as needed. */}
-          <span aria-hidden="true" className="hidden px-5 motion-reduce:block">
-            {t("ribbon")}
-          </span>
         </Link>
 
         {posts.length > 0 ? (
-          <div className="grid w-full max-w-5xl gap-5 md:grid-cols-3">
-            {posts.map((post) => (
-              <NewsCard key={post.slug} post={post} variant="hero" />
-            ))}
+          <div className="w-full max-w-5xl 2xl:max-w-6xl">
+            <NewsCarousel label={t("latestNews")}>
+              {posts.map((post) => (
+                <NewsCard key={post.slug} post={post} variant="hero" />
+              ))}
+            </NewsCarousel>
           </div>
         ) : null}
       </Container>
@@ -92,7 +99,7 @@ export async function Hero() {
         Stats band over the bottom of the image. On wide screens, as on the old site, hovering a
         stat slides a white panel up behind it and a photo up and out above it, fading in.
       */}
-      <ul className="grid grid-cols-2 border-t border-white/15 bg-black/25 backdrop-blur-[2px] lg:grid-cols-4 lg:bg-transparent lg:backdrop-blur-none">
+      <ul className="grid grid-cols-2 border-t border-white/15 bg-black/30 backdrop-blur-[2px] lg:grid-cols-4 lg:bg-transparent lg:backdrop-blur-none">
         {stats.map(({ value, label, href }, i) => (
           <li
             key={label}
@@ -100,7 +107,7 @@ export async function Hero() {
           >
             <a
               href={href}
-              className="group relative isolate flex h-full min-h-40 flex-col items-center justify-center gap-3 px-4 py-8 text-center outline-none sm:min-h-44"
+              className="group relative isolate flex h-full min-h-40 flex-col items-center justify-center gap-3 px-4 py-8 text-center outline-none sm:min-h-44 lg:min-h-0 lg:gap-[clamp(0.25rem,1.2svh,0.75rem)] lg:py-[clamp(0.75rem,2.6svh,2rem)]"
             >
               <span
                 aria-hidden="true"
@@ -117,7 +124,7 @@ export async function Hero() {
                 alt=""
                 width={45}
                 height={45}
-                className="size-11 transition-[filter] duration-300 lg:group-hover:invert-[.6] lg:group-focus-visible:invert-[.6]"
+                className="size-11 transition-[filter] lg:size-[clamp(2rem,5svh,2.75rem)] duration-300 lg:group-hover:invert-[.6] lg:group-focus-visible:invert-[.6]"
               />
               <span className="font-heading text-xl font-black text-brand sm:text-2xl">{value}</span>
               <span className="text-xs tracking-wider text-white/90 uppercase transition-colors duration-300 sm:text-sm lg:group-hover:text-neutral-600 lg:group-focus-visible:text-neutral-600">

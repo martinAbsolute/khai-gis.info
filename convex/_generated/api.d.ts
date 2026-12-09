@@ -13,6 +13,7 @@ import type * as auth from "../auth.js";
 import type * as dashboard from "../dashboard.js";
 import type * as importer from "../importer.js";
 import type * as lib_access from "../lib/access.js";
+import type * as lib_preview from "../lib/preview.js";
 import type * as lib_publishing from "../lib/publishing.js";
 import type * as lib_slug from "../lib/slug.js";
 import type * as model from "../model.js";
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   dashboard: typeof dashboard;
   importer: typeof importer;
   "lib/access": typeof lib_access;
+  "lib/preview": typeof lib_preview;
   "lib/publishing": typeof lib_publishing;
   "lib/slug": typeof lib_slug;
   model: typeof model;

@@ -11,6 +11,8 @@ import { social } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { NewsCard } from "./news-card";
 
+const LIST_ID = "news-list";
+
 /** Category filter + post list + pager, shared by /news and /news/international. */
 export async function NewsList({ category, page = 1 }: { category?: NewsCategory; page?: number }) {
   const locale = (await getLocale()) as Locale;
@@ -19,18 +21,22 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
   const basePath = category === "international" ? "/news/international" : "/news";
 
   const filters = [
-    { label: t("all"), href: "/news", active: !category },
-    { label: t("internationalTitle"), href: "/news/international", active: category === "international" },
+    { label: t("all"), href: `/news#${LIST_ID}`, active: !category },
+    { label: t("internationalTitle"), href: `/news/international#${LIST_ID}`, active: category === "international" },
   ];
 
   return (
-    <div className="flex flex-col gap-8">
+    // Filters and pages link to #news-list, so a click lands on the list under the header
+    // instead of the top of the page; the newest-first list is what the reader came for.
+    <div id={LIST_ID} className="flex flex-col gap-8">
       <NewsFilters label={t("title")} filters={filters} />
 
       {posts.length > 0 ? (
         <>
+          {/* The newest post leads the first page. */}
+          {current === 1 ? <NewsCard post={posts[0]} variant="featured" /> : null}
           <div className="flex flex-col">
-            {posts.map((post) => (
+            {(current === 1 ? posts.slice(1) : posts).map((post) => (
               <NewsCard key={post.slug} post={post} />
             ))}
           </div>
@@ -62,15 +68,17 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
 
 function NewsFilters({ label, filters }: { label: string; filters: { label: string; href: string; active: boolean }[] }) {
   return (
-    <nav aria-label={label} className="flex flex-wrap gap-2">
+    <nav aria-label={label} className="flex flex-wrap gap-x-6 border-b">
       {filters.map((filter) => (
         <Link
           key={filter.href}
           href={filter.href}
           aria-current={filter.active ? "page" : undefined}
           className={cn(
-            "inline-flex h-9 items-center rounded-sm px-4 text-xs font-semibold tracking-wider uppercase transition-colors",
-            filter.active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-primary",
+            "-mb-px inline-flex h-11 items-center border-b-2 text-xs font-semibold tracking-wider uppercase transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+            filter.active
+              ? "border-brand text-foreground"
+              : "border-transparent text-muted-foreground hover:border-brand/40 hover:text-primary",
           )}
         >
           {filter.label}
@@ -83,20 +91,21 @@ function NewsFilters({ label, filters }: { label: string; filters: { label: stri
 /** Placeholder while the list streams in (the page number comes from the URL). */
 export function NewsListSkeleton() {
   return (
-    <div className="flex flex-col gap-8" aria-hidden="true">
-      <div className="flex gap-2">
-        <Skeleton className="h-9 w-28 rounded-sm" />
-        <Skeleton className="h-9 w-48 rounded-sm" />
+    <div id={LIST_ID} className="flex flex-col gap-8" aria-hidden="true">
+      <div className="flex gap-6 border-b pb-3">
+        <Skeleton className="h-5 w-24" />
+        <Skeleton className="h-5 w-44" />
       </div>
+      <Skeleton className="h-[26rem] w-full" />
       {Array.from({ length: 3 }, (_, i) => (
-        <div key={i} className="grid gap-6 border-b py-10 first:pt-0 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,22rem)] md:gap-8">
+        <div key={i} className="grid gap-6 border-b py-10 first:pt-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]">
           <Skeleton className="h-16 w-16" />
           <div className="flex flex-col gap-3">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-6 w-3/4" />
             <Skeleton className="h-16 w-full" />
           </div>
-          <Skeleton className="aspect-[3/2]" />
+          <Skeleton className="aspect-[3/2] md:col-start-2 lg:col-start-auto" />
         </div>
       ))}
     </div>
@@ -114,7 +123,7 @@ function Pager({
   pageCount: number;
   labels: { nav: string; previous: string; next: string; page: (n: number) => string };
 }) {
-  const href = (n: number) => (n === 1 ? basePath : `${basePath}?page=${n}`);
+  const href = (n: number) => `${n === 1 ? basePath : `${basePath}?page=${n}`}#${LIST_ID}`;
   // First, last, and the current page with its neighbours; gaps become "…".
   const shown = [...new Set([1, page - 1, page, page + 1, pageCount])].filter((n) => n >= 1 && n <= pageCount).sort((a, b) => a - b);
   const square =

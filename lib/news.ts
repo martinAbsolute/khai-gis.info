@@ -9,6 +9,8 @@ export type NewsPost = {
   slug: string;
   title: string;
   excerpt: string;
+  /** The first paragraphs of the body, and whether the post goes on past them. */
+  preview: { paragraphs: string[]; truncated: boolean };
   date: string; // YYYY-MM-DD
   category: NewsCategory;
   cover?: { src: string; alt: string };
@@ -23,6 +25,7 @@ function toNewsPost(card: Card): NewsPost {
     slug: card.slug,
     title: card.title,
     excerpt: card.excerpt,
+    preview: card.preview,
     date: card.date,
     category: card.category,
     cover: card.cover ? { src: card.cover.url, alt: card.title } : undefined,

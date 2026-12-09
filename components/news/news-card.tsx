@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { ArrowRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { NewsPost } from "@/lib/news";
 
 /**
  * Two layouts from the old site:
  * - "hero": image tile with a dark caption, on the home hero
- * - "list": a row with a big date, title, excerpt and image, on /news
+ * - "featured": the newest post, large, at the top of /news
+ * - "list": a row with a big date, title, the opening paragraphs and image, on /news
  */
-export async function NewsCard({ post, variant = "list" }: { post: NewsPost; variant?: "hero" | "list" }) {
+export async function NewsCard({ post, variant = "list" }: { post: NewsPost; variant?: "hero" | "featured" | "list" }) {
   const format = await getFormatter();
   const t = await getTranslations("Common");
   const tc = await getTranslations("News.categories");
@@ -17,13 +19,14 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
 
   if (variant === "hero") {
     return (
-      <article className="group relative isolate flex aspect-[3/2] flex-col justify-end overflow-hidden bg-black/40 text-left">
+      <article className="group relative isolate flex aspect-[16/10] flex-col justify-end overflow-hidden bg-black/40 text-left lg:aspect-video">
         {post.cover ? (
           <Image
             src={post.cover.src}
             alt={post.cover.alt}
             fill
-            sizes="(min-width: 768px) 22rem, 100vw"
+            draggable={false}
+            sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
             className="-z-10 object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : null}
@@ -42,32 +45,96 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
     );
   }
 
+  // The old blog showed the opening of each post; fall back to the teaser when a post has no body text.
+  const paragraphs =
+    post.preview.paragraphs.length > 0
+      ? post.preview.paragraphs
+      : post.excerpt && post.excerpt !== post.title
+        ? [post.excerpt]
+        : [];
+  const day = format.dateTime(date, { day: "numeric" });
+  // Month as it reads after a day ("8 жовтня", not "жовтень"), without the day itself.
+  const month = format.dateTime(date, { day: "numeric", month: "long" }).replace(/\d+/g, "").trim();
+  const year = format.dateTime(date, { year: "numeric" });
+  const readMore = (color = "text-brand-red") => (
+    <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${color}`}>
+      {t("readMore")}
+      <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+    </span>
+  );
+
+  if (variant === "featured") {
+    return (
+      <article className="group relative grid overflow-hidden bg-ink text-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-black/40 lg:aspect-auto lg:min-h-[26rem]">
+          {post.cover ? (
+            <Image
+              src={post.cover.src}
+              alt={post.cover.alt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 45rem, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : null}
+        </div>
+        <div className="flex flex-col gap-4 p-6 sm:p-8 lg:p-10">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold tracking-wider uppercase">
+            <span className="bg-brand px-2 py-1 text-white">{tc(post.category)}</span>
+            <time dateTime={post.date} className="text-white/70">
+              {format.dateTime(date, { dateStyle: "long" })}
+            </time>
+          </p>
+          <h2 className="font-heading text-2xl leading-tight font-black uppercase sm:text-3xl">
+            <Link href={href} className="transition-colors after:absolute after:inset-0 group-hover:text-brand">
+              {post.title}
+            </Link>
+          </h2>
+          <div className="flex flex-col gap-3 text-sm leading-relaxed text-white/75 sm:text-base [&>p:nth-child(n+3)]:max-lg:hidden">
+            {paragraphs.slice(0, 4).map((text, i) => (
+              <p key={i} className="line-clamp-5">
+                {text}
+              </p>
+            ))}
+          </div>
+          <div className="mt-auto pt-2">{readMore("text-[#ff4d74]")}</div>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <article className="group relative grid gap-6 border-b py-10 first:pt-0 last:border-b-0 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,22rem)] md:gap-8">
-      <p className="flex flex-row items-baseline gap-2 font-heading md:flex-col md:items-center md:gap-0 md:border-r-2 md:border-brand md:pr-6">
+    <article className="group relative grid gap-5 border-b py-10 first:pt-0 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]">
+      <p className="flex flex-row items-baseline gap-2 font-heading md:flex-col md:items-center md:gap-1 md:border-r-2 md:border-brand md:pr-5 md:text-center">
         <time dateTime={post.date} className="contents">
-          <span className="text-3xl font-black text-foreground">{format.dateTime(date, { day: "numeric" })}</span>
-          <span className="text-xs text-muted-foreground uppercase">{format.dateTime(date, { month: "short" })}</span>
-          <span className="text-xs text-muted-foreground">{format.dateTime(date, { year: "numeric" })}</span>
+          <span className="text-3xl leading-none font-black text-brand-blue md:text-4xl">{day}</span>
+          <span className="text-xs font-semibold text-muted-foreground uppercase">{month}</span>
+          <span className="text-xs text-muted-foreground">{year}</span>
         </time>
       </p>
-      <div className="flex flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-3">
         <p className="text-xs font-semibold tracking-wider text-primary uppercase">{tc(post.category)}</p>
-        <h2 className="font-heading text-lg leading-snug font-extrabold uppercase">
+        <h2 className="font-heading text-lg leading-snug font-extrabold uppercase sm:text-xl">
           <Link href={href} className="transition-colors after:absolute after:inset-0 group-hover:text-primary">
             {post.title}
           </Link>
         </h2>
-        {post.excerpt ? <p className="line-clamp-4 leading-relaxed text-muted-foreground">{post.excerpt}</p> : null}
-        <span className="text-sm font-medium text-brand-red">{t("readMore")}</span>
+        {paragraphs.length > 0 ? (
+          <div className="flex flex-col gap-2.5 leading-relaxed text-muted-foreground max-sm:[&>p:nth-child(n+3)]:hidden">
+            {paragraphs.map((text, i) => (
+              <p key={i}>{text}</p>
+            ))}
+          </div>
+        ) : null}
+        <div className="pt-1">{readMore()}</div>
       </div>
       {post.cover ? (
-        <div className="relative aspect-[3/2] overflow-hidden bg-muted">
+        <div className="relative aspect-[3/2] self-start overflow-hidden bg-muted max-md:order-first md:col-start-2 lg:col-start-auto">
           <Image
             src={post.cover.src}
             alt={post.cover.alt}
             fill
-            sizes="(min-width: 768px) 22rem, 100vw"
+            sizes="(min-width: 1024px) 20rem, (min-width: 768px) 80vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>

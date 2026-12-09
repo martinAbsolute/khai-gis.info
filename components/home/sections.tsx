@@ -42,10 +42,10 @@ export async function ProgramsSection() {
   ];
 
   return (
-    <section id="programs" aria-labelledby="programs-title" className="bg-muted/70 py-20 sm:py-24">
+    <section id="programs" aria-labelledby="programs-title" className="bg-muted/70 py-16 sm:py-20">
       <Container>
         <SectionHeading id="programs-title" title={t("title")} description={t("description")} />
-        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-10">
+        <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-10">
           {programs.map((program) => (
             <article key={program.code} className="group flex flex-col gap-5 border-l-4 border-brand pl-5 sm:pl-6">
               <div className="relative aspect-[1650/650] overflow-hidden bg-muted">
@@ -84,7 +84,7 @@ export async function TeamSection() {
   if (staff.length === 0) return null;
 
   return (
-    <section id="team" aria-labelledby="team-title" className="overflow-hidden py-20 sm:py-24">
+    <section id="team" aria-labelledby="team-title" className="overflow-hidden py-16 sm:py-20">
       <Container>
         {/* The description runs on one line from tablet width up. */}
         <SectionHeading
@@ -184,7 +184,7 @@ export async function AboutSection() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="py-20 sm:py-24">
+    <section id="about" aria-labelledby="about-title" className="pt-4 pb-16 sm:pt-6 sm:pb-20">
       <Container>
         <SectionHeading id="about-title" title={t("title")} />
         <AboutCarousel
@@ -196,7 +196,7 @@ export async function AboutSection() {
           {panels.map((panel) => (
             <CarouselItem
               key={panel.value}
-              className="grid basis-full items-center gap-10 pl-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
+              className="grid basis-full items-start gap-10 pl-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"
             >
               <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[26rem]">
                 <span aria-hidden="true" className="absolute -top-3 -left-3 h-24 w-24 border-t-4 border-l-4 border-brand" />
@@ -209,7 +209,7 @@ export async function AboutSection() {
                   className="relative h-auto w-full"
                 />
               </div>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-6 lg:pt-6">
                 <h3 className="font-heading text-2xl font-black text-brand-blue uppercase sm:text-3xl">
                   {panel.label}
                 </h3>
@@ -228,11 +228,11 @@ export async function PartnersSection() {
   const locale = (await getLocale()) as Locale;
 
   return (
-    <section id="partners" aria-labelledby="partners-title" className="bg-muted/70 py-20 sm:py-24">
+    <section id="partners" aria-labelledby="partners-title" className="bg-muted/70 py-16 sm:py-20">
       <Container>
         <SectionHeading id="partners-title" title={t("title")} description={t("description")} />
         {/* A logo wall: hairline grid, logos in grey until hovered or focused. */}
-        <ul className="mt-14 grid grid-cols-2 gap-px border bg-border md:grid-cols-5">
+        <ul className="mt-10 grid grid-cols-2 gap-px border bg-border md:grid-cols-5">
           {partners.map((partner) => (
             <li key={partner.name} className="bg-background">
               <a
@@ -287,10 +287,10 @@ export async function EmploymentSection() {
   ];
 
   return (
-    <section aria-labelledby="employment-title" className="py-20 sm:py-24">
+    <section aria-labelledby="employment-title" className="py-16 sm:py-20">
       <Container>
         <SectionHeading id="employment-title" title={t("title")} />
-        <ul className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ title, text }, i) => (
             <li key={title} className="flex gap-5">
               <Image

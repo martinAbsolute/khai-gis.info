@@ -5,13 +5,13 @@ import type { Locale } from "@/i18n/routing";
 import { Container, PageHeader } from "@/components/site/section";
 import { qualityYears } from "@/lib/content/education-quality";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/site/page-structured-data";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/education-quality">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "EducationQuality" });
-  return pageMetadata({ locale, href: "/education-quality", title: t("title"), description: t("description") });
+  return pageMetadata({ locale, page: "educationQuality" });
 }
 
 export default async function EducationQualityPage({ params }: PageProps<"/[locale]/education-quality">) {
@@ -21,6 +21,7 @@ export default async function EducationQualityPage({ params }: PageProps<"/[loca
 
   return (
     <>
+      <PageStructuredData locale={locale} page="educationQuality" />
       <PageHeader title={t("title")} description={t("description")} />
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[12rem_minmax(0,1fr)]">

@@ -27,7 +27,23 @@ export const contact = {
   street: { uk: "вул. Вадима Манька, 17", en: "17 Vadyma Manka St." } satisfies Localized,
   city: { uk: "Харків", en: "Kharkiv" } satisfies Localized,
   postalCode: "61070",
+  /** Where to find people inside the building. */
+  rooms: [
+    { number: "208", label: { uk: "Викладацька", en: "Faculty office" } satisfies Localized },
+    { number: "307", label: { uk: "Кабінет завідувача", en: "Head of department" } satisfies Localized },
+    { number: "301", label: { uk: "Центр ГІС", en: "GIS Centre" } satisfies Localized },
+  ],
 } as const;
+
+/** Chat links for a phone number in international format (+380…). */
+export function messengerLinks(tel: string) {
+  const digits = tel.replace(/\D/g, "");
+  return [
+    { name: "telegram", label: "Telegram", href: `https://t.me/+${digits}`, color: "#26A5E4" },
+    { name: "viber", label: "Viber", href: `viber://chat?number=%2B${digits}`, color: "#7360F2" },
+    { name: "whatsapp", label: "WhatsApp", href: `https://wa.me/${digits}`, color: "#25D366" },
+  ] as const;
+}
 
 export const studentProjects: Array<{ href: string; title: Localized }> = [
   {

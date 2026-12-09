@@ -3,7 +3,7 @@ import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Редакторам · ХАІ ГІС", template: "%s · Редакторам · ХАІ ГІС" },
+  title: { default: "Редакторам | ХАІ ГІС", template: "%s | Редакторам | ХАІ ГІС" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

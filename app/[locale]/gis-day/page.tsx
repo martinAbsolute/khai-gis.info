@@ -8,11 +8,11 @@ import { Countdown } from "@/components/gis-day/countdown";
 import { LanguageSwitch } from "@/components/site/language-switch";
 import { Logo } from "@/components/site/logo";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/site/page-structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/gis-day">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "GisDay" });
-  return pageMetadata({ locale, href: "/gis-day", title: t("title"), description: t("description") });
+  return pageMetadata({ locale, page: "gisDay" });
 }
 
 /** Standalone teaser page (no site header/footer), like the original. */
@@ -23,6 +23,7 @@ export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-da
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink text-white">
+      <PageStructuredData locale={locale} page="gisDay" />
       <Image src="/images/home/hero.jpg" alt="" fill preload sizes="100vw" className="-z-30 object-cover" />
       <video
         className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"

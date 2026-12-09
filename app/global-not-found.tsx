@@ -4,7 +4,7 @@ import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "404 · Сторінку не знайдено / Page not found | ХАІ ГІС",
+  title: "404: Сторінку не знайдено / Page not found | ХАІ ГІС",
   robots: { index: false },
 };
 

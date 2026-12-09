@@ -43,7 +43,8 @@ export function TeamCarousel({
         edges fade out, so cards slide in and out of view rather than being cut off.
       */}
       <div className="[--fade:14%] [mask-image:linear-gradient(to_right,transparent,black_var(--fade),black_calc(100%-var(--fade)),transparent)] sm:[--fade:8%] lg:[--fade:10%] xl:[--fade:6%]">
-        <CarouselContent className="ml-0">{children}</CarouselContent>
+        {/* Drag to scroll with the mouse too: the hand cursor says so. */}
+        <CarouselContent className="ml-0 cursor-grab select-none active:cursor-grabbing">{children}</CarouselContent>
       </div>
       <div className="mt-10 flex justify-center gap-2">
         <CarouselPrevious aria-label={previousLabel} className={control} />

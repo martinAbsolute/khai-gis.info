@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { Toaster } from "@/components/ui/toast";
 import { siteUrl } from "@/lib/site";
+import { ogImageUrl } from "@/lib/seo";
 import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
@@ -26,20 +27,25 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 
   return {
     metadataBase: new URL(siteUrl),
+    // Pages set their own title, description, canonical and Open Graph (lib/seo.ts);
+    // these are the defaults for anything that doesn't, such as the 404 page.
     title: { default: t("homeTitle"), template: t("titleTemplate") },
     description: t("description"),
     keywords: t("keywords"),
     applicationName: t("siteName"),
-    authors: [{ name: t("siteName") }],
+    authors: [{ name: t("siteName"), url: siteUrl }],
+    publisher: t("siteName"),
+    category: "education",
+    appleWebApp: { title: "ХАІ ГІС" },
     formatDetection: { telephone: false },
     openGraph: {
       type: "website",
       siteName: t("siteName"),
       locale: locale === "uk" ? "uk_UA" : "en_US",
       alternateLocale: locale === "uk" ? ["en_US"] : ["uk_UA"],
-      images: [{ url: "/images/og-default.jpg", width: 1920, height: 1080 }],
+      images: [{ url: ogImageUrl(locale, "home"), width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", images: [ogImageUrl(locale, "home")] },
   };
 }
 

@@ -7,13 +7,13 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { LocationMap } from "@/components/contact/location-map";
 import { BrandIcon } from "@/components/site/brand-icon";
 import { Container, PageHeader, SectionHeading } from "@/components/site/section";
-import { contact, social } from "@/lib/site";
+import { contact, messengerLinks, social } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/site/page-structured-data";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "Contact" });
-  return pageMetadata({ locale, href: "/contact", title: t("title"), description: t("description") });
+  return pageMetadata({ locale, page: "contact" });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {
@@ -39,13 +39,14 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
   return (
     <>
+      <PageStructuredData locale={locale} page="contact" />
       {/* Full-width map first, as on the old contact page. */}
       <div className="h-[22rem] border-b sm:h-[26rem]">
         <LocationMap
           lat={lat}
           lng={lng}
           label={t("mapLabel")}
-          popup={`${tc("departmentShort")} · ${contact.street[locale]}`}
+          popup={`${tc("departmentShort")}, ${contact.street[locale]}`}
         />
       </div>
 
@@ -62,12 +63,24 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 {t("addressTitle")}
               </h2>
               <address className="flex flex-col gap-1 text-sm text-muted-foreground not-italic">
-                <span className="font-medium text-foreground">
-                  {tc("departmentShort")} · {t("building")}
-                </span>
+                <span className="font-medium text-foreground">{tc("departmentShort")}</span>
+                <span>{t("building")}</span>
                 <span>{address}</span>
-                <span className="mt-1 text-xs">{t("rooms")}</span>
               </address>
+              {/* Rooms inside the building: the number in a green box, what is there beside it. */}
+              <div className="mt-1 flex w-full max-w-xs flex-col gap-2">
+                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t("roomsTitle")}</p>
+                <ul className="flex flex-col divide-y border-y">
+                  {contact.rooms.map((room) => (
+                    <li key={room.number} className="flex items-center gap-3 py-2">
+                      <span className="inline-flex h-7 min-w-11 items-center justify-center bg-primary/10 px-2 font-heading text-xs font-bold text-primary tabular-nums">
+                        {room.number}
+                      </span>
+                      <span className="text-sm text-foreground">{room.label[locale]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <a
                 href={directionsHref}
                 target="_blank"
@@ -93,12 +106,26 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                       {phone.display}
                     </a>
                     {phone.messengers ? (
-                      <span className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                        <BrandIcon name="telegram" className="size-4 text-[#26A5E4]" />
-                        <BrandIcon name="viber" className="size-4 text-[#7360F2]" />
-                        <BrandIcon name="whatsapp" className="size-4 text-[#25D366]" />
-                        {t("messengers")}
-                      </span>
+                      <div className="mt-2 flex flex-col gap-2">
+                        <span className="text-xs text-muted-foreground">{t("messengers")}</span>
+                        <ul className="flex flex-wrap gap-2">
+                          {messengerLinks(phone.tel).map((m) => (
+                            <li key={m.name}>
+                              <a
+                                href={m.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex h-9 items-center gap-2 border px-3 text-xs font-semibold transition-colors hover:border-current"
+                                style={{ color: m.color }}
+                              >
+                                <BrandIcon name={m.name} className="size-4" />
+                                <span className="text-foreground">{m.label}</span>
+                                <span className="sr-only">({tc("opensInNewTab")})</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ) : null}
                   </li>
                 ))}

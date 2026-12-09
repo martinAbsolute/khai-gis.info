@@ -52,14 +52,12 @@ export async function SiteFooter() {
 
         <SocialLinks itemClassName="text-brand hover:bg-white/10 hover:text-white" />
 
-        <address className="flex flex-col items-center gap-1 text-sm text-white/60 not-italic sm:flex-row sm:gap-3">
+        {/* Address and phones as separate groups, spaced apart rather than joined by separators. */}
+        <address className="flex flex-col items-center gap-x-8 gap-y-2 text-sm text-white/60 not-italic sm:flex-row sm:flex-wrap sm:justify-center">
           <span>
-            {tc("departmentShort")} · {contact.street[locale]}, {contact.city[locale]}
+            {tc("departmentShort")}, {contact.street[locale]}, {contact.city[locale]}
           </span>
-          <span aria-hidden="true" className="hidden sm:inline">
-            ·
-          </span>
-          <span className="flex gap-4">
+          <span className="flex gap-5">
             {contact.phones.map((phone) => (
               <a key={phone.tel} href={`tel:${phone.tel}`} className="whitespace-nowrap tracking-normal transition-colors hover:text-brand">
                 {phone.display}

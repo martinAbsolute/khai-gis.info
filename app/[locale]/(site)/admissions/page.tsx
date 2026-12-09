@@ -14,9 +14,11 @@ import {
 import { HashTabs } from "@/components/admissions/hash-tabs";
 import { RulesBanner } from "@/components/admissions/rules-banner";
 import { PhotoGallery } from "@/components/site/photo-gallery";
-import { Container, PageHeader } from "@/components/site/section";
-import { bachelor, careers, master, phd, studentLife } from "@/lib/content/admissions";
+import { Container, PageHeader, SectionHeading } from "@/components/site/section";
+import { PlusIcon } from "lucide-react";
+import { bachelor, careers, faqs, master, phd, studentLife } from "@/lib/content/admissions";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/site/page-structured-data";
 import { contact } from "@/lib/site";
 
 /** The old site's green line illustrations for each tab. */
@@ -26,8 +28,7 @@ function tabIcon(n: number) {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/admissions">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "Admissions" });
-  return pageMetadata({ locale, href: "/admissions", title: t("title"), description: t("description") });
+  return pageMetadata({ locale, page: "admissions" });
 }
 
 export default async function AdmissionsPage({ params }: PageProps<"/[locale]/admissions">) {
@@ -170,6 +171,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
 
   return (
     <>
+      <PageStructuredData locale={locale} page="admissions" />
       <PageHeader title={t("title")} description={t("description")}>
         <RulesBanner
           greeting={t("rulesGreeting")}
@@ -210,6 +212,27 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
           ]}
         />
       </Container>
+
+      {/* FAQ built from the admissions tables; also published as FAQPage structured data. */}
+      <section aria-labelledby="faq-title" className="border-t bg-muted/70 py-16 sm:py-20">
+        <Container className="max-w-4xl">
+          <SectionHeading id="faq-title" title={t("faqTitle")} />
+          <div className="mt-10 divide-y border-y bg-background">
+            {faqs.map((faq) => (
+              <details key={faq.question.uk} className="group">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 px-5 py-4 font-heading text-sm leading-snug font-bold transition-colors hover:text-primary sm:px-6 [&::-webkit-details-marker]:hidden">
+                  {faq.question[locale]}
+                  <PlusIcon
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-brand transition-transform duration-200 group-open:rotate-45"
+                  />
+                </summary>
+                <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:px-6">{faq.answer[locale]}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

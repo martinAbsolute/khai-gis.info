@@ -49,7 +49,8 @@ export function AboutCarousel({
       aria-label={label}
       className="mt-14"
     >
-      <CarouselContent className="-ml-10">{children}</CarouselContent>
+      {/* Slides can be dragged with the mouse; the hand cursor shows it. Text stays selectable. */}
+      <CarouselContent className="-ml-10 cursor-grab active:cursor-grabbing">{children}</CarouselContent>
 
       <div className="mt-12 flex flex-col items-center gap-6 border-t pt-8 sm:flex-row sm:justify-between">
         <p className="flex items-baseline gap-3 font-heading font-black text-brand-blue uppercase" aria-live="polite">

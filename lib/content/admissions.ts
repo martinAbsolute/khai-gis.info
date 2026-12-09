@@ -471,3 +471,58 @@ export const careers = {
     { label: L("профіль програми «Космічний моніторинг Землі»", "Space Monitoring of the Earth program profile"), href: "https://khai.edu/profil-id-77882" },
   ] satisfies Source[],
 };
+
+/*
+ * Frequently asked questions, built from the facts above so the answers always
+ * match the admissions tables. Shown on /admissions and published as FAQPage
+ * structured data for search and answer engines.
+ */
+export type Faq = { question: Localized; answer: Localized };
+
+const asSentence = (text: string) => {
+  const capped = `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+  return /[.!?]$/.test(capped) ? capped : `${capped}.`;
+};
+const sentence = (value: Localized): Localized => ({ uk: asSentence(value.uk), en: asSentence(value.en) });
+
+const levels = [
+  { columns: bachelor.columns, uk: "бакалавраті", en: "bachelor's program" },
+  { columns: master.columns, uk: "магістратурі", en: "master's program" },
+];
+
+const questions = [
+  { label: term, uk: "Скільки триває навчання на {level} за спеціальністю {title}?", en: "How long is the {level} in {title}?" },
+  { label: stateFunded, uk: "Скільки бюджетних місць на {level} за спеціальністю {title}?", en: "How many state-funded places does the {level} in {title} have?" },
+  { label: tuition, uk: "Скільки коштує навчання на {level} за спеціальністю {title}?", en: "What is the tuition fee for the {level} in {title}?" },
+  { label: exams, uk: "Які вступні випробування на {level} за спеціальністю {title}?", en: "What are the entrance examinations for the {level} in {title}?" },
+];
+
+export const faqs: Faq[] = [
+  {
+    question: L(
+      "Які спеціальності можна здобути на кафедрі 407 ХАІ?",
+      "Which specialties can I study at KhAI Department 407?",
+    ),
+    answer: L(
+      `${g18.uk} та ${e4.uk} (освітня програма «${spaceMonitoring.uk}») на бакалавраті й магістратурі, а також аспірантура за спеціальністю ${e4.uk} (програма «${remoteResearch.uk}»).`,
+      `${g18.en} and ${e4.en} (the ${spaceMonitoring.en} program) at bachelor's and master's level, and a PhD in ${e4.en} (the ${remoteResearch.en} program).`,
+    ),
+  },
+  ...levels.flatMap(({ columns, uk, en }) =>
+    columns.flatMap((column) =>
+      questions.flatMap((q) => {
+        const fact = column.facts.find((f) => f.label === q.label);
+        if (!fact) return [];
+        return [
+          {
+            question: {
+              uk: q.uk.replace("{level}", uk).replace("{title}", column.title.uk),
+              en: q.en.replace("{level}", en).replace("{title}", column.title.en),
+            },
+            answer: sentence(fact.value),
+          },
+        ];
+      }),
+    ),
+  ),
+];

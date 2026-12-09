@@ -4,18 +4,13 @@ import type { Locale } from "@/i18n/routing";
 import { NewsList } from "@/components/news/news-list";
 import { Container, PageHeader } from "@/components/site/section";
 import { pageMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/site/page-structured-data";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/news/international">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations({ locale, namespace: "News" });
-  return pageMetadata({
-    locale,
-    href: "/news/international",
-    title: t("internationalTitle"),
-    description: t("internationalDescription"),
-  });
+  return pageMetadata({ locale, page: "international" });
 }
 
 export default async function InternationalNewsPage({ params }: PageProps<"/[locale]/news/international">) {
@@ -24,6 +19,7 @@ export default async function InternationalNewsPage({ params }: PageProps<"/[loc
 
   return (
     <>
+      <PageStructuredData locale={locale} page="international" />
       <PageHeader title={t("internationalTitle")} description={t("internationalDescription")} />
       <Container className="py-12 sm:py-16">
         <NewsList category="international" />

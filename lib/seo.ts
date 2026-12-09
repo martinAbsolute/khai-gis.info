@@ -4,20 +4,22 @@ import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
-/** Internal, locale-less pathnames of the public site. */
-export const publicPaths = [
-  "/",
-  "/news",
-  "/news/international",
-  "/admissions",
-  "/gallery",
-  "/museum",
-  "/education-quality",
-  "/gis-day",
-  "/contact",
-] as const;
+/** Public pages: their SEO key (messages Seo.<key>) and internal, locale-less pathname. */
+export const seoPages = {
+  home: "/",
+  admissions: "/admissions",
+  news: "/news",
+  international: "/news/international",
+  gallery: "/gallery",
+  museum: "/museum",
+  educationQuality: "/education-quality",
+  contact: "/contact",
+  gisDay: "/gis-day",
+} as const;
 
-export type PublicPath = (typeof publicPaths)[number];
+export type SeoPage = keyof typeof seoPages;
+export type PublicPath = (typeof seoPages)[SeoPage];
+export const publicPaths = Object.values(seoPages) as PublicPath[];
 
 export function absoluteUrl(locale: Locale, href: string) {
   const path = getPathname({ locale, href });
@@ -34,27 +36,52 @@ export function alternates(locale: Locale, href: string): Metadata["alternates"]
   };
 }
 
-/** Standard page metadata: localized title/description, canonical, hreflang and Open Graph. */
-export async function pageMetadata({
-  locale,
-  href,
-  title,
-  description,
-}: {
-  locale: Locale;
-  href: PublicPath;
-  title?: string;
-  description: string;
-}): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: "Metadata" });
+/** The share card generated for a page (see app/og/[locale]/[file]/route.tsx). */
+export function ogImageUrl(locale: Locale, page: SeoPage) {
+  return `/og/${locale}/${page}.png`;
+}
+
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+/**
+ * Complete metadata for a public page: SEO title and description, canonical and hreflang,
+ * and the full Open Graph and Twitter set. A page's `openGraph` replaces the layout's
+ * entirely in Next.js, so every field is set here rather than inherited.
+ */
+export async function pageMetadata({ locale, page }: { locale: Locale; page: SeoPage }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "Seo" });
+  const tm = await getTranslations({ locale, namespace: "Metadata" });
+  const href = seoPages[page];
+  const title = t(`${page}.title`);
+  const description = t(`${page}.description`);
+  // The home title already names the department; other pages get the "| Кафедра 407 ХАІ" suffix.
+  const fullTitle = page === "home" ? title : tm("titleTemplate").replace("%s", title);
+  const image = {
+    url: ogImageUrl(locale, page),
+    ...ogImageSize,
+    alt: fullTitle,
+    type: "image/png",
+  };
+
   return {
-    title: title ?? { absolute: t("homeTitle") },
+    title: page === "home" ? { absolute: title } : title,
     description,
     alternates: alternates(locale, href),
     openGraph: {
-      title: title ?? t("homeTitle"),
+      type: "website",
+      siteName: tm("siteName"),
+      locale: locale === "uk" ? "uk_UA" : "en_US",
+      alternateLocale: locale === "uk" ? ["en_US"] : ["uk_UA"],
+      title: fullTitle,
       description,
       url: absoluteUrl(locale, href),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [image],
     },
   };
 }

@@ -54,7 +54,7 @@ export function Countdown() {
         {isToday ? t("today") : t("soon")}
         {target ? (
           <>
-            {" · "}
+            {": "}
             <time dateTime={target.toISOString().slice(0, 10)} className="font-semibold text-white">
               {format.dateTime(target, { day: "numeric", month: "long", year: "numeric" })}
             </time>

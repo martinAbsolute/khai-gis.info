@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "siteName": "KhAI GIS · Department 407",
-    "titleTemplate": "%s | KhAI GIS",
+    "siteName": "KhAI GIS, Department 407",
+    "titleTemplate": "%s | KhAI Dept. 407",
     "homeTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth | KhAI",
     "description": "Department 407 of the National Aerospace University “Kharkiv Aviation Institute”: geographic information systems, geodesy and land management, space monitoring of the Earth. Bachelor's, master's and PhD programs.",
     "keywords": "KhAI Department 407, geographic information systems, GIS, space monitoring of the Earth, geodesy and land management, remote sensing, Kharkiv, admissions"
@@ -158,7 +158,7 @@
   },
   "Admissions": {
     "title": "Admissions",
-    "description": "Study at KhAI Department 407: bachelor's, master's and PhD programs in geodesy and land management and space monitoring of the Earth. 2026 admission requirements, tuition fees and state-funded places.",
+    "description": "Apply to KhAI Department 407: bachelor's, master's and PhD programs.",
     "tabs": {
       "bachelor": "Bachelor's",
       "master": "Master's",
@@ -192,7 +192,8 @@
     "sections": "Sections",
     "questionsTitle": "Have questions?",
     "questionsText": "Call or message us and we will help you apply.",
-    "contactLink": "All contacts"
+    "contactLink": "All contacts",
+    "faqTitle": "Frequently asked questions"
   },
   "EducationQuality": {
     "title": "Education quality assessment",
@@ -204,10 +205,9 @@
     "description": "How to find KhAI Department 407: address, phone numbers, Instagram and a contact form.",
     "addressTitle": "Address",
     "building": "KhAI Educational and Laboratory Building",
-    "rooms": "Room 208 — faculty office · Room 307 — head of department · Room 301 — GIS Centre",
     "directions": "Get directions",
     "phonesTitle": "Phone",
-    "messengers": "Telegram · Viber · WhatsApp",
+    "messengers": "Message us on",
     "instagramTitle": "Instagram",
     "instagramText": "Follow us for the latest news, photos from student life and to ask the department your questions.",
     "formTitle": "Send us a message",
@@ -228,7 +228,8 @@
     "mapLabel": "Map: KhAI Department 407 at 17 Vadyma Manka St.",
     "developersTitle": "Website developers",
     "devNechausovRole": "Associate Professor of Department 407, PhD",
-    "devBahniukRole": "Graduate student, Department 407"
+    "devBahniukRole": "Graduate student, Department 407",
+    "roomsTitle": "Rooms"
   },
   "GisDay": {
     "title": "GIS Day",
@@ -246,5 +247,43 @@
     "title": "Page not found",
     "text": "It may have moved, or the address may contain a typo.",
     "home": "Back to home"
+  },
+  "Seo": {
+    "home": {
+      "title": "GIS and Space Monitoring of the Earth | KhAI Dept. 407",
+      "description": "KhAI Department 407 in Kharkiv, Ukraine, trains specialists in geographic information systems, geodesy and land management and space monitoring of the Earth."
+    },
+    "admissions": {
+      "title": "Admissions 2026: Geodesy and Space Monitoring",
+      "description": "How to apply to KhAI Department 407 in 2026: specialties G18 and E4, bachelor's, master's and PhD programs, tuition fees, state-funded places and documents."
+    },
+    "news": {
+      "title": "News and Events",
+      "description": "News from KhAI Department 407: events, international relations, articles and student life at the department of geoinformation technologies."
+    },
+    "international": {
+      "title": "International Relations",
+      "description": "International projects, exchanges and partnerships of KhAI Department 407 with universities and companies in GIS and space monitoring of the Earth."
+    },
+    "gallery": {
+      "title": "Photo Gallery",
+      "description": "Photo albums from KhAI Department 407: events, celebrations and the studies of future geoinformatics, geodesy and Earth observation specialists."
+    },
+    "museum": {
+      "title": "Museum of Geodetic Instruments",
+      "description": "The KhAI Department 407 museum: exhibits on the history of geodetic and cartographic instruments that earlier generations learned and worked with."
+    },
+    "educationQuality": {
+      "title": "Education Quality: Student Surveys",
+      "description": "Student survey results and academic integrity reports of KhAI Department 407 for each academic year, published as PDF documents."
+    },
+    "contact": {
+      "title": "Contact and Directions",
+      "description": "KhAI Department 407: 17 Vadyma Manka St., Kharkiv, educational and laboratory building. Phone numbers, messengers, Instagram, directions and a contact form."
+    },
+    "gisDay": {
+      "title": "GIS Day at KhAI",
+      "description": "GIS Day at KhAI Department 407: the annual celebration of geographic information systems. Counting down to the next GIS Day at Kharkiv Aviation Institute."
+    }
   }
 }

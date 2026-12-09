@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { CallbackForm } from "@/components/site/callback-form";
-import { primaryLinks, sectionLinks } from "@/components/site/navigation";
+import { footerLinks } from "@/components/site/navigation";
 import { SocialLinks } from "@/components/site/social-links";
 import { contact } from "@/lib/site";
 
@@ -21,11 +21,6 @@ export async function SiteFooter() {
   const tc = await getTranslations("Common");
   const year = await currentYear();
 
-  const links = [
-    ...primaryLinks,
-    ...sectionLinks.filter((l) => ["museum", "gisDay", "educationQuality", "international"].includes(l.key)),
-    { key: "contacts" as const, href: "/contact" },
-  ];
 
   return (
     <footer className="bg-ink text-ink-foreground">
@@ -45,7 +40,7 @@ export async function SiteFooter() {
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-10 text-center sm:px-6 lg:px-8">
         <nav aria-label={t("navigate")}>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium tracking-wider uppercase">
-            {links.map((link) => (
+            {footerLinks.map((link) => (
               <li key={link.key}>
                 <Link href={link.href} className="text-white transition-colors hover:text-brand">
                   {tn(link.key)}

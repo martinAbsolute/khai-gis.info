@@ -6,7 +6,15 @@ import { ArrowUpRightIcon, MenuIcon, XIcon } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitch } from "@/components/site/language-switch";
 import { Logo } from "@/components/site/logo";
-import { primaryLinks, sectionLinks, type NavLink } from "@/components/site/navigation";
+import {
+  admissionsLink,
+  contactLink,
+  departmentLinks,
+  galleryLink,
+  newsLink,
+  studentLinks,
+  type NavLink,
+} from "@/components/site/navigation";
 import { SocialLinks } from "@/components/site/social-links";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,9 +38,18 @@ import { Separator } from "@/components/ui/separator";
 import { studentProjects } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-function isActive(pathname: string, href: string) {
-  if (href.includes("#")) return false;
+const allHrefs = [admissionsLink, newsLink, galleryLink, contactLink, ...departmentLinks, ...studentLinks]
+  .map((link) => link.href)
+  .filter((href) => !href.includes("#"));
+
+function matches(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** The current page's link, preferring the most specific one (/news/international over /news). */
+function isActive(pathname: string, href: string) {
+  if (href.includes("#") || !matches(pathname, href)) return false;
+  return !allHrefs.some((other) => other.length > href.length && other.startsWith(href) && matches(pathname, other));
 }
 
 export function SiteHeader() {
@@ -57,18 +74,50 @@ export function SiteHeader() {
   const triggerClass = cn(
     navigationMenuTriggerStyle(),
     "h-9 rounded-sm bg-transparent px-3 text-[0.8rem] font-medium tracking-wide uppercase",
-    "hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-open:bg-transparent [&_svg]:size-3.5 [&_svg]:text-brand",
+    // The vendored trigger tints itself grey on hover, focus and while open; the old site never
+    // did, so the background is pinned here (! beats every state variant at once).
+    "bg-transparent! [&_svg]:-top-[1.5px] [&_svg]:size-3.5 [&_svg]:text-brand",
     transparent
       ? "text-white hover:text-brand data-popup-open:text-brand"
       : "text-foreground/75 hover:text-primary data-popup-open:text-primary",
   );
 
   const linkClass = (active: boolean) =>
-    cn(
-      triggerClass,
-      active &&
-        "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground focus:bg-primary data-active:bg-primary data-active:hover:bg-primary data-active:focus:bg-primary",
+    cn(triggerClass, active && "bg-primary! text-primary-foreground! [&_svg]:text-current");
+
+  const groupActive = (links: NavLink[]) => links.some((link) => isActive(pathname, link.href));
+
+  const navLink = (link: NavLink) => {
+    const active = isActive(pathname, link.href);
+    return (
+      <NavigationMenuItem key={link.key}>
+        <NavigationMenuLink
+          render={<Link href={link.href} />}
+          active={active}
+          aria-current={active ? "page" : undefined}
+          className={linkClass(active)}
+        >
+          {t(link.key)}
+        </NavigationMenuLink>
+      </NavigationMenuItem>
     );
+  };
+
+  const menuLink = (link: NavLink) => {
+    const active = isActive(pathname, link.href);
+    return (
+      <li key={link.key}>
+        <NavigationMenuLink
+          render={<Link href={link.href} />}
+          active={active}
+          aria-current={active ? "page" : undefined}
+          className="data-active:text-primary"
+        >
+          {t(link.key)}
+        </NavigationMenuLink>
+      </li>
+    );
+  };
 
   return (
     <header
@@ -101,61 +150,49 @@ export function SiteHeader() {
 
         <NavigationMenu aria-label={t("mainNav")} className="ml-auto hidden xl:flex" align="center">
           <NavigationMenuList className="gap-1">
-            {primaryLinks.map((link) => (
-              <NavigationMenuItem key={link.key}>
-                <NavigationMenuLink
-                  render={<Link href={link.href} />}
-                  active={isActive(pathname, link.href)}
-                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className={linkClass(isActive(pathname, link.href))}
-                >
-                  {t(link.key)}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
+            {navLink(admissionsLink)}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className={triggerClass}>{t("studentProjects")}</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-80 gap-0.5 p-1">
-                  {studentProjects.map((project) => (
-                    <li key={project.href}>
-                      <NavigationMenuLink
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="items-start justify-between gap-3 leading-snug"
-                      >
-                        {project.title[locale]}
-                        <ArrowUpRightIcon className="mt-0.5 text-muted-foreground" aria-hidden="true" />
-                        <span className="sr-only">{tc("opensInNewTab")}</span>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className={triggerClass}>{t("sections")}</NavigationMenuTrigger>
+              <NavigationMenuTrigger className={linkClass(groupActive(departmentLinks))}>
+                {t("department")}
+              </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[26rem] grid-cols-2 gap-0.5 p-1">
-                  {sectionLinks.map((link) => (
-                    <li key={link.key}>
-                      <NavigationMenuLink render={<Link href={link.href} />}>{t(link.key)}</NavigationMenuLink>
-                    </li>
-                  ))}
+                  {departmentLinks.map(menuLink)}
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink
-                render={<Link href="/contact" />}
-                active={isActive(pathname, "/contact")}
-                aria-current={isActive(pathname, "/contact") ? "page" : undefined}
-                className={linkClass(isActive(pathname, "/contact"))}
-              >
-                {t("contacts")}
-              </NavigationMenuLink>
+              <NavigationMenuTrigger className={linkClass(groupActive(studentLinks))}>
+                {t("students")}
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <div className="grid w-80 gap-1 p-1">
+                  <ul className="grid gap-0.5">{studentLinks.map(menuLink)}</ul>
+                  <p className="border-t px-2.5 pt-3 pb-1 text-[0.7rem] font-semibold tracking-wider text-muted-foreground uppercase">
+                    {t("studentProjects")}
+                  </p>
+                  <ul className="grid gap-0.5">
+                    {studentProjects.map((project) => (
+                      <li key={project.href}>
+                        <NavigationMenuLink
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="items-start justify-between gap-3 leading-snug"
+                        >
+                          {project.title[locale]}
+                          <ArrowUpRightIcon className="mt-0.5 text-muted-foreground" aria-hidden="true" />
+                          <span className="sr-only">{tc("opensInNewTab")}</span>
+                        </NavigationMenuLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </NavigationMenuContent>
             </NavigationMenuItem>
+            {navLink(newsLink)}
+            {navLink(galleryLink)}
+            {navLink(contactLink)}
           </NavigationMenuList>
         </NavigationMenu>
 
@@ -207,7 +244,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
         className="w-full max-w-sm gap-0 overflow-y-auto sm:max-w-sm"
       >
         {/* Same height as the site header, with the close button where the menu button was. */}
-        <SheetHeader className="h-(--header-h) shrink-0 flex-row items-center justify-between border-b px-4 py-0">
+        <SheetHeader className="sticky top-0 z-10 h-(--header-h) shrink-0 flex-row items-center justify-between border-b bg-popover px-4 py-0">
           <SheetTitle className="font-heading text-base">{t("menu")}</SheetTitle>
           <SheetClose render={<Button variant="ghost" size="icon" aria-label={t("closeMenu")} />}>
             <XIcon className="size-5" />
@@ -216,20 +253,26 @@ function MobileMenu({ pathname }: { pathname: string }) {
         <nav aria-label={t("mainNav")} className="flex flex-col gap-4 p-4">
           <ul className="flex flex-col gap-0.5">
             {item({ key: "home", href: "/" })}
-            {primaryLinks.map(item)}
-            {item({ key: "contacts", href: "/contact" })}
+            {[admissionsLink, newsLink, galleryLink, contactLink].map(item)}
           </ul>
-          <Separator />
-          <div>
-            <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {t("sections")}
-            </p>
-            <ul className="flex flex-col gap-0.5">{sectionLinks.map(item)}</ul>
-          </div>
+          {(
+            [
+              ["department", departmentLinks],
+              ["students", studentLinks],
+            ] as const
+          ).map(([key, links]) => (
+            <div key={key} className="flex flex-col gap-4">
+              <Separator />
+              <div>
+                <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t(key)}</p>
+                <ul className="flex flex-col gap-0.5">{links.map(item)}</ul>
+              </div>
+            </div>
+          ))}
           <Separator />
           <div className="flex items-center justify-between px-1">
             <SocialLinks />
-            <LanguageSwitch />
+            <LanguageSwitch layout="inline" />
           </div>
         </nav>
       </SheetContent>

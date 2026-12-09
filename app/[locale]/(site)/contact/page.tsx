@@ -48,7 +48,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <>
       <PageStructuredData locale={locale} page="contact" />
-      {/* Full-width map first, as on the old contact page. */}
+      {/* Full-width map first. */}
       <div className="h-[22rem] border-b sm:h-[26rem]">
         <LocationMap
           lat={lat}

@@ -49,7 +49,7 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
     );
   }
 
-  // The old blog showed the opening of each post; fall back to the teaser when a post has no body text.
+  // Show the opening of each post; fall back to the teaser when a post has no body text.
   const paragraphs =
     post.preview.paragraphs.length > 0
       ? post.preview.paragraphs

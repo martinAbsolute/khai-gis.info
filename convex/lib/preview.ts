@@ -1,5 +1,5 @@
 /**
- * A text preview of a post body for the news list, as the old blog showed it:
+ * A text preview of a post body for the news list:
  * the first paragraphs of the post, as plain text, up to about `max` characters.
  * Bodies are Tiptap JSON; images, videos and tables are skipped.
  *

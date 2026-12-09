@@ -41,7 +41,7 @@ const map: Record<string, string> = {
   "'": "",
   "’": "",
   ʼ: "",
-  // Russian letters that turn up in old titles.
+  // Russian letters that turn up in some titles.
   ё: "e",
   ы: "y",
   э: "e",

@@ -44,6 +44,19 @@ export function ogImageUrl(locale: Locale, page: SeoPage) {
 export const ogImageSize = { width: 1200, height: 630 } as const;
 
 /**
+ * A meta description from free text: whitespace collapsed and cut at a word to at most
+ * `max` characters (search results show about 155), or `fallback` when there is no text.
+ */
+export function metaDescription(text: string | undefined, fallback: string, max = 155) {
+  const clean = (text ?? "").replace(/\s+/g, " ").trim();
+  if (!clean) return fallback;
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:–—-]+$/, "")}…`;
+}
+
+/**
  * Complete metadata for a public page: SEO title and description, canonical and hreflang,
  * and the full Open Graph and Twitter set. A page's `openGraph` replaces the layout's
  * entirely in Next.js, so every field is set here rather than inherited.

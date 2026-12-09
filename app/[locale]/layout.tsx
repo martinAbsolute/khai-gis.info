@@ -24,14 +24,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
+  const ts = await getTranslations({ locale, namespace: "Seo" });
 
   return {
     metadataBase: new URL(siteUrl),
     // Pages set their own title, description, canonical and Open Graph (lib/seo.ts);
     // these are the defaults for anything that doesn't, such as the 404 page.
-    title: { default: t("homeTitle"), template: t("titleTemplate") },
+    title: { default: ts("home.title"), template: t("titleTemplate") },
     description: t("description"),
-    keywords: t("keywords"),
     applicationName: t("siteName"),
     authors: [{ name: t("siteName"), url: siteUrl }],
     publisher: t("siteName"),

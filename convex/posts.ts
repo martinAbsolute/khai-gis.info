@@ -35,7 +35,7 @@ function toCard(post: Doc<"posts">, lang: "uk" | "en") {
     date: post.date,
     category: post.category,
     cover: post.cover,
-    /** The post's own first photo; the old blog list showed it rather than the homepage banner. */
+    /** The post's own first photo: list rows show it rather than the homepage banner. */
     photo: post.images[0] ? { url: post.images[0].url } : undefined,
   };
 }

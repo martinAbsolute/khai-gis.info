@@ -2,9 +2,7 @@
   "Metadata": {
     "siteName": "KhAI GIS, Department 407",
     "titleTemplate": "%s | KhAI Dept. 407",
-    "homeTitle": "Department of Geoinformation Technologies and Space Monitoring of the Earth | KhAI",
-    "description": "Department 407 of the National Aerospace University “Kharkiv Aviation Institute”: geographic information systems, geodesy and land management, space monitoring of the Earth. Bachelor's, master's and PhD programs.",
-    "keywords": "KhAI Department 407, geographic information systems, GIS, space monitoring of the Earth, geodesy and land management, remote sensing, Kharkiv, admissions"
+    "description": "Department 407 of the National Aerospace University “Kharkiv Aviation Institute”: geographic information systems, geodesy and land management, space monitoring of the Earth. Bachelor's, master's and PhD programs."
   },
   "Common": {
     "department": "Department of Geoinformation Technologies and Space Monitoring of the Earth",
@@ -310,6 +308,8 @@
     "gisDay": {
       "title": "GIS Day at KhAI",
       "description": "GIS Day at KhAI Department 407: the annual celebration of geographic information systems. Counting down to the next GIS Day at Kharkiv Aviation Institute."
-    }
+    },
+    "galleryAlbum": "“{title}”, a photo album from KhAI Department 407: {count, plural, one {# photo} other {# photos}}.",
+    "museumAlbum": "“{title}”, a collection in the KhAI Department 407 museum: {count, plural, one {# exhibit} other {# exhibits}}."
   }
 }

@@ -11,8 +11,8 @@ import { JsonLd } from "@/components/site/json-ld";
 import { PhotoGallery } from "@/components/site/photo-gallery";
 import { Container } from "@/components/site/section";
 import { getPublishedAlbum, getPublishedAlbums, getPublishedAlbumSlugs } from "@/lib/content-source";
-import { absoluteUrl } from "@/lib/seo";
-import { ids } from "@/lib/structured-data";
+import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo";
+import { ids, itemBreadcrumbs } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 /*
@@ -228,8 +228,18 @@ export async function albumMetadata(kind: AlbumKind, locale: Locale, slug: strin
   // An album exists on /en only with an English title, so both languages share one check.
   const enAlbum = locale === "en" ? album : await getPublishedAlbum(kind, "en", slug);
   const locales = routing.locales.filter((l) => l === "uk" || enAlbum);
-  const description = album.description || undefined;
-  const images = album.cover ? [{ url: album.cover.url, alt: album.title }] : undefined;
+  const ts = await getTranslations({ locale, namespace: "Seo" });
+  // Albums rarely have a description of their own: say what it is and how big it is.
+  const description = metaDescription(
+    album.description,
+    ts(`${kind}Album`, { title: album.title, count: album.items.length }),
+  );
+  const fullTitle = tm("titleTemplate").replace("%s", album.title);
+  const images = [
+    album.cover
+      ? { url: album.cover.url, alt: album.title }
+      : { url: ogImageUrl(locale, kind), ...ogImageSize, alt: fullTitle },
+  ];
 
   return {
     title: album.title,
@@ -245,12 +255,13 @@ export async function albumMetadata(kind: AlbumKind, locale: Locale, slug: strin
       type: "website",
       siteName: tm("siteName"),
       locale: locale === "uk" ? "uk_UA" : "en_US",
-      title: album.title,
+      ...(enAlbum ? { alternateLocale: locale === "uk" ? ["en_US"] : ["uk_UA"] } : {}),
+      title: fullTitle,
       description,
       url: absoluteUrl(locale, href),
-      ...(images ? { images } : {}),
+      images,
     },
-    twitter: { card: images ? "summary_large_image" : "summary", title: album.title, description },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }
 
@@ -278,6 +289,7 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
           image: album.items.slice(0, 20).map((item) => item.image.url),
         }}
       />
+      <JsonLd data={await itemBreadcrumbs(locale, kind, album.title, `${pathOf[kind]}/${album.slug}`)} />
       <section className="relative isolate overflow-hidden bg-ink text-white">
         {album.cover ? (
           <Image src={album.cover.url} alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-70" />

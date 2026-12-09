@@ -20,7 +20,7 @@ export type NewsPost = {
   category: NewsCategory;
   /** Banner image: the homepage hero and the featured post. */
   cover?: { src: string; alt: string };
-  /** The post's first photo, or the cover: list rows, as on the old blog. */
+  /** The post's first photo, or the cover: list rows. */
   photo?: { src: string; alt: string };
 };
 

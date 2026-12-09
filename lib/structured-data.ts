@@ -73,15 +73,33 @@ async function website(locale: Locale): Promise<Node> {
   };
 }
 
-async function breadcrumbs(locale: Locale, page: SeoPage): Promise<Node> {
+type Crumb = { name: string; href: string };
+
+async function trailTo(locale: Locale, page: SeoPage): Promise<Crumb[]> {
   const t = await getTranslations({ locale, namespace: "Nav" });
   const ts = await getTranslations({ locale, namespace: "Seo" });
-  const trail: Array<{ name: string; href: string }> = [{ name: t("home"), href: "/" }];
+  const trail: Crumb[] = [{ name: t("home"), href: "/" }];
   if (page === "international") trail.push({ name: ts("news.title"), href: seoPages.news });
   if (page !== "home") trail.push({ name: ts(`${page}.title`), href: seoPages[page] });
+  return trail;
+}
+
+async function breadcrumbs(locale: Locale, page: SeoPage): Promise<Node> {
+  return breadcrumbList(locale, seoPages[page], await trailTo(locale, page));
+}
+
+/** Breadcrumbs for a news post or an album: its section's trail, then the item itself. */
+export async function itemBreadcrumbs(locale: Locale, section: SeoPage, name: string, href: string): Promise<Node> {
+  return {
+    "@context": "https://schema.org",
+    ...breadcrumbList(locale, href, [...(await trailTo(locale, section)), { name, href }]),
+  };
+}
+
+function breadcrumbList(locale: Locale, href: string, trail: Crumb[]): Node {
   return {
     "@type": "BreadcrumbList",
-    "@id": `${absoluteUrl(locale, seoPages[page])}#breadcrumb`,
+    "@id": `${absoluteUrl(locale, href)}#breadcrumb`,
     itemListElement: trail.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,

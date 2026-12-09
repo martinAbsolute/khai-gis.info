@@ -10,8 +10,8 @@ import { PhotoGallery } from "@/components/site/photo-gallery";
 import { RichText } from "@/components/site/rich-text";
 import { Container, SectionHeading } from "@/components/site/section";
 import { getPublishedPost, getPublishedPostSlugs } from "@/lib/content-source";
-import { absoluteUrl } from "@/lib/seo";
-import { ids } from "@/lib/structured-data";
+import { absoluteUrl, metaDescription, ogImageSize, ogImageUrl } from "@/lib/seo";
+import { ids, itemBreadcrumbs } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site";
 
 type Props = PageProps<"/[locale]/news/[slug]">;
@@ -29,15 +29,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPublishedPost(locale, slug);
   if (!post) return {};
   const tm = await getTranslations({ locale, namespace: "Metadata" });
+  const ts = await getTranslations({ locale, namespace: "Seo" });
   const href = `/news/${post.slug}`;
   const locales = routing.locales.filter((l) => l === "uk" || post.hasEn);
-  const images = post.cover
-    ? [{ url: post.cover.url, width: post.cover.width, height: post.cover.height, alt: post.title }]
-    : undefined;
+  const description = metaDescription(post.excerpt, ts("news.description"));
+  const fullTitle = tm("titleTemplate").replace("%s", post.title);
+  // The cover, or the news section's share card for a post without one.
+  const images = [
+    post.cover
+      ? { url: post.cover.url, width: post.cover.width, height: post.cover.height, alt: post.title }
+      : { url: ogImageUrl(locale, "news"), ...ogImageSize, alt: fullTitle },
+  ];
 
   return {
     title: post.title,
-    description: post.excerpt || undefined,
+    description,
     alternates: {
       canonical: absoluteUrl(locale, href),
       languages: {
@@ -49,18 +55,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       siteName: tm("siteName"),
       locale: locale === "uk" ? "uk_UA" : "en_US",
-      title: post.title,
-      description: post.excerpt || undefined,
+      ...(post.hasEn ? { alternateLocale: locale === "uk" ? ["en_US"] : ["uk_UA"] } : {}),
+      title: fullTitle,
+      description,
       url: absoluteUrl(locale, href),
       publishedTime: post.date,
       modifiedTime: new Date(post.updatedAt).toISOString(),
-      ...(images ? { images } : {}),
+      section: ts(post.category === "international" ? "international.title" : "news.title"),
+      images,
     },
-    twitter: {
-      card: images ? "summary_large_image" : "summary",
-      title: post.title,
-      description: post.excerpt || undefined,
-    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }
 
@@ -72,6 +76,7 @@ export default async function PostPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: "News" });
   const format = await getFormatter({ locale });
   const url = absoluteUrl(locale, `/news/${post.slug}`);
+  const section = post.category === "international" ? "international" : "news";
 
   return (
     <article>
@@ -80,7 +85,7 @@ export default async function PostPage({ params }: Props) {
           "@context": "https://schema.org",
           "@type": "NewsArticle",
           headline: post.title,
-          description: post.excerpt || undefined,
+          description: metaDescription(post.excerpt, "") || undefined,
           datePublished: post.date,
           dateModified: new Date(post.updatedAt).toISOString(),
           inLanguage: locale,
@@ -92,6 +97,7 @@ export default async function PostPage({ params }: Props) {
           articleSection: t(`categories.${post.category}`),
         }}
       />
+      <JsonLd data={await itemBreadcrumbs(locale, section, post.title, `/news/${post.slug}`)} />
       <Container className="pt-10 pb-4 sm:pt-14">
         <Link
           href={post.category === "international" ? "/news/international" : "/news"}

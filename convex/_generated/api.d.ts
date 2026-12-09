@@ -8,13 +8,41 @@
  * @module
  */
 
+import type * as albums from "../albums.js";
+import type * as auth from "../auth.js";
+import type * as dashboard from "../dashboard.js";
+import type * as importer from "../importer.js";
+import type * as lib_access from "../lib/access.js";
+import type * as lib_publishing from "../lib/publishing.js";
+import type * as lib_slug from "../lib/slug.js";
+import type * as model from "../model.js";
+import type * as posts from "../posts.js";
+import type * as publishing from "../publishing.js";
+import type * as revalidate from "../revalidate.js";
+import type * as staff from "../staff.js";
+import type * as users from "../users.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  albums: typeof albums;
+  auth: typeof auth;
+  dashboard: typeof dashboard;
+  importer: typeof importer;
+  "lib/access": typeof lib_access;
+  "lib/publishing": typeof lib_publishing;
+  "lib/slug": typeof lib_slug;
+  model: typeof model;
+  posts: typeof posts;
+  publishing: typeof publishing;
+  revalidate: typeof revalidate;
+  staff: typeof staff;
+  users: typeof users;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
@@ -42,4 +70,8 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authPassword: import("@convex-dev/auth/components/password/_generated/component.js").ComponentApi<"authPassword">;
+  authUsername: import("@convex-dev/auth/components/username/_generated/component.js").ComponentApi<"authUsername">;
+};

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { faqs } from "@/lib/content/admissions";
+import { getLatestPublishedPosts } from "@/lib/content-source";
 import { absoluteUrl, seoPages, type SeoPage } from "@/lib/seo";
 import { contact, messengerLinks, social } from "@/lib/site";
 
@@ -16,9 +17,13 @@ async function section(locale: "uk" | "en") {
   const pagesTitle = locale === "uk" ? "Сторінки" : "Pages";
   const faqTitle = locale === "uk" ? "Часті запитання про вступ" : "Admissions FAQ";
   const contactTitle = locale === "uk" ? "Контакти" : "Contact";
+  const newsTitle = locale === "uk" ? "Останні новини" : "Latest news";
 
   const pages = (Object.keys(seoPages) as SeoPage[]).map(
     (page) => `- [${ts(`${page}.title`)}](${absoluteUrl(locale, seoPages[page])}): ${ts(`${page}.description`)}`,
+  );
+  const news = (await getLatestPublishedPosts(locale, 10)).map(
+    (post) => `- [${post.title}](${absoluteUrl(locale, `/news/${post.slug}`)}) (${post.date})${post.excerpt ? `: ${post.excerpt}` : ""}`,
   );
   const qa = faqs.map((faq) => `- ${faq.question[locale]}\n  ${faq.answer[locale]}`);
   const messengers = messengerLinks(contact.phones[0].tel)
@@ -34,6 +39,7 @@ async function section(locale: "uk" | "en") {
     `### ${pagesTitle}`,
     ...pages,
     "",
+    ...(news.length > 0 ? [`### ${newsTitle}`, ...news, ""] : []),
     `### ${faqTitle}`,
     ...qa,
     "",

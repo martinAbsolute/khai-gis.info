@@ -8,7 +8,8 @@ import { Container, SectionHeading } from "@/components/site/section";
 import { CarouselItem } from "@/components/ui/carousel";
 import { AboutCarousel } from "./about-carousel";
 import { TeamCarousel } from "./team-carousel";
-import { history, partners, staff, studyTopics } from "@/lib/content/home";
+import { history, partners, studyTopics } from "@/lib/content/home";
+import { getVisibleStaff } from "@/lib/content-source";
 
 function external(href: string) {
   return function ExternalLink(chunks: ReactNode) {
@@ -79,6 +80,8 @@ export async function ProgramsSection() {
 export async function TeamSection() {
   const t = await getTranslations("Home.team");
   const locale = (await getLocale()) as Locale;
+  const staff = await getVisibleStaff(locale);
+  if (staff.length === 0) return null;
 
   return (
     <section id="team" aria-labelledby="team-title" className="overflow-hidden py-20 sm:py-24">
@@ -97,23 +100,25 @@ export async function TeamSection() {
         <TeamCarousel label={t("title")} previousLabel={t("previous")} nextLabel={t("next")}>
           {staff.map((person) => (
             <CarouselItem
-              key={person.photo}
+              key={person.id}
               className="basis-[66.666%] px-4 sm:basis-[28.57%] sm:px-5 lg:basis-[22.22%] lg:px-6 xl:basis-[18.18%] xl:px-7"
             >
               <figure className="flex h-full flex-col items-center text-center">
                 <div className="relative aspect-[250/320] w-full overflow-hidden bg-muted">
+                  {person.photo ? (
                   <Image
-                    src={person.photo}
-                    alt={person.name[locale]}
+                    src={person.photo.url}
+                    alt={person.name}
                     fill
                     sizes="(min-width: 1600px) 18rem, (min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 640px) 28vw, 66vw"
                     className="object-cover"
                   />
+                  ) : null}
                 </div>
                 <figcaption className="flex flex-col items-center gap-1.5 pt-5">
-                  <span className="font-heading text-sm leading-snug font-bold uppercase">{person.name[locale]}</span>
-                  {person.degree ? <span className="text-sm text-primary">{person.degree[locale]}</span> : null}
-                  <span className="text-sm text-muted-foreground">{person.role[locale]}</span>
+                  <span className="font-heading text-sm leading-snug font-bold uppercase">{person.name}</span>
+                  {person.degree ? <span className="text-sm text-primary">{person.degree}</span> : null}
+                  <span className="text-sm text-muted-foreground">{person.role}</span>
                 </figcaption>
               </figure>
             </CarouselItem>

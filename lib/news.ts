@@ -1,30 +1,46 @@
 import type { Locale } from "@/i18n/routing";
+import type { NewsCategory } from "@/convex/model";
+import { getLatestPublishedPosts, getPublishedPosts } from "@/lib/content-source";
 
-/**
- * News data access. Posts will live in Convex (seeded from the old Django
- * database); until then every list is empty and pages render their empty state.
- */
+export type { NewsCategory };
 
-export type NewsCategory = "events" | "international" | "articles" | "studentLife";
-
+/** A post as the public lists show it. Posts are edited in /admin and stored in Convex. */
 export type NewsPost = {
   slug: string;
   title: string;
   excerpt: string;
-  date: string; // ISO date
+  date: string; // YYYY-MM-DD
   category: NewsCategory;
   cover?: { src: string; alt: string };
 };
 
-export async function getLatestPosts(_locale: Locale, _limit = 3): Promise<NewsPost[]> {
-  // TODO(backend): query Convex.
-  return [];
+export const NEWS_PAGE_SIZE = 10;
+
+type Card = Awaited<ReturnType<typeof getPublishedPosts>>[number];
+
+function toNewsPost(card: Card): NewsPost {
+  return {
+    slug: card.slug,
+    title: card.title,
+    excerpt: card.excerpt,
+    date: card.date,
+    category: card.category,
+    cover: card.cover ? { src: card.cover.url, alt: card.title } : undefined,
+  };
 }
 
+export async function getLatestPosts(locale: Locale, limit = 3): Promise<NewsPost[]> {
+  return (await getLatestPublishedPosts(locale, limit)).map(toNewsPost);
+}
+
+/** One page of posts (1-based), newest first, plus the page count. */
 export async function getPosts(
-  _locale: Locale,
-  _options: { category?: NewsCategory } = {},
-): Promise<NewsPost[]> {
-  // TODO(backend): query Convex, paginated.
-  return [];
+  locale: Locale,
+  { category, page = 1 }: { category?: NewsCategory; page?: number } = {},
+): Promise<{ posts: NewsPost[]; page: number; pageCount: number }> {
+  const all = await getPublishedPosts(locale, category);
+  const pageCount = Math.max(1, Math.ceil(all.length / NEWS_PAGE_SIZE));
+  const current = Math.min(Math.max(1, Math.floor(page) || 1), pageCount);
+  const start = (current - 1) * NEWS_PAGE_SIZE;
+  return { posts: all.slice(start, start + NEWS_PAGE_SIZE).map(toNewsPost), page: current, pageCount };
 }

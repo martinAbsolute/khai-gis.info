@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   trailingSlash: false,
+  images: {
+    // Uploads from /admin live in Vercel Blob (public store).
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   experimental: {
     globalNotFound: true,
   },

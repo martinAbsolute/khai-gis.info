@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRightIcon, MenuIcon } from "lucide-react";
+import { ArrowUpRightIcon, MenuIcon, XIcon } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageSwitch } from "@/components/site/language-switch";
 import { Logo } from "@/components/site/logo";
@@ -72,6 +72,7 @@ export function SiteHeader() {
 
   return (
     <header
+      data-site-header
       className={cn(
         "sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300",
         transparent
@@ -79,9 +80,23 @@ export function SiteHeader() {
           : "bg-background/95 text-foreground shadow-[inset_0_-1px_0_var(--color-border),0_2px_10px_-4px_rgb(0_0_0/0.12)] backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="shrink-0 rounded-md" aria-label={t("home")}>
-          <Logo inverted={transparent} eager alt={tc("department")} className="h-12" />
+      <div className="mx-auto flex h-(--header-h) max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+        {/*
+          Both logos are always loaded and stacked; switching between the white one (over the
+          home hero) and the dark one only crossfades, so the header never flashes or resizes.
+        */}
+        <Link href="/" className="relative grid shrink-0 rounded-md" aria-label={t("home")}>
+          <Logo
+            inverted
+            eager
+            alt=""
+            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-12", !transparent && "opacity-0")}
+          />
+          <Logo
+            eager
+            alt={tc("department")}
+            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-12", transparent && "opacity-0")}
+          />
         </Link>
 
         <NavigationMenu aria-label={t("mainNav")} className="ml-auto hidden xl:flex" align="center">
@@ -159,8 +174,6 @@ export function SiteHeader() {
 
 function MobileMenu({ pathname }: { pathname: string }) {
   const t = useTranslations("Nav");
-  const tc = useTranslations("Common");
-  const locale = useLocale() as "uk" | "en";
   const [open, setOpen] = useState(false);
 
   const item = (link: NavLink) => (
@@ -188,9 +201,17 @@ function MobileMenu({ pathname }: { pathname: string }) {
       >
         <MenuIcon className="size-5" />
       </SheetTrigger>
-      <SheetContent side="right" className="w-full max-w-sm gap-0 overflow-y-auto sm:max-w-sm">
-        <SheetHeader className="border-b">
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        className="w-full max-w-sm gap-0 overflow-y-auto sm:max-w-sm"
+      >
+        {/* Same height as the site header, with the close button where the menu button was. */}
+        <SheetHeader className="h-(--header-h) shrink-0 flex-row items-center justify-between border-b px-4 py-0">
           <SheetTitle className="font-heading text-base">{t("menu")}</SheetTitle>
+          <SheetClose render={<Button variant="ghost" size="icon" aria-label={t("closeMenu")} />}>
+            <XIcon className="size-5" />
+          </SheetClose>
         </SheetHeader>
         <nav aria-label={t("mainNav")} className="flex flex-col gap-4 p-4">
           <ul className="flex flex-col gap-0.5">
@@ -204,28 +225,6 @@ function MobileMenu({ pathname }: { pathname: string }) {
               {t("sections")}
             </p>
             <ul className="flex flex-col gap-0.5">{sectionLinks.map(item)}</ul>
-          </div>
-          <Separator />
-          <div>
-            <p className="px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              {t("studentProjects")}
-            </p>
-            <ul className="flex flex-col gap-0.5">
-              {studentProjects.map((project) => (
-                <li key={project.href}>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-muted"
-                  >
-                    {project.title[locale]}
-                    <ArrowUpRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <span className="sr-only">{tc("opensInNewTab")}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
           <Separator />
           <div className="flex items-center justify-between px-1">

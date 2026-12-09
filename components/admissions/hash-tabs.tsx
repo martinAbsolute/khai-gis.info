@@ -7,7 +7,11 @@ import { cn } from "@/lib/utils";
 export type HashTab = { value: string; label: string; icon: ReactNode; content: ReactNode };
 
 const DESKTOP = "(min-width: 1024px)";
-const HEADER_HEIGHT = 80; // the sticky site header (h-20)
+
+/** Height of the sticky site header (--header-h: 4rem, 5rem from xl). */
+function headerHeight() {
+  return document.querySelector<HTMLElement>("[data-site-header]")?.offsetHeight ?? 64;
+}
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(DESKTOP);
@@ -76,8 +80,9 @@ export function HashTabs({
     history.replaceState(null, "", `#${next}`);
     // Deep in a long section? Start the new one from its top.
     const root = rootRef.current;
-    if (root && root.getBoundingClientRect().top < HEADER_HEIGHT) {
-      const top = root.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT - (isDesktop ? 32 : 0);
+    const header = headerHeight();
+    if (root && root.getBoundingClientRect().top < header) {
+      const top = root.getBoundingClientRect().top + window.scrollY - header - (isDesktop ? 32 : 0);
       window.scrollTo({ top, behavior: scrollBehavior() });
     }
   }
@@ -93,7 +98,7 @@ export function HashTabs({
         <div
           className={cn(
             // Phones and tablets: a full-bleed strip pinned under the header.
-            "sticky top-20 z-20 -mx-4 border-y bg-background/95 backdrop-blur-sm sm:-mx-6",
+            "sticky top-(--header-h) z-20 -mx-4 border-y bg-background/95 backdrop-blur-sm sm:-mx-6",
             // Desktop: a card in the left column that follows the reader down the page.
             "lg:top-28 lg:mx-0 lg:w-72 lg:shrink-0 lg:border-0 lg:bg-transparent lg:backdrop-blur-none",
           )}

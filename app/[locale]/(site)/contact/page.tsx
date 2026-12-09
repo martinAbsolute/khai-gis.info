@@ -23,7 +23,12 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
 
   const { lat, lng } = contact.coordinates;
   const address = `${contact.street[locale]}, ${contact.city[locale]}, ${contact.postalCode}`;
-  const directionsHref = `https://www.openstreetmap.org/directions?to=${lat}%2C${lng}#map=17/${lat}/${lng}`;
+  // Google Maps driving directions from the visitor's location to the building.
+  const directionsHref = `https://www.google.com/maps/dir/?${new URLSearchParams({
+    api: "1",
+    destination: `${contact.street.uk}, ${contact.city.uk}, ${contact.postalCode}`,
+    travelmode: "driving",
+  })}`;
 
   const developers = [
     { name: locale === "uk" ? "Нечаусов Артем" : "Artem Nechausov", role: t("devNechausovRole"), photo: "/images/devs/nechausov.jpg" },

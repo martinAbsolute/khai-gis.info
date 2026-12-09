@@ -39,6 +39,7 @@
     "partners": "Partners",
     "contacts": "Contact",
     "openMenu": "Open menu",
+    "closeMenu": "Close menu",
     "menu": "Menu",
     "mainNav": "Main navigation",
     "language": "Language",
@@ -53,7 +54,7 @@
     "navigate": "Navigate",
     "contacts": "Contact",
     "rights": "All rights reserved.",
-    "ctaNote": "And we will contact you"
+    "ctaNote": "Leave your phone number and we will call you back about admissions."
   },
   "Forms": {
     "notConnectedTitle": "This form is not connected yet",
@@ -226,7 +227,7 @@
     "mapLabel": "Map: KhAI Department 407 at 17 Vadyma Manka St.",
     "developersTitle": "Website developers",
     "devNechausovRole": "Associate Professor of Department 407, PhD",
-    "devBahniukRole": "Department 407 student, Software Developer"
+    "devBahniukRole": "Graduate student, Department 407"
   },
   "GisDay": {
     "title": "GIS Day",

@@ -122,9 +122,20 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* One header height for every page; the hero, sticky strips and anchors read it. */
+  :root {
+    --header-h: 4rem;
+  }
+  @media (min-width: 80rem) {
+    :root {
+      --header-h: 5rem;
+    }
+  }
   html {
-    @apply scroll-pt-24 font-sans antialiased;
+    @apply scroll-pt-[calc(var(--header-h)+1rem)] font-sans antialiased;
     scroll-behavior: smooth;
+    /* Reserve the scrollbar's width so short pages don't shift the header sideways. */
+    scrollbar-gutter: stable;
   }
   @media (prefers-reduced-motion: reduce) {
     html {

@@ -26,7 +26,7 @@ export async function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate -mt-20 flex min-h-svh flex-col overflow-hidden bg-ink text-white"
+      className="relative isolate -mt-(--header-h) flex min-h-svh flex-col overflow-hidden bg-ink text-white"
     >
       <Image
         src="/images/home/hero.jpg"

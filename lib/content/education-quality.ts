@@ -33,7 +33,6 @@ export const qualityYears: QualityYear[] = [
   {
     year: "2023–2024",
     documents: [
-      // These three files exist on the old production server but are not in the old repository.
       { title: survey({ uk: "Бакалавр", en: "Bachelor's" }, fall2023), href: "/docs/stud/2022-2023-Bachelors-Surveys.pdf" },
       { title: survey({ uk: "Магістр ОПП", en: "Master's" }, fall2023), href: "/docs/stud/2022-2023-Masters-Surveys.pdf" },
       { title: survey({ uk: "Доктор філософії (PhD)", en: "PhD" }, fall2023), href: "/docs/stud/2022-2023-PhDstud-Surveys.pdf" },

@@ -8,7 +8,15 @@ const items: Array<{ name: BrandIconName; label: string; href: string }> = [
   { name: "youtube", label: "YouTube", href: social.youtube.href },
 ];
 
-export function SocialLinks({ className, itemClassName }: { className?: string; itemClassName?: string }) {
+export function SocialLinks({
+  className,
+  itemClassName,
+  iconClassName,
+}: {
+  className?: string;
+  itemClassName?: string;
+  iconClassName?: string;
+}) {
   return (
     <ul className={cn("flex items-center gap-1", className)}>
       {items.map((item) => (
@@ -24,7 +32,7 @@ export function SocialLinks({ className, itemClassName }: { className?: string; 
               itemClassName,
             )}
           >
-            <BrandIcon name={item.name} className="size-[18px]" />
+            <BrandIcon name={item.name} className={cn("size-[18px]", iconClassName)} />
           </a>
         </li>
       ))}

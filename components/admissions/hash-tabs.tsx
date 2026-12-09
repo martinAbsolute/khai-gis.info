@@ -8,9 +8,10 @@ export type HashTab = { value: string; label: string; icon: ReactNode; content: 
 
 const DESKTOP = "(min-width: 1024px)";
 
-/** Height of the sticky site header (--header-h: 4rem, 5rem from xl). */
+/** Height of the scrolled (compact) site header, --header-h-compact. */
 function headerHeight() {
-  return document.querySelector<HTMLElement>("[data-site-header]")?.offsetHeight ?? 64;
+  const rem = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h-compact")) || 4;
+  return rem * parseFloat(getComputedStyle(document.documentElement).fontSize);
 }
 
 function subscribe(onChange: () => void) {
@@ -98,7 +99,7 @@ export function HashTabs({
         <div
           className={cn(
             // Phones and tablets: a full-bleed strip pinned under the header.
-            "sticky top-(--header-h) z-20 -mx-4 border-y bg-background/95 backdrop-blur-sm sm:-mx-6",
+            "sticky top-(--header-h-compact) z-20 -mx-4 border-y bg-background/95 backdrop-blur-sm sm:-mx-6",
             // Desktop: a card in the left column that follows the reader down the page.
             "lg:top-28 lg:mx-0 lg:w-72 lg:shrink-0 lg:border-0 lg:bg-transparent lg:backdrop-blur-none",
           )}

@@ -1,25 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 /**
- * The old site's language toggle: a single link showing both flags, the current
- * language in colour and underlined in green, with its code beside them on the
- * same line. Clicking it opens the same page in the other language.
+ * A single toggle to the other language: its flag and code. Clicking it opens the same page in
+ * that language.
  */
-const languages = {
-  uk: { label: "УКР", flag: "/images/flags/ukr.svg", other: "en" },
-  en: { label: "EN", flag: "/images/flags/en.svg", other: "uk" },
+const target = {
+  uk: { locale: "en", code: "EN", flag: "/images/flags/gb.svg" },
+  en: { locale: "uk", code: "UA", flag: "/images/flags/ua.svg" },
 } as const;
 
 export function LanguageSwitch({ className }: { className?: string }) {
   const t = useTranslations("Nav");
-  const locale = useLocale() as keyof typeof languages;
+  const locale = useLocale() as keyof typeof target;
   const pathname = usePathname();
-  const { label, flag, other } = languages[locale];
+  const { locale: other, code, flag } = target[locale];
 
   return (
     <Link
@@ -31,12 +29,19 @@ export function LanguageSwitch({ className }: { className?: string }) {
       title={t("switchTo")}
       aria-label={t("switchTo")}
       className={cn(
-        "inline-flex h-11 min-w-11 shrink-0 items-center gap-2 rounded-sm px-2 text-xs leading-none font-bold tracking-wider whitespace-nowrap opacity-90 transition-opacity hover:opacity-100",
+        "inline-flex h-9 shrink-0 items-center gap-1.5 px-1.5 text-[0.8125rem] leading-none font-bold tracking-wider whitespace-nowrap transition-colors",
         className,
       )}
     >
-      <Image src={flag} alt="" width={224} height={128} unoptimized className="h-auto w-12 shrink-0" />
-      <span aria-hidden="true">{label}</span>
+      {/* eslint-disable-next-line @next/next/no-img-element -- tiny local SVG flag */}
+      <img
+        src={flag}
+        alt=""
+        width={21}
+        height={14}
+        className="h-3.5 w-[21px] shrink-0 object-cover shadow-[0_0_0_1px_rgb(0_0_0/0.12)]"
+      />
+      <span aria-hidden="true">{code}</span>
     </Link>
   );
 }

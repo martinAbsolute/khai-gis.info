@@ -31,11 +31,11 @@ export function LocaleTabs({
     <Tabs value={value} onValueChange={(v) => onValueChange(v as EditLocale)} className={cn("gap-4", className)}>
       <TabsList className="h-10 w-full sm:w-fit">
         <TabsTrigger value="uk" className="h-8 flex-1 px-4 sm:flex-none">
-          <img src="/images/flags/ukr.svg" alt="" className="h-3 w-auto" />
+          <img src="/images/flags/ua.svg" alt="" className="h-3 w-auto" />
           Українська
         </TabsTrigger>
         <TabsTrigger value="en" className="h-8 flex-1 px-4 sm:flex-none">
-          <img src="/images/flags/en.svg" alt="" className="h-3 w-auto" />
+          <img src="/images/flags/gb.svg" alt="" className="h-3 w-auto" />
           English
           <span
             aria-label={hasEn ? "переклад є" : "перекладу немає"}

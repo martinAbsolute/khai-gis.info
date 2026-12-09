@@ -123,13 +123,18 @@
   * {
     @apply border-border outline-ring/50;
   }
-  /* One header height for every page; the hero, sticky strips and anchors read it. */
+  /*
+    The header is --header-h tall at the top of a page (the hero sits under it) and slides up to
+    --header-h-compact once the page scrolls; sticky strips and anchors stop below the compact bar.
+  */
   :root {
-    --header-h: 4rem;
+    --header-h: 4.5rem;
+    --header-h-compact: 4rem;
   }
   @media (min-width: 80rem) {
     :root {
-      --header-h: 5rem;
+      --header-h: 6rem;
+      --header-h-compact: 4.5rem;
     }
   }
   html {
@@ -150,7 +155,7 @@
     view and scrolled the page down on navigation.
   */
   [id] {
-    scroll-margin-top: calc(var(--header-h) + 1rem);
+    scroll-margin-top: calc(var(--header-h-compact) + 1rem);
   }
   body {
     @apply bg-background text-foreground;

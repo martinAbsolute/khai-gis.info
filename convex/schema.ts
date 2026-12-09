@@ -38,7 +38,6 @@ export default defineSchema({
     files: v.array(postFile),
     /** Lower-cased titles in both languages, for the admin search box. */
     searchText: v.string(),
-    legacyId: v.optional(v.number()),
     updatedAt: v.number(),
     updatedBy: v.optional(v.id("users")),
   })
@@ -53,7 +52,6 @@ export default defineSchema({
   galleryCategories: defineTable({
     name: localizedText,
     order: v.number(),
-    legacyId: v.optional(v.number()),
   }).index("by_order", ["order"]),
 
   /** Photo galleries and museum collections: a titled, ordered set of pictures. */
@@ -74,7 +72,6 @@ export default defineSchema({
     customCover: v.optional(v.boolean()),
     itemCount: v.number(),
     searchText: v.string(),
-    legacyId: v.optional(v.number()),
     updatedAt: v.number(),
     updatedBy: v.optional(v.id("users")),
   })
@@ -92,7 +89,6 @@ export default defineSchema({
     image: media,
     title: v.optional(localizedText),
     description: v.optional(localizedText),
-    legacyId: v.optional(v.number()),
   }).index("by_albumId_and_order", ["albumId", "order"]),
 
   staff: defineTable({

@@ -88,7 +88,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-          <img src={logo} alt="" width={175} height={80} style={{ width: 175, height: 80 }} />
+          <img src={logo} alt="" width={139} height={100} style={{ width: 139, height: 100 }} />
           <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 940 }}>
             <div style={{ display: "flex", width: 64, height: 8, background: "#4caf50" }} />
             <div

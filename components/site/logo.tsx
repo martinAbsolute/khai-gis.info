@@ -18,7 +18,7 @@ export function Logo({
       src={inverted ? "/images/brand/logo-white.png" : "/images/brand/logo.png"}
       alt={alt}
       width={1000}
-      height={456}
+      height={721}
       loading={eager ? "eager" : "lazy"}
       sizes="120px"
       className={cn("h-10 w-auto", className)}

@@ -41,7 +41,7 @@ export default async function GisDayPage({ params }: PageProps<"/[locale]/gis-da
 
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
         <Link href="/" aria-label={tc("department")}>
-          <Logo inverted eager alt={tc("department")} className="h-11" />
+          <Logo inverted eager alt={tc("department")} className="h-14" />
         </Link>
         <LanguageSwitch />
       </header>

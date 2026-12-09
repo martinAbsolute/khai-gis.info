@@ -40,7 +40,7 @@ async function organization(locale: Locale): Promise<Node> {
     alternateName: [tc("departmentShort"), "KhAI GIS", "ХАІ ГІС", "Кафедра 407 ХАІ", "KhAI Department 407"],
     description: tm("description"),
     url: absoluteUrl(locale, "/"),
-    logo: { "@type": "ImageObject", url: `${siteUrl}/images/brand/logo.png`, width: 1000, height: 456 },
+    logo: { "@type": "ImageObject", url: `${siteUrl}/images/brand/logo.png`, width: 1000, height: 721 },
     image: `${siteUrl}${ogImageUrl(locale, "home")}`,
     telephone: contact.phones.map((p) => p.tel),
     address: {

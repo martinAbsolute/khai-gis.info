@@ -12,7 +12,7 @@ export default function AdminLoginPage() {
     <main className="grid min-h-dvh place-items-center px-4 py-12">
       <div className="flex w-full max-w-sm flex-col items-center gap-8">
         <Link href="/" className="rounded-md">
-          <Logo alt="ХАІ ГІС — на головну" className="h-14" eager />
+          <Logo alt="ХАІ ГІС — на головну" className="h-20" eager />
         </Link>
         <div className="w-full border-t-4 border-brand bg-background p-8 shadow-xl shadow-black/5">
           <div className="mb-6 flex flex-col gap-1.5 text-center">

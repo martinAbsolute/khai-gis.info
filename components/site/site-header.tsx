@@ -139,12 +139,12 @@ export function SiteHeader() {
             inverted
             eager
             alt=""
-            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-12", !transparent && "opacity-0")}
+            className={cn("col-start-1 row-start-1 h-12 transition-opacity duration-300 xl:h-16", !transparent && "opacity-0")}
           />
           <Logo
             eager
             alt={tc("department")}
-            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-12", transparent && "opacity-0")}
+            className={cn("col-start-1 row-start-1 h-12 transition-opacity duration-300 xl:h-16", transparent && "opacity-0")}
           />
         </Link>
 

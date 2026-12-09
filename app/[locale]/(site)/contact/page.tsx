@@ -31,8 +31,16 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   })}`;
 
   const developers = [
-    { name: locale === "uk" ? "Нечаусов Артем" : "Artem Nechausov", role: t("devNechausovRole"), photo: "/images/devs/nechausov.jpg" },
-    { name: locale === "uk" ? "Багнюк Мартін" : "Martin Bahniuk", role: t("devBahniukRole"), photo: "/images/devs/bahniuk.jpg" },
+    {
+      name: locale === "uk" ? "Нечаусов Артем" : "Artem Nechausov",
+      role: t("devNechausovRole"),
+      photo: "/images/devs/nechausov.jpg",
+    },
+    {
+      name: locale === "uk" ? "Багнюк Мартін" : "Martin Bahniuk",
+      role: t("devBahniukRole"),
+      photo: "/images/devs/bahniuk.jpg",
+    },
   ];
 
   const iconBadge = "flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground";
@@ -69,7 +77,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </address>
               {/* Rooms inside the building: the number in a green box, what is there beside it. */}
               <div className="mt-1 flex w-full max-w-xs flex-col gap-2">
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">{t("roomsTitle")}</p>
+                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  {t("roomsTitle")}
+                </p>
                 <ul className="flex flex-col divide-y border-y">
                   {contact.rooms.map((room) => (
                     <li key={room.number} className="flex items-center gap-3 py-2">

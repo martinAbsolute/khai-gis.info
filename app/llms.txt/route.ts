@@ -23,7 +23,8 @@ async function section(locale: "uk" | "en") {
     (page) => `- [${ts(`${page}.title`)}](${absoluteUrl(locale, seoPages[page])}): ${ts(`${page}.description`)}`,
   );
   const news = (await getLatestPublishedPosts(locale, 10)).map(
-    (post) => `- [${post.title}](${absoluteUrl(locale, `/news/${post.slug}`)}) (${post.date})${post.excerpt ? `: ${post.excerpt}` : ""}`,
+    (post) =>
+      `- [${post.title}](${absoluteUrl(locale, `/news/${post.slug}`)}) (${post.date})${post.excerpt ? `: ${post.excerpt}` : ""}`,
   );
   const qa = faqs.map((faq) => `- ${faq.question[locale]}\n  ${faq.answer[locale]}`);
   const messengers = messengerLinks(contact.phones[0].tel)

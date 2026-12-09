@@ -52,7 +52,7 @@ export async function Hero() {
       <Container className="flex flex-1 flex-col items-center justify-center gap-5 pt-[calc(var(--header-h)+1.5rem)] pb-8 text-center lg:gap-[clamp(1rem,2.6svh,2rem)] lg:pt-[calc(var(--header-h)+clamp(0.5rem,3svh,3rem))] lg:pb-[clamp(1rem,3svh,2.5rem)]">
         <h1
           id="hero-title"
-          className="max-w-4xl font-heading 2xl:max-w-5xl text-[min(2.25rem,calc((100vw-2rem)/11.5))] leading-[1.12] font-black tracking-tight uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-[clamp(2.25rem,5.4svh,3.2rem)]"
+          className="max-w-4xl font-heading text-[min(2.25rem,calc((100vw-2rem)/11.5))] leading-[1.12] font-black tracking-tight uppercase [text-shadow:0_2px_18px_rgb(0_0_0/0.35)] sm:text-5xl lg:text-[clamp(2.25rem,5.4svh,3.2rem)] 2xl:max-w-5xl"
         >
           {t("heroTitle")}
         </h1>
@@ -63,7 +63,7 @@ export async function Hero() {
         */}
         <Link
           href="/admissions"
-          className="group relative block w-full max-w-4xl overflow-hidden 2xl:max-w-5xl bg-black/35 py-2 text-base font-bold text-brand backdrop-blur-[2px] transition-colors [mask-image:linear-gradient(90deg,transparent,black_4%,black_96%,transparent)] hover:bg-black/50 sm:text-lg"
+          className="group relative block w-full max-w-4xl overflow-hidden bg-black/35 [mask-image:linear-gradient(90deg,transparent,black_4%,black_96%,transparent)] py-2 text-base font-bold text-brand backdrop-blur-[2px] transition-colors hover:bg-black/50 sm:text-lg 2xl:max-w-5xl"
         >
           <span className="sr-only">
             {t("ribbon")}. {t("admissionsCta")}
@@ -103,7 +103,7 @@ export async function Hero() {
         {stats.map(({ value, label, href }, i) => (
           <li
             key={label}
-            className="border-white/25 even:border-l max-lg:[&:nth-child(n+3)]:border-t lg:[&:not(:first-child)]:border-l"
+            className="border-white/25 even:border-l lg:[&:not(:first-child)]:border-l max-lg:[&:nth-child(n+3)]:border-t"
           >
             <a
               href={href}
@@ -124,7 +124,7 @@ export async function Hero() {
                 alt=""
                 width={45}
                 height={45}
-                className="size-11 transition-[filter] lg:size-[clamp(2rem,5svh,2.75rem)] duration-300 lg:group-hover:invert-[.6] lg:group-focus-visible:invert-[.6]"
+                className="size-11 transition-[filter] duration-300 lg:size-[clamp(2rem,5svh,2.75rem)] lg:group-hover:invert-[.6] lg:group-focus-visible:invert-[.6]"
               />
               <span className="font-heading text-xl font-black text-brand sm:text-2xl">{value}</span>
               <span className="text-xs tracking-wider text-white/90 uppercase transition-colors duration-300 sm:text-sm lg:group-hover:text-neutral-600 lg:group-focus-visible:text-neutral-600">

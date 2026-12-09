@@ -160,6 +160,7 @@ function PostRow({ row }: { row: Row }) {
 
 function StatusDot({ status }: { status: PublicationStatus }) {
   const label = status === "published" ? "Опубліковано" : status === "scheduled" ? "Заплановано" : "Чернетка";
-  const color = status === "published" ? "bg-brand" : status === "scheduled" ? "bg-brand-blue" : "bg-muted-foreground/40";
+  const color =
+    status === "published" ? "bg-brand" : status === "scheduled" ? "bg-brand-blue" : "bg-muted-foreground/40";
   return <span role="img" aria-label={label} title={label} className={`block size-2.5 rounded-full ${color}`} />;
 }

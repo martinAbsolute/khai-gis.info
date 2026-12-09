@@ -137,11 +137,7 @@ function AccountMenu({ me }: { me: { username: string; role: "admin" | "editor" 
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />
-        }
-      >
+      <DropdownMenuTrigger render={<SidebarMenuButton size="lg" className="data-popup-open:bg-sidebar-accent" />}>
         <span className="flex size-8 shrink-0 items-center justify-center bg-primary font-heading text-sm font-black text-primary-foreground uppercase">
           {me ? me.username.slice(0, 1) : <UserRoundIcon className="size-4" />}
         </span>

@@ -231,7 +231,10 @@ export const save = mutation({
     const user = await requireEditor(ctx);
     const uk = { ...args.uk, title: args.uk.title.trim(), excerpt: args.uk.excerpt.trim() };
     if (!uk.title) throw new ConvexError({ code: "TITLE_REQUIRED" as const });
-    const en = args.en && args.en.title.trim() ? { ...args.en, title: args.en.title.trim(), excerpt: args.en.excerpt.trim() } : undefined;
+    const en =
+      args.en && args.en.title.trim()
+        ? { ...args.en, title: args.en.title.trim(), excerpt: args.en.excerpt.trim() }
+        : undefined;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(args.date)) throw new ConvexError({ code: "BAD_DATE" as const });
     if (args.images.length > MAX_POST_IMAGES || args.files.length > MAX_POST_FILES) {
       throw new ConvexError({ code: "TOO_MANY_ATTACHMENTS" as const });

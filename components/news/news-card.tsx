@@ -59,7 +59,10 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
   const readMore = (color = "text-brand-red") => (
     <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${color}`}>
       {t("readMore")}
-      <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      <ArrowRightIcon
+        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+        aria-hidden="true"
+      />
     </span>
   );
 
@@ -86,7 +89,7 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
             </time>
           </p>
           <h2 className="font-heading text-2xl leading-tight font-black uppercase sm:text-3xl">
-            <Link href={href} className="transition-colors after:absolute after:inset-0 group-hover:text-brand">
+            <Link href={href} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
               {post.title}
             </Link>
           </h2>
@@ -115,7 +118,7 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
       <div className="flex min-w-0 flex-col gap-3">
         <p className="text-xs font-semibold tracking-wider text-primary uppercase">{tc(post.category)}</p>
         <h2 className="font-heading text-lg leading-snug font-extrabold uppercase sm:text-xl">
-          <Link href={href} className="transition-colors after:absolute after:inset-0 group-hover:text-primary">
+          <Link href={href} className="transition-colors group-hover:text-primary after:absolute after:inset-0">
             {post.title}
           </Link>
         </h2>

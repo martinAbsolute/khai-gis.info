@@ -1,6 +1,6 @@
 ---
 name: convex-bundle-size
-description: "Debug and shrink a Convex deployment's bundle with @convex-dev/bundle-analyzer: find duplicate packages, \"use node\" code leaking into the Convex runtime, dev dependencies and test files in deployed code, then fix and measure before/after. TRIGGER on 'Total module size exceeded the unzipped maximum' (ModulesTooLarge), out-of-memory during push, slow \"use node\" cold starts, or 'why is my Convex bundle/push so big'. SKIP slow-query and spend questions."
+description: 'Debug and shrink a Convex deployment''s bundle with @convex-dev/bundle-analyzer: find duplicate packages, "use node" code leaking into the Convex runtime, dev dependencies and test files in deployed code, then fix and measure before/after. TRIGGER on ''Total module size exceeded the unzipped maximum'' (ModulesTooLarge), out-of-memory during push, slow "use node" cold starts, or ''why is my Convex bundle/push so big''. SKIP slow-query and spend questions.'
 ---
 
 <!-- GENERATED from convex-agents content/capabilities/bundle-size.json — do not edit by hand. -->
@@ -19,7 +19,7 @@ Convex bundles each runtime's functions with esbuild. A deployment's code, inclu
    - `files <path-fragment>` (e.g. `zod@3.25.76/` or `convex/lib/`): which modules a file is bundled into and what imports it.
    - `modules [module]`: how much code loads to run one function module, which drives cold start and memory.
    - `components`: size per component per runtime, to pick which component to look at first.
-   These take `--json` and `--limit <n>`. `explore` is an interactive terminal treemap; don't run it as an agent.
+     These take `--json` and `--limit <n>`. `explore` is an interactive terminal treemap; don't run it as an agent.
 5. Act on each insight from its `title` and `detail`, which explain the problem and the fix, and from `items[].fixes` and `items[].importedBy` where present. Follow the analyzer's remedies and caveats rather than assuming one from the `kind`; they change as the analyzer does.
 6. Present a plan ranked by expected savings before editing anything, and get the user's go-ahead.
 7. Apply one fix at a time. After each, re-run `summary` and report the total (and the cold-start size, if that was the complaint) before and after. When done, typecheck and run `npx convex dev --once` to confirm the push succeeds.

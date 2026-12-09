@@ -33,16 +33,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Old Django paths renamed. The /uk prefix itself is left to next-intl's
     // proxy, which strips it (Ukrainian is unprefixed) and remembers the choice.
-    return legacyPaths.flatMap(([from, to]) =>
-      ["", "/uk", "/en"].map((prefix) => ({
-        source: `${prefix}${from}`,
-        destination: `${prefix}${to === "/" ? "" : to}` || "/",
-        permanent: true,
-      })),
-    ).concat([
-      // Old static files (PDFs are linked from khai.edu and elsewhere).
-      { source: "/static/blog/docs/:path*", destination: "/docs/:path*", permanent: true },
-    ]);
+    return legacyPaths
+      .flatMap(([from, to]) =>
+        ["", "/uk", "/en"].map((prefix) => ({
+          source: `${prefix}${from}`,
+          destination: `${prefix}${to === "/" ? "" : to}` || "/",
+          permanent: true,
+        })),
+      )
+      .concat([
+        // Old static files (PDFs are linked from khai.edu and elsewhere).
+        { source: "/static/blog/docs/:path*", destination: "/docs/:path*", permanent: true },
+      ]);
   },
   async headers() {
     return [

@@ -17,16 +17,15 @@ const eslintConfig = defineConfig([
     // Vendored shadcn/ui files: keep them as generated (see AGENTS.md).
     "components/ui/**",
     "public/vendor/**",
+    // Local backup of the old site, not in git.
+    ".import/**",
     "hooks/use-mobile.ts",
     "hooks/use-highlighted-code.ts",
     "lib/highlighter.tsx",
   ]),
   {
     rules: {
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-      ],
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
 ]);

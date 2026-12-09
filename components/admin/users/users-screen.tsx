@@ -178,11 +178,7 @@ function UserName({ user }: { user: UserRow }) {
     <div className="flex min-w-0 flex-col gap-1">
       <span className="truncate font-semibold">{user.username}</span>
       <span className="flex flex-wrap gap-1">
-        {user.role === "admin" ? (
-          <Badge>Адміністратор</Badge>
-        ) : (
-          <Badge variant="secondary">Редактор</Badge>
-        )}
+        {user.role === "admin" ? <Badge>Адміністратор</Badge> : <Badge variant="secondary">Редактор</Badge>}
         {user.isMe ? <Badge variant="outline">Це ви</Badge> : null}
       </span>
     </div>
@@ -193,7 +189,11 @@ function UserActions({ user, onAction }: { user: UserRow; onAction: (state: Dial
   const editable = user.role === "editor" && !user.isMe;
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-10 md:size-8" aria-label={`Дії: ${user.username}`} />}>
+      <DropdownMenuTrigger
+        render={
+          <Button variant="ghost" size="icon" className="size-10 md:size-8" aria-label={`Дії: ${user.username}`} />
+        }
+      >
         <MoreHorizontalIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">
@@ -240,7 +240,11 @@ function CreateUserDialog({ open, onClose }: { open: boolean; onClose: () => voi
     setError(null);
     try {
       await createEditor({ username: username.trim(), password, notes });
-      toast.add({ title: "Редактора додано", description: `${username.trim()} може входити з цим паролем.`, type: "success" });
+      toast.add({
+        title: "Редактора додано",
+        description: `${username.trim()} може входити з цим паролем.`,
+        type: "success",
+      });
       reset();
       onClose();
     } catch (e) {
@@ -323,7 +327,9 @@ function CreateUserDialog({ open, onClose }: { open: boolean; onClose: () => voi
 function EditUserDialog({ user, onClose }: { user: UserRow | null; onClose: () => void }) {
   return (
     <Dialog open={user !== null} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="sm:max-w-md">{user ? <EditUserForm key={user._id} user={user} onClose={onClose} /> : null}</DialogContent>
+      <DialogContent className="sm:max-w-md">
+        {user ? <EditUserForm key={user._id} user={user} onClose={onClose} /> : null}
+      </DialogContent>
     </Dialog>
   );
 }

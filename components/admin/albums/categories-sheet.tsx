@@ -71,15 +71,29 @@ export function CategoriesSheet({ open, onOpenChange }: { open: boolean; onOpenC
                   onUp={() => move(index, index - 1)}
                   onDown={() => move(index, index + 1)}
                   onSave={(name) => run(() => saveCategory({ id: category._id, name }), "Збережено")}
-                  onRemove={() => run(() => removeCategory({ id: category._id as Id<"galleryCategories"> }), "Категорію видалено")}
+                  onRemove={() =>
+                    run(() => removeCategory({ id: category._id as Id<"galleryCategories"> }), "Категорію видалено")
+                  }
                 />
               ))}
             </ul>
           )}
           <form onSubmit={onAdd} className="flex flex-col gap-2 border bg-muted/40 p-3">
             <span className="text-xs font-semibold uppercase">Нова категорія</span>
-            <Input value={uk} onChange={(e) => setUk(e.target.value)} placeholder="Назва українською" className="h-10" required />
-            <Input value={en} onChange={(e) => setEn(e.target.value)} placeholder="Name in English" lang="en" className="h-10" />
+            <Input
+              value={uk}
+              onChange={(e) => setUk(e.target.value)}
+              placeholder="Назва українською"
+              className="h-10"
+              required
+            />
+            <Input
+              value={en}
+              onChange={(e) => setEn(e.target.value)}
+              placeholder="Name in English"
+              lang="en"
+              className="h-10"
+            />
             <Button type="submit" className="h-10 self-end">
               <PlusIcon />
               Додати
@@ -116,8 +130,21 @@ function CategoryRow({
   if (editing) {
     return (
       <li className="flex flex-col gap-2 p-3">
-        <Input value={uk} onChange={(e) => setUk(e.target.value)} className="h-9" aria-label="Назва українською" autoFocus />
-        <Input value={en} onChange={(e) => setEn(e.target.value)} className="h-9" placeholder="Name in English" lang="en" aria-label="Назва англійською" />
+        <Input
+          value={uk}
+          onChange={(e) => setUk(e.target.value)}
+          className="h-9"
+          aria-label="Назва українською"
+          autoFocus
+        />
+        <Input
+          value={en}
+          onChange={(e) => setEn(e.target.value)}
+          className="h-9"
+          placeholder="Name in English"
+          lang="en"
+          aria-label="Назва англійською"
+        />
         <div className="flex justify-end gap-2">
           <Button variant="ghost" className="h-9" onClick={() => setEditing(false)}>
             <XIcon />
@@ -149,7 +176,13 @@ function CategoryRow({
           <Button variant="destructive" size="sm" className="h-8" onClick={onRemove}>
             Видалити
           </Button>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Скасувати" onClick={() => setConfirm(false)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8"
+            aria-label="Скасувати"
+            onClick={() => setConfirm(false)}
+          >
             <XIcon />
           </Button>
         </>
@@ -161,10 +194,23 @@ function CategoryRow({
           <Button variant="ghost" size="icon" className="size-8" aria-label="Нижче" disabled={last} onClick={onDown}>
             <ArrowDownIcon />
           </Button>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Перейменувати" onClick={() => setEditing(true)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8"
+            aria-label="Перейменувати"
+            onClick={() => setEditing(true)}
+          >
             <PencilIcon />
           </Button>
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Видалити" title="Галереї залишаться, але без категорії" onClick={() => setConfirm(true)}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8"
+            aria-label="Видалити"
+            title="Галереї залишаться, але без категорії"
+            onClick={() => setConfirm(true)}
+          >
             <Trash2Icon />
           </Button>
         </>

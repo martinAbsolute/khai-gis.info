@@ -45,7 +45,12 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
               basePath={basePath}
               page={current}
               pageCount={pageCount}
-              labels={{ nav: t("pages"), previous: t("previousPage"), next: t("nextPage"), page: (n) => t("page", { n }) }}
+              labels={{
+                nav: t("pages"),
+                previous: t("previousPage"),
+                next: t("nextPage"),
+                page: (n) => t("page", { n }),
+              }}
             />
           ) : null}
         </>
@@ -66,7 +71,13 @@ export async function NewsList({ category, page = 1 }: { category?: NewsCategory
   );
 }
 
-function NewsFilters({ label, filters }: { label: string; filters: { label: string; href: string; active: boolean }[] }) {
+function NewsFilters({
+  label,
+  filters,
+}: {
+  label: string;
+  filters: { label: string; href: string; active: boolean }[];
+}) {
   return (
     <nav aria-label={label} className="flex flex-wrap gap-x-6 border-b">
       {filters.map((filter) => (
@@ -98,7 +109,10 @@ export function NewsListSkeleton() {
       </div>
       <Skeleton className="h-[26rem] w-full" />
       {Array.from({ length: 3 }, (_, i) => (
-        <div key={i} className="grid gap-6 border-b py-10 first:pt-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]">
+        <div
+          key={i}
+          className="grid gap-6 border-b py-10 first:pt-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]"
+        >
           <Skeleton className="h-16 w-16" />
           <div className="flex flex-col gap-3">
             <Skeleton className="h-3 w-24" />
@@ -125,7 +139,9 @@ function Pager({
 }) {
   const href = (n: number) => `${n === 1 ? basePath : `${basePath}?page=${n}`}#${LIST_ID}`;
   // First, last, and the current page with its neighbours; gaps become "…".
-  const shown = [...new Set([1, page - 1, page, page + 1, pageCount])].filter((n) => n >= 1 && n <= pageCount).sort((a, b) => a - b);
+  const shown = [...new Set([1, page - 1, page, page + 1, pageCount])]
+    .filter((n) => n >= 1 && n <= pageCount)
+    .sort((a, b) => a - b);
   const square =
     "inline-flex size-10 items-center justify-center text-sm font-semibold transition-colors hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none";
 

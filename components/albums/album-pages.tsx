@@ -50,7 +50,10 @@ function tileLayout(count: number, perRow: 2 | 3, featured: boolean) {
   });
   // Two columns below lg: the featured tile spans both; an odd one out at the end too.
   const small = count - (start ? 1 : 0);
-  const sm = Array.from({ length: count }, (_, i) => (start && i === 0) || (small % 2 === 1 && i === count - 1 && count > 1));
+  const sm = Array.from(
+    { length: count },
+    (_, i) => (start && i === 0) || (small % 2 === 1 && i === count - 1 && count > 1),
+  );
   return lg.map((size, i) => ({ size, wide: sm[i] }));
 }
 
@@ -62,7 +65,11 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
 
   if (albums.length === 0) {
     return (
-      <EmptyState icon={kind === "gallery" ? ImagesIcon : LandmarkIcon} title={t("emptyTitle")} description={t("emptyText")} />
+      <EmptyState
+        icon={kind === "gallery" ? ImagesIcon : LandmarkIcon}
+        title={t("emptyTitle")}
+        description={t("emptyText")}
+      />
     );
   }
 
@@ -78,7 +85,10 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
   return (
     <div className="flex flex-col gap-16 sm:gap-20">
       {groups.length > 1 ? (
-        <nav aria-label={tg("categories")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <nav
+          aria-label={tg("categories")}
+          className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0"
+        >
           <ul className="flex gap-2 sm:flex-wrap">
             {groups.map((group) => (
               <li key={group.id} className="shrink-0">
@@ -106,10 +116,15 @@ export async function AlbumIndex({ kind, locale }: { kind: AlbumKind; locale: Lo
           >
             {group.name ? (
               <header className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
-                <h2 id={`group-${group.id}-title`} className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl">
+                <h2
+                  id={`group-${group.id}-title`}
+                  className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl"
+                >
                   {group.name}
                 </h2>
-                <p className="shrink-0 text-sm text-muted-foreground">{tg("albumCount", { count: group.albums.length })}</p>
+                <p className="shrink-0 text-sm text-muted-foreground">
+                  {tg("albumCount", { count: group.albums.length })}
+                </p>
               </header>
             ) : null}
             <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-6">
@@ -142,14 +157,17 @@ export async function AlbumTile({
 }) {
   const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
   const format = await getFormatter({ locale });
-  const count = kind === "gallery" ? t("photoCount", { count: album.itemCount }) : t("exhibitCount", { count: album.itemCount });
+  const count =
+    kind === "gallery" ? t("photoCount", { count: album.itemCount }) : t("exhibitCount", { count: album.itemCount });
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <article
       className={cn(
         "group relative isolate flex h-full flex-col justify-end overflow-hidden bg-ink text-white",
-        feature ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[32rem]" : "aspect-[4/3] lg:aspect-auto lg:h-64",
+        feature
+          ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[32rem]"
+          : "aspect-[4/3] lg:aspect-auto lg:h-64",
       )}
     >
       {album.cover ? (
@@ -157,11 +175,16 @@ export async function AlbumTile({
           src={album.cover.url}
           alt=""
           fill
-          sizes={feature ? "(min-width: 1024px) 50rem, 100vw" : "(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw"}
+          sizes={
+            feature ? "(min-width: 1024px) 50rem, 100vw" : "(min-width: 1024px) 25rem, (min-width: 640px) 50vw, 100vw"
+          }
           className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       ) : null}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/35 to-transparent transition-opacity duration-500 group-hover:opacity-90"
+      />
       <div className={cn("flex flex-col gap-2", feature ? "p-5 sm:p-8" : "p-5")}>
         <span aria-hidden="true" className="h-1 w-8 bg-primary transition-[width] duration-500 group-hover:w-16" />
         <Heading
@@ -170,12 +193,17 @@ export async function AlbumTile({
             feature ? "text-xl sm:text-3xl" : "text-base sm:text-lg",
           )}
         >
-          <Link href={`${pathOf[kind]}/${album.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-primary after:focus-visible:ring-inset">
+          <Link
+            href={`${pathOf[kind]}/${album.slug}`}
+            className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:ring-3 after:focus-visible:ring-primary after:focus-visible:ring-inset"
+          >
             {album.title}
           </Link>
         </Heading>
         <p className="flex flex-wrap gap-x-3 text-sm text-white/75">
-          <time dateTime={album.date.slice(0, 7)}>{format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}</time>
+          <time dateTime={album.date.slice(0, 7)}>
+            {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
+          </time>
           <span aria-hidden="true">·</span>
           <span>{count}</span>
         </p>
@@ -269,7 +297,9 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
               {album.title}
             </h1>
             {album.description ? (
-              <p className="max-w-2xl text-base leading-relaxed whitespace-pre-line text-white/80">{album.description}</p>
+              <p className="max-w-2xl text-base leading-relaxed whitespace-pre-line text-white/80">
+                {album.description}
+              </p>
             ) : null}
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
               {/* Album dates are approximate (old albums were dated by upload), so month and year only. */}
@@ -277,7 +307,11 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
                 {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
               </time>
               <span aria-hidden="true">·</span>
-              <span>{museum ? t("exhibitCount", { count: album.items.length }) : t("photoCount", { count: album.items.length })}</span>
+              <span>
+                {museum
+                  ? t("exhibitCount", { count: album.items.length })
+                  : t("photoCount", { count: album.items.length })}
+              </span>
               {album.category ? (
                 <>
                   <span aria-hidden="true">·</span>
@@ -323,16 +357,25 @@ async function MoreAlbums({
 }) {
   const { albums } = await getPublishedAlbums(kind, locale);
   const others = albums.filter((a) => a.slug !== slug);
-  const picks = [...others.filter((a) => categoryId && a.categoryId === categoryId), ...others.filter((a) => !categoryId || a.categoryId !== categoryId)].slice(0, 3);
+  const picks = [
+    ...others.filter((a) => categoryId && a.categoryId === categoryId),
+    ...others.filter((a) => !categoryId || a.categoryId !== categoryId),
+  ].slice(0, 3);
   if (picks.length === 0) return null;
   const t = await getTranslations({ locale, namespace: namespaceOf[kind] });
-  const heading = kind === "museum" ? (await getTranslations({ locale, namespace: "Museum" }))("moreCollections") : (await getTranslations({ locale, namespace: "Gallery" }))("moreAlbums");
+  const heading =
+    kind === "museum"
+      ? (await getTranslations({ locale, namespace: "Museum" }))("moreCollections")
+      : (await getTranslations({ locale, namespace: "Gallery" }))("moreAlbums");
 
   return (
     <section aria-labelledby="more-albums" className="border-t border-border bg-muted/40">
       <Container className="flex flex-col gap-6 py-12 sm:py-16">
         <header className="flex items-baseline justify-between gap-4">
-          <h2 id="more-albums" className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl">
+          <h2
+            id="more-albums"
+            className="font-heading text-xl font-black tracking-tight text-brand-blue uppercase sm:text-2xl"
+          >
             {heading}
           </h2>
           <Link

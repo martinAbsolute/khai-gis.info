@@ -47,7 +47,10 @@ export async function DocumentCards({ documents }: { documents: ProgramDocument[
               </dl>
               <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold tracking-wider uppercase">
                 {isPdfOnSite ? t("openPdf") : "khai.edu"}
-                <ArrowUpRightIcon className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                <ArrowUpRightIcon
+                  className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
                 <span className="sr-only">{tc("opensInNewTab")}</span>
               </span>
             </a>
@@ -130,7 +133,12 @@ export async function Sources({ sources }: { sources: Source[] }) {
       {t("sources")}:{" "}
       {sources.map((source, i) => (
         <span key={source.href}>
-          <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+          <a
+            href={source.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
             {source.label[locale]}
           </a>
           {i < sources.length - 1 ? ", " : "."}

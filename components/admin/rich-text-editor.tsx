@@ -71,7 +71,8 @@ export function RichTextEditor({
       try {
         const uploaded = await uploadFile(file, { folder, kind: "image" });
         const chain = editorRef.current?.chain().focus();
-        if (at !== undefined) chain?.insertContentAt(at, { type: "image", attrs: { src: uploaded.url, alt: "" } }).run();
+        if (at !== undefined)
+          chain?.insertContentAt(at, { type: "image", attrs: { src: uploaded.url, alt: "" } }).run();
         else chain?.setImage({ src: uploaded.url, alt: "" }).run();
       } catch (error) {
         toast.add({
@@ -122,7 +123,11 @@ export function RichTextEditor({
 
   return (
     <div className="flex flex-col border bg-background focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
-      {editor ? <Toolbar editor={editor} onPickImages={(files) => insertImages(files)} uploading={uploading > 0} /> : <div className="h-12 border-b" />}
+      {editor ? (
+        <Toolbar editor={editor} onPickImages={(files) => insertImages(files)} uploading={uploading > 0} />
+      ) : (
+        <div className="h-12 border-b" />
+      )}
       <EditorContent editor={editor} />
       {editor ? <Footer editor={editor} /> : null}
     </div>
@@ -292,7 +297,13 @@ function LinkButton({ editor, active, href }: { editor: Editor; active: boolean;
     >
       <PopoverTrigger
         render={
-          <Toggle size="sm" pressed={active} aria-label="Посилання" title="Посилання" className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8" />
+          <Toggle
+            size="sm"
+            pressed={active}
+            aria-label="Посилання"
+            title="Посилання"
+            className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8"
+          />
         }
       >
         <Link2Icon />
@@ -350,7 +361,15 @@ function YoutubeButton({ editor }: { editor: Editor }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        render={<Toggle size="sm" pressed={false} aria-label="Відео YouTube" title="Відео YouTube" className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8" />}
+        render={
+          <Toggle
+            size="sm"
+            pressed={false}
+            aria-label="Відео YouTube"
+            title="Відео YouTube"
+            className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8"
+          />
+        }
       >
         <SquarePlayIcon />
       </PopoverTrigger>
@@ -396,7 +415,15 @@ function TableMenu({ editor, active }: { editor: Editor; active: boolean }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Toggle size="sm" pressed={active} aria-label="Таблиця" title="Таблиця" className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8" />}
+        render={
+          <Toggle
+            size="sm"
+            pressed={active}
+            aria-label="Таблиця"
+            title="Таблиця"
+            className="size-9 aria-pressed:bg-accent aria-pressed:text-accent-foreground sm:size-8"
+          />
+        }
       >
         <TableIcon />
       </DropdownMenuTrigger>

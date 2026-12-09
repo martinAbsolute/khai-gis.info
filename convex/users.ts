@@ -143,7 +143,8 @@ export const list = query({
     const rows = [];
     for (const user of users) {
       let createdByUsername: string | undefined;
-      if (user.createdBy) createdByUsername = names.get(user.createdBy) ?? (await usernameOf(ctx, user.createdBy)) ?? undefined;
+      if (user.createdBy)
+        createdByUsername = names.get(user.createdBy) ?? (await usernameOf(ctx, user.createdBy)) ?? undefined;
       rows.push({
         _id: user._id,
         _creationTime: user._creationTime,

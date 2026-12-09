@@ -50,7 +50,14 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <Field data-invalid={invalid("name")}>
             <FieldLabel htmlFor="contact-name">{t("name")}</FieldLabel>
-            <Input id="contact-name" name="name" autoComplete="name" required aria-invalid={invalid("name")} className="h-11 text-base" />
+            <Input
+              id="contact-name"
+              name="name"
+              autoComplete="name"
+              required
+              aria-invalid={invalid("name")}
+              className="h-11 text-base"
+            />
             {errors.name ? <FieldError>{errors.name}</FieldError> : null}
           </Field>
           <Field data-invalid={invalid("email")}>

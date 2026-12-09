@@ -4,7 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useQuery } from "convex/react";
-import { CalendarClockIcon, ImageIcon, ImagesIcon, LandmarkIcon, NewspaperIcon, PlusIcon, UsersRoundIcon } from "lucide-react";
+import {
+  CalendarClockIcon,
+  ImageIcon,
+  ImagesIcon,
+  LandmarkIcon,
+  NewspaperIcon,
+  PlusIcon,
+  UsersRoundIcon,
+} from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import { AdminPage, Panel } from "@/components/admin/page";
 import { formatDateTime, formatRelative } from "@/components/admin/format";
@@ -27,7 +35,12 @@ export function Overview() {
             <PlusIcon />
             Новина
           </Button>
-          <Button variant="outline" className="h-10 px-4" nativeButton={false} render={<Link href="/admin/galleries/new" />}>
+          <Button
+            variant="outline"
+            className="h-10 px-4"
+            nativeButton={false}
+            render={<Link href="/admin/galleries/new" />}
+          >
             <PlusIcon />
             Галерея
           </Button>
@@ -61,7 +74,11 @@ export function Overview() {
           icon={<UsersRoundIcon />}
           label="Викладачі на сайті"
           value={data?.staff.visible}
-          note={data && data.staff.total !== data.staff.visible ? `ще ${data.staff.total - data.staff.visible} приховано` : undefined}
+          note={
+            data && data.staff.total !== data.staff.visible
+              ? `ще ${data.staff.total - data.staff.visible} приховано`
+              : undefined
+          }
         />
       </div>
 
@@ -109,13 +126,21 @@ export function Overview() {
             {data === undefined ? (
               <Skeleton className="h-24" />
             ) : data.scheduled.length === 0 ? (
-              <p className="text-sm text-muted-foreground">Нічого не заплановано. Новину чи галерею можна опублікувати пізніше: оберіть «Запланувати».</p>
+              <p className="text-sm text-muted-foreground">
+                Нічого не заплановано. Новину чи галерею можна опублікувати пізніше: оберіть «Запланувати».
+              </p>
             ) : (
               <ul className="flex flex-col gap-3">
                 {data.scheduled.map((item) => (
                   <li key={item.id}>
                     <Link
-                      href={item.kind === "post" ? `/admin/news/${item.id}` : item.kind === "gallery" ? `/admin/galleries/${item.id}` : `/admin/museum/${item.id}`}
+                      href={
+                        item.kind === "post"
+                          ? `/admin/news/${item.id}`
+                          : item.kind === "gallery"
+                            ? `/admin/galleries/${item.id}`
+                            : `/admin/museum/${item.id}`
+                      }
                       className="flex items-start gap-3 hover:text-primary"
                     >
                       <CalendarClockIcon className="mt-0.5 size-4 shrink-0 text-brand-blue" />

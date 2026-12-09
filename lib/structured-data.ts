@@ -103,7 +103,12 @@ async function webPage(locale: Locale, page: SeoPage, extra: Node = {}): Promise
     inLanguage: locale,
     isPartOf: { "@id": ids.website },
     about: { "@id": ids.organization },
-    primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}${ogImageUrl(locale, page)}`, width: 1200, height: 630 },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${ogImageUrl(locale, page)}`,
+      width: 1200,
+      height: 630,
+    },
     breadcrumb: { "@id": `${url}#breadcrumb` },
     ...extra,
   };
@@ -138,7 +143,9 @@ async function people(locale: Locale): Promise<Node[]> {
     name: person.name,
     jobTitle: person.role,
     ...(person.degree ? { honorificSuffix: person.degree } : {}),
-    ...(person.photo ? { image: person.photo.url.startsWith("/") ? `${siteUrl}${person.photo.url}` : person.photo.url } : {}),
+    ...(person.photo
+      ? { image: person.photo.url.startsWith("/") ? `${siteUrl}${person.photo.url}` : person.photo.url }
+      : {}),
     worksFor: { "@id": ids.organization },
   }));
 }

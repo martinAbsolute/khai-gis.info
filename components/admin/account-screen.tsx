@@ -83,7 +83,12 @@ export function AccountScreen() {
             <FieldGroup className="gap-4">
               <Field>
                 <FieldLabel htmlFor="current-password">Поточний пароль</FieldLabel>
-                <PasswordInput id="current-password" value={current} onChange={setCurrent} autoComplete="current-password" />
+                <PasswordInput
+                  id="current-password"
+                  value={current}
+                  onChange={setCurrent}
+                  autoComplete="current-password"
+                />
               </Field>
               <Field>
                 <FieldLabel htmlFor="next-password">Новий пароль</FieldLabel>

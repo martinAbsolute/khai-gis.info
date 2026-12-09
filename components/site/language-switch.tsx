@@ -35,14 +35,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
         className,
       )}
     >
-      <Image
-        src={flag}
-        alt=""
-        width={224}
-        height={128}
-        unoptimized
-        className="h-auto w-12 shrink-0"
-      />
+      <Image src={flag} alt="" width={224} height={128} unoptimized className="h-auto w-12 shrink-0" />
       <span aria-hidden="true">{label}</span>
     </Link>
   );

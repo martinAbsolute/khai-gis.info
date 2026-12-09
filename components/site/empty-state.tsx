@@ -16,7 +16,10 @@ export function EmptyState({
   return (
     <Empty className="rounded-none border-y bg-muted/50 py-20">
       <EmptyHeader>
-        <EmptyMedia variant="icon" className="size-16 rounded-full bg-primary text-primary-foreground [&_svg:not([class*='size-'])]:size-7">
+        <EmptyMedia
+          variant="icon"
+          className="size-16 rounded-full bg-primary text-primary-foreground [&_svg:not([class*='size-'])]:size-7"
+        >
           <Icon aria-hidden="true" />
         </EmptyMedia>
         <EmptyTitle className="font-heading text-lg font-extrabold uppercase">{title}</EmptyTitle>

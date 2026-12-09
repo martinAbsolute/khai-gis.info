@@ -7,14 +7,15 @@ import { Container, PageHeader } from "@/components/site/section";
 import { pageMetadata } from "@/lib/seo";
 import { PageStructuredData } from "@/components/site/page-structured-data";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/news/international">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/news/international">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   return pageMetadata({ locale, page: "international" });
 }
 
-export default async function InternationalNewsPage({ params, searchParams }: PageProps<"/[locale]/news/international">) {
+export default async function InternationalNewsPage({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/news/international">) {
   const { locale } = (await params) as { locale: Locale };
   const t = await getTranslations({ locale, namespace: "News" });
 

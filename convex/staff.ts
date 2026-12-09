@@ -54,7 +54,15 @@ export const save = mutation({
     const role = clean(args.role);
     if (!name.uk || !role.uk) throw new ConvexError({ code: "TITLE_REQUIRED" as const });
     const degree = args.degree && (args.degree.uk.trim() || args.degree.en?.trim()) ? clean(args.degree) : undefined;
-    const fields = { name, role, degree, photo: args.photo, visible: args.visible, updatedAt: Date.now(), updatedBy: user._id };
+    const fields = {
+      name,
+      role,
+      degree,
+      photo: args.photo,
+      visible: args.visible,
+      updatedAt: Date.now(),
+      updatedBy: user._id,
+    };
     let id = args.id;
     if (id) {
       await ctx.db.patch("staff", id, fields);

@@ -32,11 +32,7 @@ import {
   toPublicationInput,
   type PublicationValue,
 } from "@/components/admin/publication";
-import {
-  DropZone,
-  UploadProgressList,
-  useUploads,
-} from "@/components/admin/upload-ui";
+import { DropZone, UploadProgressList, useUploads } from "@/components/admin/upload-ui";
 import { toMedia } from "@/components/admin/upload";
 import { useUnsavedChangesWarning } from "@/components/admin/use-unsaved";
 import {
@@ -57,31 +53,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupText,
-} from "@/components/ui/input-group";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@/components/ui/input-group";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
@@ -110,19 +86,11 @@ function fromAlbum(album: Doc<"albums"> | null): AlbumForm {
     date: album?.date ?? today(),
     slug: album?.slug ?? "",
     slugTouched: !!album,
-    publication: album
-      ? { status: album.status, publishAt: album.publishAt }
-      : { status: "draft" },
+    publication: album ? { status: album.status, publishAt: album.publishAt } : { status: "draft" },
   };
 }
 
-export function AlbumEditor({
-  kind,
-  id,
-}: {
-  kind: AlbumKind;
-  id?: Id<"albums">;
-}) {
+export function AlbumEditor({ kind, id }: { kind: AlbumKind; id?: Id<"albums"> }) {
   const data = useQuery(api.albums.get, id ? { id } : "skip");
   const labels = albumLabels[kind];
   if (id && data === undefined) {
@@ -136,24 +104,12 @@ export function AlbumEditor({
   }
   if (id && (data === null || data?.album.kind !== kind)) {
     return (
-      <AdminPage
-        title="Не знайдено"
-        back={{ href: labels.basePath, label: labels.list }}
-      >
-        <p className="text-muted-foreground">
-          Можливо, цей альбом уже видалили.
-        </p>
+      <AdminPage title="Не знайдено" back={{ href: labels.basePath, label: labels.list }}>
+        <p className="text-muted-foreground">Можливо, цей альбом уже видалили.</p>
       </AdminPage>
     );
   }
-  return (
-    <AlbumForm
-      key={id ?? "new"}
-      kind={kind}
-      album={data?.album ?? null}
-      items={data?.items ?? []}
-    />
-  );
+  return <AlbumForm key={id ?? "new"} kind={kind} album={data?.album ?? null} items={data?.items ?? []} />;
 }
 
 function AlbumForm({
@@ -169,10 +125,7 @@ function AlbumForm({
   const labels = albumLabels[kind];
   const save = useMutation(api.albums.save);
   const remove = useMutation(api.albums.remove);
-  const categories = useQuery(
-    api.albums.categories,
-    kind === "gallery" ? {} : "skip",
-  );
+  const categories = useQuery(api.albums.categories, kind === "gallery" ? {} : "skip");
   const initial = useMemo(() => fromAlbum(album), [album]);
   const [form, setForm] = useState(initial);
   const [saved, setSaved] = useState(() => JSON.stringify(initial));
@@ -180,8 +133,7 @@ function AlbumForm({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const dirty = JSON.stringify(form) !== saved;
   useUnsavedChangesWarning(dirty);
-  const set = <K extends keyof AlbumForm>(key: K, value: AlbumForm[K]) =>
-    setForm((f) => ({ ...f, [key]: value }));
+  const set = <K extends keyof AlbumForm>(key: K, value: AlbumForm[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -200,8 +152,7 @@ function AlbumForm({
           form.descriptionUk || form.descriptionEn
             ? { uk: form.descriptionUk, en: form.descriptionEn || undefined }
             : undefined,
-        categoryId: (form.categoryId || undefined) as
-          Id<"galleryCategories"> | undefined,
+        categoryId: (form.categoryId || undefined) as Id<"galleryCategories"> | undefined,
         date: form.date,
         publication: toPublicationInput(form.publication),
       });
@@ -249,21 +200,13 @@ function AlbumForm({
       back={{ href: labels.basePath, label: labels.list }}
       actions={
         <>
-          {album ? (
-            <StatusBadge status={album.status} publishAt={album.publishAt} />
-          ) : null}
+          {album ? <StatusBadge status={album.status} publishAt={album.publishAt} /> : null}
           {album?.status === "published" ? (
             <Button
               variant="outline"
               className="h-10"
               nativeButton={false}
-              render={
-                <a
-                  href={`${labels.publicPath}/${album.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              }
+              render={<a href={`${labels.publicPath}/${album.slug}`} target="_blank" rel="noopener noreferrer" />}
             >
               <ExternalLinkIcon />
               На сайті
@@ -272,22 +215,12 @@ function AlbumForm({
           {album ? (
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="size-10"
-                    aria-label="Інші дії"
-                  />
-                }
+                render={<Button variant="outline" size="icon" className="size-10" aria-label="Інші дії" />}
               >
                 <MoreHorizontalIcon />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() => setConfirmDelete(true)}
-                >
+                <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
                   <Trash2Icon />
                   Видалити разом з усіма фото
                 </DropdownMenuItem>
@@ -297,10 +230,7 @@ function AlbumForm({
         </>
       }
     >
-      <form
-        onSubmit={onSubmit}
-        className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]"
-      >
+      <form onSubmit={onSubmit} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <Panel title="Опис">
             <FieldGroup className="gap-4">
@@ -330,9 +260,7 @@ function AlbumForm({
                     className="h-10"
                     lang="en"
                   />
-                  <FieldDescription>
-                    Без неї альбом не показується на англійській версії сайту.
-                  </FieldDescription>
+                  <FieldDescription>Без неї альбом не показується на англійській версії сайту.</FieldDescription>
                 </Field>
                 <Field>
                   <FieldLabel htmlFor="desc-uk">Опис українською</FieldLabel>
@@ -361,8 +289,7 @@ function AlbumForm({
           ) : (
             <Panel title={labels.items}>
               <p className="text-sm text-muted-foreground">
-                Спершу створіть альбом: заповніть назву й натисніть «Створити й
-                додати фото».
+                Спершу створіть альбом: заповніть назву й натисніть «Створити й додати фото».
               </p>
             </Panel>
           )}
@@ -371,22 +298,9 @@ function AlbumForm({
         <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
           <Panel title="Публікація">
             <div className="flex flex-col gap-4">
-              <PublicationField
-                value={form.publication}
-                onChange={(v) => set("publication", v)}
-              />
-              <Button
-                type="submit"
-                className="h-10 w-full"
-                disabled={pending || (!dirty && !!album)}
-              >
-                {pending ? (
-                  <Spinner />
-                ) : album ? (
-                  <SaveIcon />
-                ) : (
-                  <ImagePlusIcon />
-                )}
+              <PublicationField value={form.publication} onChange={(v) => set("publication", v)} />
+              <Button type="submit" className="h-10 w-full" disabled={pending || (!dirty && !!album)}>
+                {pending ? <Spinner /> : album ? <SaveIcon /> : <ImagePlusIcon />}
                 {album ? "Зберегти" : "Створити й додати фото"}
               </Button>
             </div>
@@ -403,9 +317,7 @@ function AlbumForm({
                   onChange={(e) => set("date", e.target.value)}
                   required
                 />
-                <FieldDescription>
-                  За нею альбоми впорядковані на сайті.
-                </FieldDescription>
+                <FieldDescription>За нею альбоми впорядковані на сайті.</FieldDescription>
               </Field>
               {kind === "gallery" ? (
                 <Field>
@@ -416,9 +328,7 @@ function AlbumForm({
                     value={form.categoryId}
                     onChange={(e) => set("categoryId", e.target.value)}
                   >
-                    <NativeSelectOption value="">
-                      Без категорії
-                    </NativeSelectOption>
+                    <NativeSelectOption value="">Без категорії</NativeSelectOption>
                     {categories?.map((c) => (
                       <NativeSelectOption key={c._id} value={c._id}>
                         {c.name.uk}
@@ -440,9 +350,7 @@ function AlbumForm({
                     onChange={(e) =>
                       setForm((f) => ({
                         ...f,
-                        slug: e.target.value
-                          .toLowerCase()
-                          .replace(/[^a-z0-9-]/g, "-"),
+                        slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"),
                         slugTouched: true,
                       }))
                     }
@@ -461,17 +369,12 @@ function AlbumForm({
           <AlertDialogHeader>
             <AlertDialogTitle>Видалити «{form.titleUk}»?</AlertDialogTitle>
             <AlertDialogDescription>
-              Альбом і {countLabel(kind, items.length)} зникнуть із сайту. Цю
-              дію не можна скасувати.
+              Альбом і {countLabel(kind, items.length)} зникнуть із сайту. Цю дію не можна скасувати.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="h-10">Скасувати</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              className="h-10"
-              onClick={onDelete}
-            >
+            <AlertDialogAction variant="destructive" className="h-10" onClick={onDelete}>
               <Trash2Icon />
               Видалити
             </AlertDialogAction>
@@ -482,15 +385,7 @@ function AlbumForm({
   );
 }
 
-function ItemsManager({
-  kind,
-  album,
-  items,
-}: {
-  kind: AlbumKind;
-  album: Doc<"albums">;
-  items: Doc<"albumItems">[];
-}) {
+function ItemsManager({ kind, album, items }: { kind: AlbumKind; album: Doc<"albums">; items: Doc<"albumItems">[] }) {
   const labels = albumLabels[kind];
   const addItems = useMutation(api.albums.addItems);
   const removeItems = useMutation(api.albums.removeItems);
@@ -568,9 +463,7 @@ function ItemsManager({
                 className="h-8"
                 disabled={selected.size === 0}
                 onClick={async () => {
-                  await run(() =>
-                    removeItems({ albumId: album._id, ids: [...selected] }),
-                  );
+                  await run(() => removeItems({ albumId: album._id, ids: [...selected] }));
                   setSelected(new Set());
                   setSelecting(false);
                 }}
@@ -593,13 +486,7 @@ function ItemsManager({
               </Button>
             </div>
           ) : (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-8"
-              onClick={() => setSelecting(true)}
-            >
+            <Button type="button" variant="outline" size="sm" className="h-8" onClick={() => setSelecting(true)}>
               <CheckSquareIcon />
               Вибрати
             </Button>
@@ -611,8 +498,7 @@ function ItemsManager({
         <DropZone kind="image" onFiles={start} disabled={busy}>
           <ImagePlusIcon className="size-6" />
           <span>
-            <span className="font-semibold text-primary">Додайте фото</span> або
-            перетягніть їх сюди
+            <span className="font-semibold text-primary">Додайте фото</span> або перетягніть їх сюди
           </span>
           <span className="text-xs">{labels.itemsHint}</span>
         </DropZone>
@@ -634,9 +520,7 @@ function ItemsManager({
                   <button
                     type="button"
                     className="group relative aspect-square overflow-hidden bg-muted text-left"
-                    onClick={() =>
-                      selecting ? toggle(item._id) : setEditing(item)
-                    }
+                    onClick={() => (selecting ? toggle(item._id) : setEditing(item))}
                     aria-label={
                       selecting
                         ? `Вибрати: ${item.title?.uk || `${labels.item} ${index + 1}`}`
@@ -699,20 +583,12 @@ function ItemsManager({
                       type="button"
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={
-                        isCover ? "Це обкладинка" : "Зробити обкладинкою"
-                      }
+                      aria-label={isCover ? "Це обкладинка" : "Зробити обкладинкою"}
                       title={isCover ? "Обкладинка" : "Зробити обкладинкою"}
                       disabled={selecting || isCover}
-                      onClick={() =>
-                        run(() =>
-                          setCover({ albumId: album._id, itemId: item._id }),
-                        )
-                      }
+                      onClick={() => run(() => setCover({ albumId: album._id, itemId: item._id }))}
                     >
-                      <StarIcon
-                        className={cn(isCover && "fill-brand text-brand")}
-                      />
+                      <StarIcon className={cn(isCover && "fill-brand text-brand")} />
                     </Button>
                   </div>
                 </li>
@@ -726,9 +602,7 @@ function ItemsManager({
         kind={kind}
         item={editing}
         onClose={() => setEditing(null)}
-        onRemove={(id) =>
-          run(() => removeItems({ albumId: album._id, ids: [id] }))
-        }
+        onRemove={(id) => run(() => removeItems({ albumId: album._id, ids: [id] }))}
       />
     </Panel>
   );
@@ -748,15 +622,7 @@ function ItemSheet({
   return (
     <Sheet open={item !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent className="w-full gap-0 sm:max-w-lg">
-        {item ? (
-          <ItemForm
-            key={item._id}
-            kind={kind}
-            item={item}
-            onClose={onClose}
-            onRemove={onRemove}
-          />
-        ) : null}
+        {item ? <ItemForm key={item._id} kind={kind} item={item} onClose={onClose} onRemove={onRemove} /> : null}
       </SheetContent>
     </Sheet>
   );
@@ -811,37 +677,20 @@ function ItemForm({
       <SheetHeader className="border-b">
         <SheetTitle>{museum ? "Експонат" : "Фото"}</SheetTitle>
         <SheetDescription>
-          {museum
-            ? "Назва й опис показуються під фото експоната."
-            : "Підпис необовʼязковий."}
+          {museum ? "Назва й опис показуються під фото експоната." : "Підпис необовʼязковий."}
         </SheetDescription>
       </SheetHeader>
       <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
         <div className="relative aspect-[4/3] bg-muted">
-          <Image
-            src={item.image.url}
-            alt=""
-            fill
-            sizes="32rem"
-            className="object-contain"
-          />
+          <Image src={item.image.url} alt="" fill sizes="32rem" className="object-contain" />
         </div>
         <FieldGroup className="gap-4">
           <Field>
-            <FieldLabel htmlFor="item-title-uk">
-              {museum ? "Назва" : "Підпис"} українською
-            </FieldLabel>
-            <Input
-              id="item-title-uk"
-              value={titleUk}
-              onChange={(e) => setTitleUk(e.target.value)}
-              className="h-10"
-            />
+            <FieldLabel htmlFor="item-title-uk">{museum ? "Назва" : "Підпис"} українською</FieldLabel>
+            <Input id="item-title-uk" value={titleUk} onChange={(e) => setTitleUk(e.target.value)} className="h-10" />
           </Field>
           <Field>
-            <FieldLabel htmlFor="item-title-en">
-              {museum ? "Назва" : "Підпис"} англійською
-            </FieldLabel>
+            <FieldLabel htmlFor="item-title-en">{museum ? "Назва" : "Підпис"} англійською</FieldLabel>
             <Input
               id="item-title-en"
               value={titleEn}

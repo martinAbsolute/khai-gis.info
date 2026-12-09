@@ -15,7 +15,11 @@ export function StatusBadge({ status, publishAt }: PublicationValue) {
   if (status === "published") return <Badge>Опубліковано</Badge>;
   if (status === "scheduled") {
     return (
-      <Badge variant="outline" className="border-brand-blue/40 text-brand-blue" title={publishAt ? formatDateTime(publishAt) : undefined}>
+      <Badge
+        variant="outline"
+        className="border-brand-blue/40 text-brand-blue"
+        title={publishAt ? formatDateTime(publishAt) : undefined}
+      >
         <CalendarClockIcon data-icon="inline-start" />
         {publishAt ? formatDateTime(publishAt) : "Заплановано"}
       </Badge>
@@ -54,7 +58,12 @@ export function PublicationField({
         onValueChange={(status) =>
           onChange({
             status: status as PublicationStatus,
-            publishAt: status === "scheduled" ? (value.publishAt && value.publishAt > Date.now() ? value.publishAt : defaultLater()) : value.publishAt,
+            publishAt:
+              status === "scheduled"
+                ? value.publishAt && value.publishAt > Date.now()
+                  ? value.publishAt
+                  : defaultLater()
+                : value.publishAt,
           })
         }
         className="gap-2"
@@ -105,7 +114,8 @@ export function PublicationField({
 
 /** What to send to the backend. */
 export function toPublicationInput(value: PublicationValue) {
-  if (value.status === "scheduled" && value.publishAt) return { status: "scheduled" as const, publishAt: value.publishAt };
+  if (value.status === "scheduled" && value.publishAt)
+    return { status: "scheduled" as const, publishAt: value.publishAt };
   if (value.status === "draft") return { status: "draft" as const };
   return { status: "published" as const };
 }

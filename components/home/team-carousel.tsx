@@ -26,8 +26,7 @@ export function TeamCarousel({
         stopOnInteraction: false,
         stopOnMouseEnter: true,
         stopOnFocusIn: true,
-        active:
-          typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        active: typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       }),
     ],
     [],
@@ -42,7 +41,7 @@ export function TeamCarousel({
         Scroll shadows: the row is centred with part of a card showing at each edge, and the
         edges fade out, so cards slide in and out of view rather than being cut off.
       */}
-      <div className="[--fade:14%] [mask-image:linear-gradient(to_right,transparent,black_var(--fade),black_calc(100%-var(--fade)),transparent)] sm:[--fade:8%] lg:[--fade:10%] xl:[--fade:6%]">
+      <div className="[mask-image:linear-gradient(to_right,transparent,black_var(--fade),black_calc(100%-var(--fade)),transparent)] [--fade:14%] sm:[--fade:8%] lg:[--fade:10%] xl:[--fade:6%]">
         {/* Drag to scroll with the mouse too: the hand cursor says so. */}
         <CarouselContent className="ml-0 cursor-grab select-none active:cursor-grabbing">{children}</CarouselContent>
       </div>

@@ -112,7 +112,7 @@ export function HashTabs({
             ref={listRef}
             aria-label={label}
             className={cn(
-              "h-auto! w-full flex-row justify-start gap-0 overflow-x-auto rounded-none bg-transparent p-0 px-2 [scrollbar-width:none] sm:px-4 [&::-webkit-scrollbar]:hidden",
+              "h-auto! w-full [scrollbar-width:none] flex-row justify-start gap-0 overflow-x-auto rounded-none bg-transparent p-0 px-2 sm:px-4 [&::-webkit-scrollbar]:hidden",
               "lg:flex-col lg:overflow-visible lg:border lg:border-t-0 lg:px-0",
             )}
           >
@@ -121,7 +121,7 @@ export function HashTabs({
                 key={v}
                 value={v}
                 className={cn(
-                  "relative h-12 flex-none gap-2 rounded-none border-0 px-3 py-0 text-xs font-semibold tracking-wider whitespace-nowrap text-foreground/65 uppercase after:hidden hover:text-primary data-active:bg-transparent data-active:text-primary data-active:shadow-none focus-visible:ring-inset [&_img]:size-7",
+                  "relative h-12 flex-none gap-2 rounded-none border-0 px-3 py-0 text-xs font-semibold tracking-wider whitespace-nowrap text-foreground/65 uppercase after:hidden hover:text-primary focus-visible:ring-inset data-active:bg-transparent data-active:text-primary data-active:shadow-none [&_img]:size-7",
                   // Green marker: under the item on the strip, at its left edge in the sidebar.
                   "before:absolute before:inset-x-3 before:bottom-0 before:h-[3px] before:origin-center before:scale-x-0 before:bg-brand before:transition-transform data-active:before:scale-x-100",
                   "lg:h-auto lg:w-full lg:justify-start lg:gap-4 lg:px-5 lg:py-3 lg:text-left lg:whitespace-normal lg:not-last:border-b lg:data-active:bg-secondary lg:[&_img]:size-11",

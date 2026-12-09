@@ -25,7 +25,10 @@ export const qualityYears: QualityYear[] = [
   {
     year: "2024–2025",
     documents: [
-      { title: survey({ uk: "Бакалавр", en: "Bachelor's" }, year2425), href: "/docs/stud/2024-2025-Bachelors-Surveys.pdf" },
+      {
+        title: survey({ uk: "Бакалавр", en: "Bachelor's" }, year2425),
+        href: "/docs/stud/2024-2025-Bachelors-Surveys.pdf",
+      },
       { title: survey({ uk: "Магістр", en: "Master's" }, year2425), href: "/docs/stud/2024-2025-Masters-Surveys.pdf" },
       { title: survey({ uk: "Аспірант", en: "PhD" }, year2425), href: "/docs/stud/2024-2025-PhDstud-Surveys.pdf" },
     ],
@@ -33,9 +36,18 @@ export const qualityYears: QualityYear[] = [
   {
     year: "2023–2024",
     documents: [
-      { title: survey({ uk: "Бакалавр", en: "Bachelor's" }, fall2023), href: "/docs/stud/2022-2023-Bachelors-Surveys.pdf" },
-      { title: survey({ uk: "Магістр ОПП", en: "Master's" }, fall2023), href: "/docs/stud/2022-2023-Masters-Surveys.pdf" },
-      { title: survey({ uk: "Доктор філософії (PhD)", en: "PhD" }, fall2023), href: "/docs/stud/2022-2023-PhDstud-Surveys.pdf" },
+      {
+        title: survey({ uk: "Бакалавр", en: "Bachelor's" }, fall2023),
+        href: "/docs/stud/2022-2023-Bachelors-Surveys.pdf",
+      },
+      {
+        title: survey({ uk: "Магістр ОПП", en: "Master's" }, fall2023),
+        href: "/docs/stud/2022-2023-Masters-Surveys.pdf",
+      },
+      {
+        title: survey({ uk: "Доктор філософії (PhD)", en: "PhD" }, fall2023),
+        href: "/docs/stud/2022-2023-PhDstud-Surveys.pdf",
+      },
     ],
   },
   {

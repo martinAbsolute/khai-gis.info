@@ -26,7 +26,12 @@ import { AdminPage, Panel } from "@/components/admin/page";
 import { errorMessage } from "@/components/admin/errors";
 import { formatBytes, today } from "@/components/admin/format";
 import { LocaleTabs, type EditLocale } from "@/components/admin/locale-tabs";
-import { PublicationField, StatusBadge, toPublicationInput, type PublicationValue } from "@/components/admin/publication";
+import {
+  PublicationField,
+  StatusBadge,
+  toPublicationInput,
+  type PublicationValue,
+} from "@/components/admin/publication";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { DropZone, ImageField, UploadProgressList, useUploads } from "@/components/admin/upload-ui";
 import { toMedia } from "@/components/admin/upload";
@@ -237,7 +242,11 @@ function PostForm({ post }: { post: Doc<"posts"> | null }) {
             ) : null}
             {post ? (
               <DropdownMenu>
-                <DropdownMenuTrigger render={<Button type="button" variant="outline" size="icon" className="size-10" aria-label="Інші дії" />}>
+                <DropdownMenuTrigger
+                  render={
+                    <Button type="button" variant="outline" size="icon" className="size-10" aria-label="Інші дії" />
+                  }
+                >
                   <MoreHorizontalIcon />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -372,7 +381,12 @@ function PostForm({ post }: { post: Doc<"posts"> | null }) {
               </FieldGroup>
             </Panel>
             <Panel title="Обкладинка" description="Для списку новин і соцмереж. Найкраще 3:2 або 16:9.">
-              <ImageField value={form.cover} onChange={(cover) => set("cover", cover)} folder="posts" aspect="aspect-[3/2]" />
+              <ImageField
+                value={form.cover}
+                onChange={(cover) => set("cover", cover)}
+                folder="posts"
+                aspect="aspect-[3/2]"
+              />
             </Panel>
           </aside>
         </div>
@@ -443,7 +457,11 @@ function TranslationFields({
           value={value.excerpt}
           onChange={(e) => onChange({ excerpt: e.target.value })}
           rows={3}
-          placeholder={en ? "One or two sentences for the news list and social previews" : "Одне-два речення для списку новин і превʼю в соцмережах"}
+          placeholder={
+            en
+              ? "One or two sentences for the news list and social previews"
+              : "Одне-два речення для списку новин і превʼю в соцмережах"
+          }
           lang={lang}
         />
       </Field>
@@ -485,13 +503,33 @@ function PostImagesPanel({ images, onChange }: { images: PostImage[]; onChange: 
                 <div className="relative aspect-[3/2] bg-muted">
                   <Image src={image.url} alt="" fill sizes="20rem" className="object-cover" />
                   <div className="absolute top-1.5 right-1.5 flex gap-1">
-                    <Button type="button" size="icon-sm" variant="secondary" aria-label="Вище" disabled={index === 0} onClick={() => onChange(move(images, index, index - 1))}>
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="secondary"
+                      aria-label="Вище"
+                      disabled={index === 0}
+                      onClick={() => onChange(move(images, index, index - 1))}
+                    >
                       <ArrowUpIcon />
                     </Button>
-                    <Button type="button" size="icon-sm" variant="secondary" aria-label="Нижче" disabled={index === images.length - 1} onClick={() => onChange(move(images, index, index + 1))}>
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="secondary"
+                      aria-label="Нижче"
+                      disabled={index === images.length - 1}
+                      onClick={() => onChange(move(images, index, index + 1))}
+                    >
                       <ArrowDownIcon />
                     </Button>
-                    <Button type="button" size="icon-sm" variant="secondary" aria-label="Прибрати фото" onClick={() => onChange(images.filter((_, i) => i !== index))}>
+                    <Button
+                      type="button"
+                      size="icon-sm"
+                      variant="secondary"
+                      aria-label="Прибрати фото"
+                      onClick={() => onChange(images.filter((_, i) => i !== index))}
+                    >
                       <Trash2Icon />
                     </Button>
                   </div>
@@ -500,7 +538,11 @@ function PostImagesPanel({ images, onChange }: { images: PostImage[]; onChange: 
                   <Input
                     value={image.caption?.uk ?? ""}
                     onChange={(e) =>
-                      onChange(images.map((img, i) => (i === index ? { ...img, caption: { uk: e.target.value, en: img.caption?.en } } : img)))
+                      onChange(
+                        images.map((img, i) =>
+                          i === index ? { ...img, caption: { uk: e.target.value, en: img.caption?.en } } : img,
+                        ),
+                      )
                     }
                     placeholder="Підпис"
                     aria-label="Підпис українською"
@@ -509,7 +551,13 @@ function PostImagesPanel({ images, onChange }: { images: PostImage[]; onChange: 
                   <Input
                     value={image.caption?.en ?? ""}
                     onChange={(e) =>
-                      onChange(images.map((img, i) => (i === index ? { ...img, caption: { uk: img.caption?.uk ?? "", en: e.target.value || undefined } } : img)))
+                      onChange(
+                        images.map((img, i) =>
+                          i === index
+                            ? { ...img, caption: { uk: img.caption?.uk ?? "", en: e.target.value || undefined } }
+                            : img,
+                        ),
+                      )
                     }
                     placeholder="Caption (English)"
                     aria-label="Підпис англійською"
@@ -556,14 +604,22 @@ function PostFilesPanel({ files, onChange }: { files: PostFile[]; onChange: (fil
                 <div className="grid flex-1 gap-1.5 sm:grid-cols-2">
                   <Input
                     value={file.name.uk}
-                    onChange={(e) => onChange(files.map((f, i) => (i === index ? { ...f, name: { ...f.name, uk: e.target.value } } : f)))}
+                    onChange={(e) =>
+                      onChange(
+                        files.map((f, i) => (i === index ? { ...f, name: { ...f.name, uk: e.target.value } } : f)),
+                      )
+                    }
                     aria-label="Назва файлу українською"
                     className="h-9"
                   />
                   <Input
                     value={file.name.en ?? ""}
                     onChange={(e) =>
-                      onChange(files.map((f, i) => (i === index ? { ...f, name: { ...f.name, en: e.target.value || undefined } } : f)))
+                      onChange(
+                        files.map((f, i) =>
+                          i === index ? { ...f, name: { ...f.name, en: e.target.value || undefined } } : f,
+                        ),
+                      )
                     }
                     placeholder="Name (English)"
                     aria-label="Назва файлу англійською"
@@ -575,7 +631,14 @@ function PostFilesPanel({ files, onChange }: { files: PostFile[]; onChange: (fil
                   <a href={file.url} target="_blank" rel="noopener noreferrer" className="link text-xs">
                     {file.size ? formatBytes(file.size) : "Відкрити"}
                   </a>
-                  <Button type="button" variant="ghost" size="icon" className="size-9" aria-label="Прибрати файл" onClick={() => onChange(files.filter((_, i) => i !== index))}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-9"
+                    aria-label="Прибрати файл"
+                    onClick={() => onChange(files.filter((_, i) => i !== index))}
+                  >
                     <Trash2Icon />
                   </Button>
                 </div>

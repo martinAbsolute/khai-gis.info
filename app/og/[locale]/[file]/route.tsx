@@ -14,9 +14,7 @@ import { ogImageSize, seoPages, type SeoPage } from "@/lib/seo";
  */
 
 export function generateStaticParams() {
-  return routing.locales.flatMap((locale) =>
-    Object.keys(seoPages).map((page) => ({ locale, file: `${page}.png` })),
-  );
+  return routing.locales.flatMap((locale) => Object.keys(seoPages).map((page) => ({ locale, file: `${page}.png` })));
 }
 
 const fontDir = join(process.cwd(), "node_modules/@fontsource/montserrat/files");
@@ -55,83 +53,82 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[loca
   const eyebrow = page === "home" ? tc("university") : tc("department");
 
   return new ImageResponse(
-    (
-      <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#222222" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", position: "relative", background: "#222222" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
+      <img
+        src={hero}
+        alt=""
+        width={1200}
+        height={675}
+        style={{ position: "absolute", top: -22, left: 0, width: 1200, height: 675, objectFit: "cover" }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 1200,
+          height: 630,
+          display: "flex",
+          backgroundImage:
+            "linear-gradient(90deg, rgba(17,17,17,0.94) 0%, rgba(17,17,17,0.82) 60%, rgba(17,17,17,0.45) 100%)",
+        }}
+      />
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: "100%",
+          height: "100%",
+          padding: "56px 72px",
+        }}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-        <img
-          src={hero}
-          alt=""
-          width={1200}
-          height={675}
-          style={{ position: "absolute", top: -22, left: 0, width: 1200, height: 675, objectFit: "cover" }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: 1200,
-            height: 630,
-            display: "flex",
-            backgroundImage: "linear-gradient(90deg, rgba(17,17,17,0.94) 0%, rgba(17,17,17,0.82) 60%, rgba(17,17,17,0.45) 100%)",
-          }}
-        />
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            width: "100%",
-            height: "100%",
-            padding: "56px 72px",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img> */}
-          <img src={logo} alt="" width={139} height={100} style={{ width: 139, height: 100 }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 940 }}>
-            <div style={{ display: "flex", width: 64, height: 8, background: "#4caf50" }} />
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Montserrat, MontserratCyrillic",
-                fontWeight: 700,
-                fontSize: 24,
-                letterSpacing: 2,
-                textTransform: "uppercase",
-                color: "#4caf50",
-              }}
-            >
-              {eyebrow}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Montserrat, MontserratCyrillic",
-                fontWeight: 900,
-                fontSize: title.length > 48 ? 54 : 66,
-                lineHeight: 1.08,
-                textTransform: "uppercase",
-                color: "#ffffff",
-              }}
-            >
-              {title}
-            </div>
-          </div>
+        <img src={logo} alt="" width={139} height={100} style={{ width: 139, height: 100 }} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 940 }}>
+          <div style={{ display: "flex", width: 64, height: 8, background: "#4caf50" }} />
           <div
             style={{
               display: "flex",
               fontFamily: "Montserrat, MontserratCyrillic",
               fontWeight: 700,
               fontSize: 24,
-              color: "rgba(255,255,255,0.75)",
+              letterSpacing: 2,
+              textTransform: "uppercase",
+              color: "#4caf50",
             }}
           >
-            khai-gis.info
+            {eyebrow}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Montserrat, MontserratCyrillic",
+              fontWeight: 900,
+              fontSize: title.length > 48 ? 54 : 66,
+              lineHeight: 1.08,
+              textTransform: "uppercase",
+              color: "#ffffff",
+            }}
+          >
+            {title}
           </div>
         </div>
+        <div
+          style={{
+            display: "flex",
+            fontFamily: "Montserrat, MontserratCyrillic",
+            fontWeight: 700,
+            fontSize: 24,
+            color: "rgba(255,255,255,0.75)",
+          }}
+        >
+          khai-gis.info
+        </div>
       </div>
-    ),
+    </div>,
     {
       ...ogImageSize,
       fonts: [

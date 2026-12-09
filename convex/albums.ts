@@ -187,7 +187,8 @@ export const save = mutation({
         : undefined;
 
     const existing = args.id ? await ctx.db.get("albums", args.id) : null;
-    if (args.id && (existing === null || existing.kind !== args.kind)) throw new ConvexError({ code: "NOT_FOUND" as const });
+    if (args.id && (existing === null || existing.kind !== args.kind))
+      throw new ConvexError({ code: "NOT_FOUND" as const });
 
     const typedSlug = args.slug?.trim();
     if (typedSlug && !isValidSlug(typedSlug)) throw new ConvexError({ code: "BAD_SLUG" as const });
@@ -273,7 +274,8 @@ export const addItems = mutation({
       .withIndex("by_albumId_and_order", (q) => q.eq("albumId", args.albumId))
       .order("desc")
       .first();
-    if (album.itemCount + args.items.length > MAX_ALBUM_ITEMS) throw new ConvexError({ code: "TOO_MANY_ITEMS" as const });
+    if (album.itemCount + args.items.length > MAX_ALBUM_ITEMS)
+      throw new ConvexError({ code: "TOO_MANY_ITEMS" as const });
     let order = (last?.order ?? 0) + 1;
     for (const item of args.items) {
       await ctx.db.insert("albumItems", { albumId: args.albumId, order: order++, ...item });

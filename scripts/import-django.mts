@@ -183,7 +183,10 @@ function localFile(mediaPath: string): string | null {
 }
 
 let uploadedCount = 0;
-async function upload(mediaPath: string, folder: "posts" | "galleries" | "museums" | "files"): Promise<Uploaded | null> {
+async function upload(
+  mediaPath: string,
+  folder: "posts" | "galleries" | "museums" | "files",
+): Promise<Uploaded | null> {
   const file = localFile(mediaPath);
   if (!file) {
     missing.add(mediaPath);
@@ -205,7 +208,9 @@ async function upload(mediaPath: string, folder: "posts" | "galleries" | "museum
     if (width && height && Math.max(width, height) > MAX_SIDE) {
       try {
         const resized = image.resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside" });
-        const { data, info } = await (ext === ".png" ? resized.png() : resized.jpeg({ quality: 82, mozjpeg: true })).toBuffer({
+        const { data, info } = await (
+          ext === ".png" ? resized.png() : resized.jpeg({ quality: 82, mozjpeg: true })
+        ).toBuffer({
           resolveWithObject: true,
         });
         body = data;
@@ -326,7 +331,9 @@ const rows: StagingRow[] = [];
 
 /** English titles, tidied Ukrainian ones and corrected dates, by old id (scripts/import-django.overrides.json). */
 type Overrides = Record<"category" | "gallery" | "museum", Record<string, { uk?: string; en?: string; date?: string }>>;
-const overrides = JSON.parse(readFileSync(new URL("./import-django.overrides.json", import.meta.url), "utf8")) as Overrides;
+const overrides = JSON.parse(
+  readFileSync(new URL("./import-django.overrides.json", import.meta.url), "utf8"),
+) as Overrides;
 const titleOf = (kind: keyof Overrides, id: number, uk: string) => {
   const override = overrides[kind][String(id)];
   return { uk: override?.uk ?? uk, ...(override?.en ? { en: override.en } : {}) };
@@ -334,7 +341,11 @@ const titleOf = (kind: keyof Overrides, id: number, uk: string) => {
 
 const categoryOrder = [...categories].sort((a, b) => Number(a.id) - Number(b.id));
 for (const [order, c] of categoryOrder.entries()) {
-  rows.push({ kind: "category", legacyId: Number(c.id), data: { name: titleOf("category", Number(c.id), str(c.name)), order } });
+  rows.push({
+    kind: "category",
+    legacyId: Number(c.id),
+    data: { name: titleOf("category", Number(c.id), str(c.name)), order },
+  });
 }
 
 console.log("Posts…");
@@ -347,7 +358,11 @@ for (const p of [...posts].sort((a, b) => Number(a.id) - Number(b.id))) {
   const uk = { title, excerpt: plainText(str(p.abstract)), body: await convertBody(str(p.body)) };
   const hasEn = Number(p.en) === 1 && str(p.entitle) !== "";
   const en = hasEn
-    ? { title: plainText(str(p.entitle)), excerpt: plainText(str(p.enabstract)), body: await convertBody(str(p.enbody)) }
+    ? {
+        title: plainText(str(p.entitle)),
+        excerpt: plainText(str(p.enabstract)),
+        body: await convertBody(str(p.enbody)),
+      }
     : undefined;
   const coverUpload = str(p.newsfeed) ? await upload(str(p.newsfeed), "posts") : null;
   const images = (
@@ -443,5 +458,6 @@ console.log(
     `(${rows.filter((r) => r.kind === "post" && (r.data as { en?: unknown }).en).length} with English), ` +
     `${count("gallery")} galleries, ${count("museum")} museums, ${count("staff")} staff. Uploaded ${uploadedCount} new files.`,
 );
-if (unknownCategories.size) console.warn(`Unknown categories (imported as events): ${[...unknownCategories].join(", ")}`);
+if (unknownCategories.size)
+  console.warn(`Unknown categories (imported as events): ${[...unknownCategories].join(", ")}`);
 if (missing.size) console.warn(`Missing media (${missing.size}):\n  ${[...missing].slice(0, 40).join("\n  ")}`);

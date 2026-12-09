@@ -30,7 +30,14 @@ export const overview = query({
     const recentlyEdited = [...posts]
       .sort((a, b) => b.updatedAt - a.updatedAt)
       .slice(0, 6)
-      .map((p) => ({ id: p._id, title: p.uk.title, status: p.status, publishAt: p.publishAt, updatedAt: p.updatedAt, cover: p.cover }));
+      .map((p) => ({
+        id: p._id,
+        title: p.uk.title,
+        status: p.status,
+        publishAt: p.publishAt,
+        updatedAt: p.updatedAt,
+        cover: p.cover,
+      }));
 
     return {
       posts: {

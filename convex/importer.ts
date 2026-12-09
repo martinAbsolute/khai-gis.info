@@ -50,7 +50,8 @@ export const apply = internalMutation({
   returns: v.null(),
   handler: async (ctx, { kind, after }) => {
     // The team is seeded once; after that it is edited in /admin/staff.
-    const skip = kind === "staff" && after === null && (await ctx.db.query("staff").withIndex("by_order").first()) !== null;
+    const skip =
+      kind === "staff" && after === null && (await ctx.db.query("staff").withIndex("by_order").first()) !== null;
     const rows = skip
       ? []
       : await ctx.db
@@ -61,7 +62,8 @@ export const apply = internalMutation({
           .take(BATCH);
 
     for (const row of rows) {
-      if (kind === "staff") await ctx.db.insert("staff", { ...(row.data as StaffRow), visible: true, updatedAt: Date.now() });
+      if (kind === "staff")
+        await ctx.db.insert("staff", { ...(row.data as StaffRow), visible: true, updatedAt: Date.now() });
       else await applyRow(ctx, kind, row.legacyId, row.data);
     }
 

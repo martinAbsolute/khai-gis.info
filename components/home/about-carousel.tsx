@@ -43,12 +43,7 @@ export function AboutCarousel({
     "inline-flex size-11 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none";
 
   return (
-    <Carousel
-      setApi={setApi}
-      opts={{ loop: true, duration: 28 }}
-      aria-label={label}
-      className="mt-10"
-    >
+    <Carousel setApi={setApi} opts={{ loop: true, duration: 28 }} aria-label={label} className="mt-10">
       {/* Slides can be dragged with the mouse; the hand cursor shows it. Text stays selectable. */}
       <CarouselContent className="-ml-10 cursor-grab active:cursor-grabbing">{children}</CarouselContent>
 

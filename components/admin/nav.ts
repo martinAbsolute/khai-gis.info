@@ -28,9 +28,27 @@ export const adminNav: Array<{ label?: string; items: AdminNavItem[] }> = [
   {
     label: "Вміст сайту",
     items: [
-      { title: "Новини", href: "/admin/news", icon: NewspaperIcon, createHref: "/admin/news/new", createLabel: "Новина" },
-      { title: "Галереї", href: "/admin/galleries", icon: ImagesIcon, createHref: "/admin/galleries/new", createLabel: "Галерея" },
-      { title: "Музей", href: "/admin/museum", icon: LandmarkIcon, createHref: "/admin/museum/new", createLabel: "Колекція музею" },
+      {
+        title: "Новини",
+        href: "/admin/news",
+        icon: NewspaperIcon,
+        createHref: "/admin/news/new",
+        createLabel: "Новина",
+      },
+      {
+        title: "Галереї",
+        href: "/admin/galleries",
+        icon: ImagesIcon,
+        createHref: "/admin/galleries/new",
+        createLabel: "Галерея",
+      },
+      {
+        title: "Музей",
+        href: "/admin/museum",
+        icon: LandmarkIcon,
+        createHref: "/admin/museum/new",
+        createLabel: "Колекція музею",
+      },
       { title: "Викладачі", href: "/admin/staff", icon: UsersRoundIcon },
     ],
   },

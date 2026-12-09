@@ -1,0 +1,21 @@
+# Generated
+.next/
+out/
+build/
+next-env.d.ts
+convex/_generated/
+pnpm-lock.yaml
+
+# Local backup of the old site (not in git)
+.import/
+
+# Vendored shadcn/ui files: keep them as generated (see AGENTS.md)
+components/ui/
+hooks/use-mobile.ts
+hooks/use-highlighted-code.ts
+lib/highlighter.tsx
+public/
+
+# Rewritten by `next dev` (see the block inside); keep it byte-for-byte
+AGENTS.md
+CLAUDE.md

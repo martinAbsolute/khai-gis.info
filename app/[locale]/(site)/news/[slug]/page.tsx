@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tm = await getTranslations({ locale, namespace: "Metadata" });
   const href = `/news/${post.slug}`;
   const locales = routing.locales.filter((l) => l === "uk" || post.hasEn);
-  const images = post.cover ? [{ url: post.cover.url, width: post.cover.width, height: post.cover.height, alt: post.title }] : undefined;
+  const images = post.cover
+    ? [{ url: post.cover.url, width: post.cover.width, height: post.cover.height, alt: post.title }]
+    : undefined;
 
   return {
     title: post.title,
@@ -54,7 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: new Date(post.updatedAt).toISOString(),
       ...(images ? { images } : {}),
     },
-    twitter: { card: images ? "summary_large_image" : "summary", title: post.title, description: post.excerpt || undefined },
+    twitter: {
+      card: images ? "summary_large_image" : "summary",
+      title: post.title,
+      description: post.excerpt || undefined,
+    },
   };
 }
 
@@ -102,7 +108,9 @@ export default async function PostPage({ params }: Props) {
           description={
             <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
               <time dateTime={post.date}>{format.dateTime(new Date(post.date), { dateStyle: "long" })}</time>
-              <span className="font-semibold tracking-wider text-primary uppercase">{t(`categories.${post.category}`)}</span>
+              <span className="font-semibold tracking-wider text-primary uppercase">
+                {t(`categories.${post.category}`)}
+              </span>
             </span>
           }
         />
@@ -112,7 +120,14 @@ export default async function PostPage({ params }: Props) {
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-10">
           {post.cover ? (
             <div className="relative aspect-[3/2] overflow-hidden bg-muted">
-              <Image src={post.cover.url} alt="" fill preload sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
+              <Image
+                src={post.cover.url}
+                alt=""
+                fill
+                preload
+                sizes="(min-width: 768px) 48rem, 100vw"
+                className="object-cover"
+              />
             </div>
           ) : null}
 

@@ -3,7 +3,16 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery } from "convex/react";
-import { ArrowDownIcon, ArrowUpIcon, EyeOffIcon, PlusIcon, SaveIcon, Trash2Icon, UserRoundIcon, UsersRoundIcon } from "lucide-react";
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  EyeOffIcon,
+  PlusIcon,
+  SaveIcon,
+  Trash2Icon,
+  UserRoundIcon,
+  UsersRoundIcon,
+} from "lucide-react";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 import { refreshSite } from "@/app/admin/actions";
@@ -93,14 +102,22 @@ export function StaffScreen() {
       ) : (
         <ol className="flex flex-col divide-y border bg-background">
           {staff.map((member, index) => (
-            <li key={member._id} className={cn("flex items-center gap-3 p-2 pr-3 sm:gap-4", !member.visible && "bg-muted/50")}>
+            <li
+              key={member._id}
+              className={cn("flex items-center gap-3 p-2 pr-3 sm:gap-4", !member.visible && "bg-muted/50")}
+            >
               <span className="w-6 shrink-0 text-center text-xs text-muted-foreground tabular-nums">{index + 1}</span>
               <button
                 type="button"
                 onClick={() => setEditing(member)}
                 className="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-none sm:gap-4 [&:focus-visible_.name]:underline"
               >
-                <span className={cn("relative aspect-[250/320] w-12 shrink-0 overflow-hidden bg-muted sm:w-14", !member.visible && "opacity-50")}>
+                <span
+                  className={cn(
+                    "relative aspect-[250/320] w-12 shrink-0 overflow-hidden bg-muted sm:w-14",
+                    !member.visible && "opacity-50",
+                  )}
+                >
                   {member.photo ? (
                     <Image src={member.photo.url} alt="" fill sizes="3.5rem" className="object-cover" />
                   ) : (
@@ -134,10 +151,24 @@ export function StaffScreen() {
                 title="Показувати на сайті"
               />
               <div className="flex flex-col sm:flex-row">
-                <Button variant="ghost" size="icon" className="size-9" aria-label="Вище" disabled={index === 0} onClick={() => move(index, index - 1)}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-9"
+                  aria-label="Вище"
+                  disabled={index === 0}
+                  onClick={() => move(index, index - 1)}
+                >
                   <ArrowUpIcon />
                 </Button>
-                <Button variant="ghost" size="icon" className="size-9" aria-label="Нижче" disabled={index === staff.length - 1} onClick={() => move(index, index + 1)}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-9"
+                  aria-label="Нижче"
+                  disabled={index === staff.length - 1}
+                  onClick={() => move(index, index + 1)}
+                >
                   <ArrowDownIcon />
                 </Button>
               </div>
@@ -149,7 +180,11 @@ export function StaffScreen() {
       <Sheet open={editing !== null} onOpenChange={(open) => !open && setEditing(null)}>
         <SheetContent className="w-full gap-0 sm:max-w-lg">
           {editing !== null ? (
-            <MemberForm key={editing === "new" ? "new" : editing._id} member={editing === "new" ? null : editing} onClose={() => setEditing(null)} />
+            <MemberForm
+              key={editing === "new" ? "new" : editing._id}
+              member={editing === "new" ? null : editing}
+              onClose={() => setEditing(null)}
+            />
           ) : null}
         </SheetContent>
       </Sheet>
@@ -177,7 +212,9 @@ function MemberForm({ member, onClose }: { member: Member | null; onClose: () =>
         name: { uk: name.uk, en: name.en || undefined },
         degree: degree.uk || degree.en ? { uk: degree.uk, en: degree.en || undefined } : undefined,
         role: { uk: role.uk, en: role.en || undefined },
-        photo: photo ? { url: photo.url, pathname: photo.pathname, width: photo.width, height: photo.height } : undefined,
+        photo: photo
+          ? { url: photo.url, pathname: photo.pathname, width: photo.width, height: photo.height }
+          : undefined,
         visible,
       });
       void refreshSite(["staff"]);
@@ -201,8 +238,24 @@ function MemberForm({ member, onClose }: { member: Member | null; onClose: () =>
     <FieldSet className="gap-2">
       <FieldLegend variant="label">{label}</FieldLegend>
       {hint ? <FieldDescription>{hint}</FieldDescription> : null}
-      <Input id={`${id}-uk`} value={value.uk} onChange={(e) => onChange({ ...value, uk: e.target.value })} placeholder="Українською" aria-label={`${label} українською`} className="h-10" required={required} />
-      <Input id={`${id}-en`} value={value.en} onChange={(e) => onChange({ ...value, en: e.target.value })} placeholder="English" aria-label={`${label} англійською`} className="h-10" lang="en" />
+      <Input
+        id={`${id}-uk`}
+        value={value.uk}
+        onChange={(e) => onChange({ ...value, uk: e.target.value })}
+        placeholder="Українською"
+        aria-label={`${label} українською`}
+        className="h-10"
+        required={required}
+      />
+      <Input
+        id={`${id}-en`}
+        value={value.en}
+        onChange={(e) => onChange({ ...value, en: e.target.value })}
+        placeholder="English"
+        aria-label={`${label} англійською`}
+        className="h-10"
+        lang="en"
+      />
     </FieldSet>
   );
 
@@ -214,10 +267,26 @@ function MemberForm({ member, onClose }: { member: Member | null; onClose: () =>
       </SheetHeader>
       <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-4">
         <div className="grid gap-4 sm:grid-cols-[9rem_minmax(0,1fr)]">
-          <ImageField value={photo} onChange={setPhoto} folder="staff" aspect="aspect-[250/320]" label="Фото" hint="Портрет 250×320 або більше" />
-          <FieldGroup className="gap-4">{pair("name", "Імʼя", name, setName, true, "Українською: прізвище, імʼя, по батькові.")}</FieldGroup>
+          <ImageField
+            value={photo}
+            onChange={setPhoto}
+            folder="staff"
+            aspect="aspect-[250/320]"
+            label="Фото"
+            hint="Портрет 250×320 або більше"
+          />
+          <FieldGroup className="gap-4">
+            {pair("name", "Імʼя", name, setName, true, "Українською: прізвище, імʼя, по батькові.")}
+          </FieldGroup>
         </div>
-        {pair("degree", "Науковий ступінь і звання", degree, setDegree, false, "Напр. «к.т.н., доцент». Необовʼязково.")}
+        {pair(
+          "degree",
+          "Науковий ступінь і звання",
+          degree,
+          setDegree,
+          false,
+          "Напр. «к.т.н., доцент». Необовʼязково.",
+        )}
         {pair("role", "Посада", role, setRole, true, "Напр. «Доцент кафедри 407».")}
         <Field orientation="horizontal" className="border p-3">
           <Switch id="member-visible" checked={visible} onCheckedChange={setVisible} />
@@ -225,7 +294,11 @@ function MemberForm({ member, onClose }: { member: Member | null; onClose: () =>
             Показувати на сайті
           </FieldLabel>
         </Field>
-        {!name.en ? <p className="text-xs text-muted-foreground">Без англійського імені викладача не видно на англійській версії сайту.</p> : null}
+        {!name.en ? (
+          <p className="text-xs text-muted-foreground">
+            Без англійського імені викладача не видно на англійській версії сайту.
+          </p>
+        ) : null}
       </div>
       <SheetFooter className="flex-row justify-between border-t">
         {member ? (

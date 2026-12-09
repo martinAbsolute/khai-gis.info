@@ -7,9 +7,7 @@ import { qualityYears } from "@/lib/content/education-quality";
 import { pageMetadata } from "@/lib/seo";
 import { PageStructuredData } from "@/components/site/page-structured-data";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/education-quality">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[locale]/education-quality">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
   return pageMetadata({ locale, page: "educationQuality" });
 }
@@ -42,7 +40,10 @@ export default async function EducationQualityPage({ params }: PageProps<"/[loca
           <div className="flex flex-col gap-12">
             {qualityYears.map((y) => (
               <section key={y.year} id={`y${y.year.slice(0, 4)}`} aria-labelledby={`y${y.year.slice(0, 4)}-title`}>
-                <h2 id={`y${y.year.slice(0, 4)}-title`} className="font-heading text-xl font-black text-brand-blue uppercase">
+                <h2
+                  id={`y${y.year.slice(0, 4)}-title`}
+                  className="font-heading text-xl font-black text-brand-blue uppercase"
+                >
                   {t("year", { year: y.year })}
                 </h2>
                 <ul className="mt-5 grid gap-3">

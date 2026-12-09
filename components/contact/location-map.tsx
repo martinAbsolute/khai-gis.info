@@ -7,17 +7,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
  * OpenStreetMap-based vector map (OpenFreeMap tiles, no API key) with a
  * department marker. MapLibre is loaded lazily so it never blocks the page.
  */
-export function LocationMap({
-  lat,
-  lng,
-  label,
-  popup,
-}: {
-  lat: number;
-  lng: number;
-  label: string;
-  popup: string;
-}) {
+export function LocationMap({ lat, lng, label, popup }: { lat: number; lng: number; label: string; popup: string }) {
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,9 +17,7 @@ export function LocationMap({
     import("maplibre-gl").then((maplibregl) => {
       if (disposed || !container.current) return;
       // Copied there by scripts/copy-maplibre-worker.mjs (postinstall)
-      maplibregl.setWorkerUrl(
-        `/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`,
-      );
+      maplibregl.setWorkerUrl(`/vendor/maplibre-gl-worker.mjs?v=${maplibregl.getVersion()}`);
       const map = new maplibregl.Map({
         container: container.current,
         style: "https://tiles.openfreemap.org/styles/liberty",

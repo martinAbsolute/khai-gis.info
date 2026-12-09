@@ -40,9 +40,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
       <DocumentCards documents={bachelor.documents} />
       <section className="flex flex-col gap-5">
         <BlockTitle>{t("campaign")}</BlockTitle>
-        <p className="border-l-4 border-brand bg-muted px-5 py-4 text-sm leading-relaxed">
-          {bachelor.intro[locale]}
-        </p>
+        <p className="border-l-4 border-brand bg-muted px-5 py-4 text-sm leading-relaxed">{bachelor.intro[locale]}</p>
         <SpecialtyCards columns={bachelor.columns} />
       </section>
       <section className="flex flex-col gap-5">
@@ -72,7 +70,9 @@ export default async function AdmissionsPage({ params }: PageProps<"/[locale]/ad
           <BlockTitle>{phd.column.title[locale]}</BlockTitle>
           <FactList facts={phd.column.facts} />
           <div className="prose-copy bg-muted p-5 text-sm">
-            {phd.column.about?.map((p) => <p key={p.uk}>{p[locale]}</p>)}
+            {phd.column.about?.map((p) => (
+              <p key={p.uk}>{p[locale]}</p>
+            ))}
           </div>
         </article>
         <div className="flex flex-col gap-6">

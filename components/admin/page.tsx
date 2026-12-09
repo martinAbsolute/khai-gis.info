@@ -22,7 +22,13 @@ export function AdminPage({
   wide?: boolean;
 }) {
   return (
-    <main className={cn("mx-auto flex w-full flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8", wide ? "max-w-7xl" : "max-w-5xl", className)}>
+    <main
+      className={cn(
+        "mx-auto flex w-full flex-col gap-6 px-4 py-6 sm:px-6 lg:py-8",
+        wide ? "max-w-7xl" : "max-w-5xl",
+        className,
+      )}
+    >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex min-w-0 flex-col gap-2">
           {back ? (

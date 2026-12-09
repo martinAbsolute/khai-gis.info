@@ -85,7 +85,12 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
           <NativeSelectOption value="draft">Чернетки</NativeSelectOption>
         </NativeSelect>
         {kind === "gallery" ? (
-          <NativeSelect className="h-10 sm:w-52" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Категорія">
+          <NativeSelect
+            className="h-10 sm:w-52"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label="Категорія"
+          >
             <NativeSelectOption value="all">Усі категорії</NativeSelectOption>
             {categories?.map((c) => (
               <NativeSelectOption key={c._id} value={c._id}>
@@ -110,7 +115,9 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
               <ImagesIcon />
             </EmptyMedia>
             <EmptyTitle>{albums?.length ? "Нічого не знайдено" : labels.empty}</EmptyTitle>
-            <EmptyDescription>{albums?.length ? "Змініть пошук або фільтри." : labels.listDescription}</EmptyDescription>
+            <EmptyDescription>
+              {albums?.length ? "Змініть пошук або фільтри." : labels.listDescription}
+            </EmptyDescription>
           </EmptyHeader>
           {!albums?.length ? (
             <EmptyContent>

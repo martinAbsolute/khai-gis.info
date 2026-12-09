@@ -65,7 +65,15 @@ export function Countdown() {
         {parts.map((part) => (
           <li key={part.key} className="relative grid size-32 place-items-center sm:size-36">
             <svg viewBox="0 0 100 100" className="absolute inset-0 -rotate-90" aria-hidden="true">
-              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="2" className="text-white/15" />
+              <circle
+                cx="50"
+                cy="50"
+                r="46"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-white/15"
+              />
               <circle
                 cx="50"
                 cy="50"

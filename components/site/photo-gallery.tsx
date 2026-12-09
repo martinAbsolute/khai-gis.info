@@ -62,15 +62,24 @@ export function PhotoGallery({
         src={photo.src}
         alt=""
         fill
-        sizes={layout === "justified" ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 70vw" : "(min-width: 1024px) 18rem, (min-width: 640px) 25vw, 33vw"}
+        sizes={
+          layout === "justified"
+            ? "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 70vw"
+            : "(min-width: 1024px) 18rem, (min-width: 640px) 25vw, 33vw"
+        }
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       />
-      <span aria-hidden="true" className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/15" />
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/15"
+      />
     </button>
   );
 
   const caption = (photo: Photo) =>
-    captions && photo.title ? <p className="mt-2 text-sm leading-snug font-semibold text-foreground">{photo.title}</p> : null;
+    captions && photo.title ? (
+      <p className="mt-2 text-sm leading-snug font-semibold text-foreground">{photo.title}</p>
+    ) : null;
 
   return (
     <>
@@ -86,7 +95,11 @@ export function PhotoGallery({
           {photos.map((photo, i) => {
             const ratio = ratioOf(photo);
             return (
-              <li key={`${photo.src}-${i}`} className="min-w-0" style={{ flexGrow: ratio, flexBasis: `calc(var(--row) * ${ratio})` }}>
+              <li
+                key={`${photo.src}-${i}`}
+                className="min-w-0"
+                style={{ flexGrow: ratio, flexBasis: `calc(var(--row) * ${ratio})` }}
+              >
                 {thumbnail(photo, i, { aspectRatio: ratio })}
                 {caption(photo)}
               </li>
@@ -140,7 +153,8 @@ function Lightbox({
   // Horizontal swipe on touch screens.
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  const neighbours = index === null || count < 2 ? [] : [...new Set([(index + 1) % count, (index - 1 + count) % count])];
+  const neighbours =
+    index === null || count < 2 ? [] : [...new Set([(index + 1) % count, (index - 1 + count) % count])];
 
   return (
     <Dialog open={index !== null} onOpenChange={(next) => !next && onIndexChange(null)}>
@@ -161,7 +175,9 @@ function Lightbox({
             {index !== null ? `${index + 1} / ${count}` : null}
           </p>
           {title ? (
-            <p className="min-w-0 flex-1 truncate font-heading text-xs font-extrabold tracking-wider text-white/60 uppercase">{title}</p>
+            <p className="min-w-0 flex-1 truncate font-heading text-xs font-extrabold tracking-wider text-white/60 uppercase">
+              {title}
+            </p>
           ) : (
             <span className="flex-1" />
           )}
@@ -215,7 +231,10 @@ function Lightbox({
         ) : null}
 
         {count > 1 ? (
-          <div ref={strip} className="flex shrink-0 gap-1.5 overflow-x-auto px-4 py-3 [scrollbar-width:none] sm:justify-center-safe">
+          <div
+            ref={strip}
+            className="flex shrink-0 [scrollbar-width:none] gap-1.5 overflow-x-auto px-4 py-3 sm:justify-center-safe"
+          >
             {photos.map((photo, i) => (
               <button
                 key={`${photo.src}-${i}`}
@@ -230,7 +249,13 @@ function Lightbox({
                 )}
                 style={{ aspectRatio: ratioOf(photo) }}
               >
-                <Image src={photo.src} alt="" fill sizes="6rem" className={cn("object-cover", i === index && "p-0.5")} />
+                <Image
+                  src={photo.src}
+                  alt=""
+                  fill
+                  sizes="6rem"
+                  className={cn("object-cover", i === index && "p-0.5")}
+                />
               </button>
             ))}
           </div>

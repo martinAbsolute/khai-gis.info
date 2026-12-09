@@ -128,7 +128,7 @@ export function DropZone({
       onDragLeave={() => setOver(false)}
       onDrop={onDrop}
       className={cn(
-        "flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground transition-colors hover:border-primary hover:bg-accent/50 focus-within:border-primary",
+        "flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed bg-muted/40 px-4 py-6 text-center text-sm text-muted-foreground transition-colors focus-within:border-primary hover:border-primary hover:bg-accent/50",
         over && "border-primary bg-accent",
         disabled && "pointer-events-none opacity-60",
         className,
@@ -217,7 +217,13 @@ export function ImageField({
           <RefreshCwIcon />
           Замінити
         </Button>
-        <Button type="button" variant="ghost" className="h-9" onClick={() => onChange(undefined)} aria-label="Прибрати зображення">
+        <Button
+          type="button"
+          variant="ghost"
+          className="h-9"
+          onClick={() => onChange(undefined)}
+          aria-label="Прибрати зображення"
+        >
           <Trash2Icon />
         </Button>
       </div>

@@ -16,7 +16,11 @@ export async function resolvePublication(
   id: Id<Publishable>,
   existing: Pick<Doc<Publishable>, "status" | "publishAt" | "publishJobId"> | null,
   input: PublicationInput,
-): Promise<{ status: PublicationStatus; publishAt: number | undefined; publishJobId: Id<"_scheduled_functions"> | undefined }> {
+): Promise<{
+  status: PublicationStatus;
+  publishAt: number | undefined;
+  publishJobId: Id<"_scheduled_functions"> | undefined;
+}> {
   if (existing?.publishJobId) await ctx.scheduler.cancel(existing.publishJobId);
   const now = Date.now();
 

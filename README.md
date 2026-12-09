@@ -18,6 +18,27 @@ prerenders pages from Convex queries.
 
 Open http://localhost:3000.
 
+### Preview deployments
+
+Every pushed branch and pull request gets a Vercel preview. Its build deploys
+the branch's Convex functions to its own **Convex preview deployment**
+(`preview/<branch>`, through the Preview `CONVEX_DEPLOY_KEY`), so schema and
+function changes never touch production. That backend starts **empty**: no
+news, galleries, staff or editors, and nothing is seeded. Static pages render
+fully; the Convex-backed lists show their empty states. Convex removes idle
+preview deployments on its own.
+
+To try `/admin` on a preview, someone with access to the Convex project creates
+an editor there (not needed for most changes):
+
+```bash
+npx convex run --deployment preview/<branch> users:createAdmin '{"username":"…","password":"…"}'
+```
+
+Previews are behind Vercel Authentication: members of the Vercel team
+(Viewers included) can open them. They share the production Blob store, so
+uploads made in a preview land there too.
+
 ## Editors' area (/admin)
 
 News, galleries, museum and staff are edited at `/admin` and stored in Convex;

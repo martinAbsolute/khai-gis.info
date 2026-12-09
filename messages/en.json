@@ -159,7 +159,10 @@
     "emptyText": "Photos from department events will be here soon.",
     "photoCount": "{count, plural, one {# photo} other {# photos}}",
     "other": "Other albums",
-    "backToGallery": "All albums"
+    "backToGallery": "All albums",
+    "moreAlbums": "More albums",
+    "albumCount": "{count, plural, one {# album} other {# albums}}",
+    "categories": "Gallery sections"
   },
   "Museum": {
     "title": "Museum",
@@ -167,7 +170,8 @@
     "emptyTitle": "The exhibition is being prepared",
     "emptyText": "Museum exhibits will be here soon.",
     "exhibitCount": "{count, plural, one {# exhibit} other {# exhibits}}",
-    "backToMuseum": "All collections"
+    "backToMuseum": "All collections",
+    "moreCollections": "Other collections"
   },
   "Admissions": {
     "title": "Admissions",

@@ -159,7 +159,10 @@
     "emptyText": "Фотографії з подій кафедри скоро будуть тут.",
     "photoCount": "{count, plural, one {# фото} few {# фото} many {# фото} other {# фото}}",
     "other": "Інші альбоми",
-    "backToGallery": "Уся галерея"
+    "backToGallery": "Уся галерея",
+    "moreAlbums": "Більше альбомів",
+    "albumCount": "{count, plural, one {# альбом} few {# альбоми} many {# альбомів} other {# альбому}}",
+    "categories": "Розділи галереї"
   },
   "Museum": {
     "title": "Музей",
@@ -167,7 +170,8 @@
     "emptyTitle": "Експозиція готується",
     "emptyText": "Експонати музею кафедри скоро будуть тут.",
     "exhibitCount": "{count, plural, one {# експонат} few {# експонати} many {# експонатів} other {# експоната}}",
-    "backToMuseum": "Увесь музей"
+    "backToMuseum": "Увесь музей",
+    "moreCollections": "Інші колекції"
   },
   "Admissions": {
     "title": "Абітурієнту",

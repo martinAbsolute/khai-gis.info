@@ -124,8 +124,16 @@ export default async function PostPage({ params }: Props) {
                 {t("photos")}
               </h2>
               <PhotoGallery
-                className="sm:grid-cols-4"
-                photos={post.images.map((image, i) => ({ src: image.url, alt: image.caption || `${post.title} (${i + 1})` }))}
+                layout="justified"
+                title={post.title}
+                className="sm:[--row:9rem] lg:[--row:11rem]"
+                photos={post.images.map((image, i) => ({
+                  src: image.url,
+                  width: image.width,
+                  height: image.height,
+                  alt: image.caption || `${post.title} (${i + 1})`,
+                  title: image.caption || undefined,
+                }))}
               />
             </section>
           ) : null}

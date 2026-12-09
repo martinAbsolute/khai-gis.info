@@ -101,6 +101,7 @@ export const getPublished = query({
       description: pick(album.description, args.locale),
       date: album.date,
       updatedAt: album.updatedAt,
+      categoryId: album.categoryId ?? null,
       category: category ? pick(category.name, args.locale) || category.name.uk : null,
       cover: album.cover,
       items: items.map((item) => ({

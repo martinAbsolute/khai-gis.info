@@ -2,6 +2,7 @@
   "name": "khai-gis.info",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "convex dev --start \"pnpm dev:frontend\"",
     "dev:frontend": "next dev",

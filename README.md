@@ -53,3 +53,10 @@ npx convex run importer:clear
 - `CLAUDE.md` – imports `AGENTS.md` for Claude Code.
 - `convex/_generated/ai/guidelines.md` – Convex API guidelines; agent skills live in `.agents/skills` and `.claude/skills`.
 - Refresh Convex AI files with `pnpm exec convex ai-files update`.
+
+## License
+
+The source code is licensed under the [GNU AGPL-3.0-only](LICENSE). The site's
+content (texts, images, documents, logos, and all data in Convex and Blob) is
+© Department 407, KhAI, and its authors, **all rights reserved**, and is not
+covered by that license. See [`COPYRIGHT.md`](COPYRIGHT.md).

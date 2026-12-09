@@ -11,12 +11,23 @@ export type NewsPost = {
   excerpt: string;
   /** The first paragraphs of the body, and whether the post goes on past them. */
   preview: { paragraphs: string[]; truncated: boolean };
+  /**
+   * The list shows the whole post (short text, no gallery or files), so lists
+   * don't link to its page or offer "Read more"; it is read where it stands.
+   */
+  complete: boolean;
   date: string; // YYYY-MM-DD
   category: NewsCategory;
+  /** Banner image: the homepage hero and the featured post. */
   cover?: { src: string; alt: string };
+  /** The post's first photo, or the cover: list rows, as on the old blog. */
+  photo?: { src: string; alt: string };
 };
 
 export const NEWS_PAGE_SIZE = 10;
+
+/** Anchor of a post in the /news list, for posts read in place. */
+export const postAnchor = (slug: string) => `post-${slug}`;
 
 type Card = Awaited<ReturnType<typeof getPublishedPosts>>[number];
 
@@ -26,9 +37,15 @@ function toNewsPost(card: Card): NewsPost {
     title: card.title,
     excerpt: card.excerpt,
     preview: card.preview,
+    complete: card.complete,
     date: card.date,
     category: card.category,
     cover: card.cover ? { src: card.cover.url, alt: card.title } : undefined,
+    photo: card.photo
+      ? { src: card.photo.url, alt: card.title }
+      : card.cover
+        ? { src: card.cover.url, alt: card.title }
+        : undefined,
   };
 }
 

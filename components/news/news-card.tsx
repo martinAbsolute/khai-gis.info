@@ -2,20 +2,24 @@ import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ArrowRightIcon } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import type { NewsPost } from "@/lib/news";
+import { postAnchor, type NewsPost } from "@/lib/news";
+import { cn } from "@/lib/utils";
 
 /**
  * Two layouts from the old site:
  * - "hero": image tile with a dark caption, on the home hero
  * - "featured": the newest post, large, at the top of /news
  * - "list": a row with a big date, title, the opening paragraphs and image, on /news
+ *
+ * Posts the list shows in full (`post.complete`) have no link or "Read more" there.
  */
 export async function NewsCard({ post, variant = "list" }: { post: NewsPost; variant?: "hero" | "featured" | "list" }) {
   const format = await getFormatter();
   const t = await getTranslations("Common");
   const tc = await getTranslations("News.categories");
   const date = new Date(post.date);
-  const href = `/news/${post.slug}`;
+  // A post the list shows in full is read in place: the hero links to it there, lists don't link it.
+  const href = post.complete ? `/news#${postAnchor(post.slug)}` : `/news/${post.slug}`;
 
   if (variant === "hero") {
     return (
@@ -38,7 +42,7 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
           </h3>
           <p className="mt-1 text-xs text-white/75">
             <time dateTime={post.date}>{format.dateTime(date, { dateStyle: "short" })}</time>{" "}
-            <span className="text-[#ff4d74]">{t("readMore")}</span>
+            <span className="text-[#ff4d74]">{t(post.complete ? "read" : "readMore")}</span>
           </p>
         </div>
       </article>
@@ -66,9 +70,25 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
     </span>
   );
 
+  const full = post.complete;
+  const title = (hoverColor: string) =>
+    full ? (
+      post.title
+    ) : (
+      <Link href={href} className={cn("transition-colors after:absolute after:inset-0", hoverColor)}>
+        {post.title}
+      </Link>
+    );
+
   if (variant === "featured") {
     return (
-      <article className="group relative grid overflow-hidden bg-ink text-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <article
+        id={postAnchor(post.slug)}
+        className={cn(
+          "relative grid overflow-hidden bg-ink text-white lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+          !full && "group",
+        )}
+      >
         <div className="relative aspect-[16/10] overflow-hidden bg-black/40 lg:aspect-auto lg:min-h-[26rem]">
           {post.cover ? (
             <Image
@@ -89,25 +109,35 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
             </time>
           </p>
           <h2 className="font-heading text-2xl leading-tight font-black uppercase sm:text-3xl">
-            <Link href={href} className="transition-colors group-hover:text-brand after:absolute after:inset-0">
-              {post.title}
-            </Link>
+            {title("group-hover:text-brand")}
           </h2>
-          <div className="flex flex-col gap-3 text-sm leading-relaxed text-white/75 sm:text-base [&>p:nth-child(n+3)]:max-lg:hidden">
-            {paragraphs.slice(0, 4).map((text, i) => (
-              <p key={i} className="line-clamp-5">
+          {/* A teaser is trimmed to fit; a post read in place shows all of its text. */}
+          <div
+            className={cn(
+              "flex flex-col gap-3 text-sm leading-relaxed text-white/75 sm:text-base",
+              !full && "[&>p:nth-child(n+3)]:max-lg:hidden",
+            )}
+          >
+            {(full ? paragraphs : paragraphs.slice(0, 4)).map((text, i) => (
+              <p key={i} className={full ? undefined : "line-clamp-5"}>
                 {text}
               </p>
             ))}
           </div>
-          <div className="mt-auto pt-2">{readMore("text-[#ff4d74]")}</div>
+          {full ? null : <div className="mt-auto pt-2">{readMore("text-[#ff4d74]")}</div>}
         </div>
       </article>
     );
   }
 
   return (
-    <article className="group relative grid gap-5 border-b py-10 first:pt-0 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]">
+    <article
+      id={postAnchor(post.slug)}
+      className={cn(
+        "relative grid gap-5 border-b py-10 first:pt-0 last:border-b-0 md:grid-cols-[4.5rem_minmax(0,1fr)] md:gap-8 lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,20rem)]",
+        !full && "group",
+      )}
+    >
       <p className="flex flex-row items-baseline gap-2 font-heading md:flex-col md:items-center md:gap-1 md:border-r-2 md:border-brand md:pr-5 md:text-center">
         <time dateTime={post.date} className="contents">
           <span className="text-3xl leading-none font-black text-brand-blue md:text-4xl">{day}</span>
@@ -118,24 +148,27 @@ export async function NewsCard({ post, variant = "list" }: { post: NewsPost; var
       <div className="flex min-w-0 flex-col gap-3">
         <p className="text-xs font-semibold tracking-wider text-primary uppercase">{tc(post.category)}</p>
         <h2 className="font-heading text-lg leading-snug font-extrabold uppercase sm:text-xl">
-          <Link href={href} className="transition-colors group-hover:text-primary after:absolute after:inset-0">
-            {post.title}
-          </Link>
+          {title("group-hover:text-primary")}
         </h2>
         {paragraphs.length > 0 ? (
-          <div className="flex flex-col gap-2.5 leading-relaxed text-muted-foreground max-sm:[&>p:nth-child(n+3)]:hidden">
+          <div
+            className={cn(
+              "flex flex-col gap-2.5 leading-relaxed text-muted-foreground",
+              !full && "max-sm:[&>p:nth-child(n+3)]:hidden",
+            )}
+          >
             {paragraphs.map((text, i) => (
               <p key={i}>{text}</p>
             ))}
           </div>
         ) : null}
-        <div className="pt-1">{readMore()}</div>
+        {full ? null : <div className="pt-1">{readMore()}</div>}
       </div>
-      {post.cover ? (
+      {post.photo ? (
         <div className="relative aspect-[3/2] self-start overflow-hidden bg-muted max-md:order-first md:col-start-2 lg:col-start-auto">
           <Image
-            src={post.cover.src}
-            alt={post.cover.alt}
+            src={post.photo.src}
+            alt={post.photo.alt}
             fill
             sizes="(min-width: 1024px) 20rem, (min-width: 768px) 80vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"

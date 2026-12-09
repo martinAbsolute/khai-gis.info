@@ -23,15 +23,20 @@ const locale = v.union(v.literal("uk"), v.literal("en"));
 /** What a public list needs per post. */
 function toCard(post: Doc<"posts">, lang: "uk" | "en") {
   const t = lang === "en" && post.en ? post.en : post.uk;
+  const preview = bodyPreview(t.body);
   return {
     slug: post.slug,
     title: t.title,
     excerpt: t.excerpt,
     /** The opening of the body, for the news list (the excerpt is a one-line teaser). */
-    preview: bodyPreview(t.body),
+    preview,
+    /** The list shows all of it: its text, and its one photo if it has one; nothing more on its page. */
+    complete: preview.complete && post.images.length <= 1 && post.files.length === 0,
     date: post.date,
     category: post.category,
     cover: post.cover,
+    /** The post's own first photo; the old blog list showed it rather than the homepage banner. */
+    photo: post.images[0] ? { url: post.images[0].url } : undefined,
   };
 }
 

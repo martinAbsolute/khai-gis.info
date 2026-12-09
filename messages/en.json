@@ -15,7 +15,6 @@
     "read": "Read",
     "opensInNewTab": "(opens in a new tab)",
     "skipToContent": "Skip to content",
-    "comingSoon": "Coming soon",
     "pdf": "PDF",
     "close": "Close",
     "previous": "Previous",
@@ -45,9 +44,7 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "mainNav": "Main navigation",
-    "language": "Language",
-    "switchTo": "Українська версія",
-    "followUs": "Follow us"
+    "switchTo": "Українська версія"
   },
   "Footer": {
     "ctaTitle": "Want to study with us?",
@@ -163,8 +160,7 @@
     "page": "Page {n}",
     "backToNews": "All news",
     "photos": "Photos",
-    "files": "Files",
-    "share": "Share"
+    "files": "Files"
   },
   "Gallery": {
     "title": "Gallery",
@@ -204,7 +200,6 @@
     },
     "campaign": "2026 admission campaign",
     "specialty": "Specialty",
-    "aboutProgram": "About the program",
     "programPage": "Program page on the KhAI website",
     "features": "Why study with us",
     "usefulLinks": "Useful links",

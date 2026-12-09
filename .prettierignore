@@ -6,7 +6,7 @@ next-env.d.ts
 convex/_generated/
 pnpm-lock.yaml
 
-# Local backup of the old site (not in git)
+# Local working files (not in git)
 .import/
 
 # Vendored shadcn/ui files: keep them as generated (see AGENTS.md)

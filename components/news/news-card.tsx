@@ -6,7 +6,7 @@ import { postAnchor, type NewsPost } from "@/lib/news";
 import { cn } from "@/lib/utils";
 
 /**
- * Two layouts from the old site:
+ * Layouts:
  * - "hero": image tile with a dark caption, on the home hero
  * - "featured": the newest post, large, at the top of /news
  * - "list": a row with a big date, title, the opening paragraphs and image, on /news

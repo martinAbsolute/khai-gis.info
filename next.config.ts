@@ -4,8 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin();
 
 /**
- * Old Django URLs → new URLs. Old URLs were always locale-prefixed (/uk/..., /en/...);
- * Ukrainian is now unprefixed and English stays under /en.
+ * Former URLs → current ones. Former URLs were always locale-prefixed (/uk/..., /en/...);
+ * Ukrainian is unprefixed and English lives under /en.
  */
 const legacyPaths: Array<[from: string, to: string]> = [
   ["/blog/international", "/news/international"],
@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async redirects() {
-    // Old Django paths renamed. The /uk prefix itself is left to next-intl's
+    // Renamed paths. The /uk prefix itself is left to next-intl's
     // proxy, which strips it (Ukrainian is unprefixed) and remembers the choice.
     return legacyPaths
       .flatMap(([from, to]) =>
@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
         })),
       )
       .concat([
-        // Old static files (PDFs are linked from khai.edu and elsewhere).
+        // Former document URLs (PDFs are linked from khai.edu and elsewhere).
         { source: "/static/blog/docs/:path*", destination: "/docs/:path*", permanent: true },
       ]);
   },

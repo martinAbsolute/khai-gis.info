@@ -302,7 +302,7 @@ export async function AlbumDetail({ kind, locale, slug }: { kind: AlbumKind; loc
               </p>
             ) : null}
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
-              {/* Album dates are approximate (old albums were dated by upload), so month and year only. */}
+              {/* Album dates are approximate (many were dated by upload), so month and year only. */}
               <time dateTime={album.date.slice(0, 7)}>
                 {format.dateTime(new Date(album.date), { year: "numeric", month: "long" })}
               </time>

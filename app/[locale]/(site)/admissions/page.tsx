@@ -21,7 +21,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageStructuredData } from "@/components/site/page-structured-data";
 import { contact } from "@/lib/site";
 
-/** The old site's green line illustrations for each tab. */
+/** Green line illustration for each tab. */
 function tabIcon(n: number) {
   return <Image src={`/images/abit/tabs/${n}.png`} alt="" width={80} height={80} className="size-14 shrink-0" />;
 }

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ArrowUpIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** The old site's green square "back to top" button, shown after scrolling a screen. */
+/** Green square "back to top" button, shown after scrolling a screen. */
 export function BackToTop() {
   const t = useTranslations("Common");
   const [visible, setVisible] = useState(false);

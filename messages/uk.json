@@ -15,7 +15,6 @@
     "read": "Читати",
     "opensInNewTab": "(відкривається в новій вкладці)",
     "skipToContent": "Перейти до вмісту",
-    "comingSoon": "Незабаром",
     "pdf": "PDF",
     "close": "Закрити",
     "previous": "Попереднє",
@@ -45,9 +44,7 @@
     "closeMenu": "Закрити меню",
     "menu": "Меню",
     "mainNav": "Основна навігація",
-    "language": "Мова",
-    "switchTo": "English version",
-    "followUs": "Ми в соцмережах"
+    "switchTo": "English version"
   },
   "Footer": {
     "ctaTitle": "Хочете навчатися у нас?",
@@ -163,8 +160,7 @@
     "page": "Сторінка {n}",
     "backToNews": "Усі новини",
     "photos": "Фото",
-    "files": "Файли",
-    "share": "Поділитися"
+    "files": "Файли"
   },
   "Gallery": {
     "title": "Галерея",
@@ -204,7 +200,6 @@
     },
     "campaign": "Дані вступної кампанії 2026 року",
     "specialty": "Спеціальність",
-    "aboutProgram": "Про програму",
     "programPage": "Сторінка програми на сайті ХАІ",
     "features": "Особливості підготовки",
     "usefulLinks": "Корисні посилання",

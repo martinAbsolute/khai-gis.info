@@ -72,15 +72,15 @@ export function SiteHeader() {
   const transparent = overHero && !scrolled;
   const compact = scrolled;
 
-  // Old-site nav: small uppercase labels, green carets, a solid green box
+  // Nav: small uppercase labels, green carets, a solid green box
   // for the current page.
   const triggerClass = cn(
     navigationMenuTriggerStyle(),
     "h-10 rounded-sm bg-transparent px-3.5 text-[0.8125rem] font-medium tracking-wide uppercase",
-    // The vendored trigger tints itself grey on hover, focus and while open; the old site never
-    // did, so the background is pinned here (! beats every state variant at once).
+    // The vendored trigger tints itself grey on hover, focus and while open; the design never
+    // does, so the background is pinned here (! beats every state variant at once).
     "bg-transparent! [&_svg]:-top-[1.5px] [&_svg]:size-3.5 [&_svg]:text-brand",
-    // Old-site hover: the whole item fills green with white text, like the current page's box.
+    // Hover: the whole item fills green with white text, like the current page's box.
     "hover:bg-primary! hover:text-primary-foreground! focus-visible:bg-primary! focus-visible:text-primary-foreground! hover:[&_svg]:text-current",
     "data-popup-open:bg-primary! data-popup-open:text-primary-foreground! data-popup-open:[&_svg]:text-current",
     transparent ? "text-white" : "text-foreground/75",

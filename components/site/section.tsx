@@ -5,7 +5,7 @@ export function Container({ className, ...props }: ComponentProps<"div">) {
   return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)} {...props} />;
 }
 
-/** The old site's section title: green bar, uppercase blue title, grey description. */
+/** Section title: green bar, uppercase blue title, grey description. */
 export function SectionHeading({
   title,
   description,

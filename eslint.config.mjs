@@ -17,7 +17,7 @@ const eslintConfig = defineConfig([
     // Vendored shadcn/ui files: keep them as generated (see AGENTS.md).
     "components/ui/**",
     "public/vendor/**",
-    // Local backup of the old site, not in git.
+    // Local working files, not in git.
     ".import/**",
     "hooks/use-mobile.ts",
     "hooks/use-highlighted-code.ts",

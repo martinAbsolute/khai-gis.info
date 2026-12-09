@@ -44,7 +44,6 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_date", ["date"])
-    .index("by_legacyId", ["legacyId"])
     .index("by_status_and_date", ["status", "date"])
     .index("by_status_and_category_and_date", ["status", "category", "date"])
     .index("by_status_and_hasEn_and_date", ["status", "hasEn", "date"])
@@ -55,9 +54,7 @@ export default defineSchema({
     name: localizedText,
     order: v.number(),
     legacyId: v.optional(v.number()),
-  })
-    .index("by_order", ["order"])
-    .index("by_legacyId", ["legacyId"]),
+  }).index("by_order", ["order"]),
 
   /** Photo galleries and museum collections: a titled, ordered set of pictures. */
   albums: defineTable({
@@ -83,7 +80,6 @@ export default defineSchema({
   })
     .index("by_kind_and_slug", ["kind", "slug"])
     .index("by_kind_and_date", ["kind", "date"])
-    .index("by_kind_and_legacyId", ["kind", "legacyId"])
     .index("by_kind_and_status_and_date", ["kind", "status", "date"])
     .index("by_kind_and_status_and_hasEn_and_date", ["kind", "status", "hasEn", "date"])
     .index("by_categoryId", ["categoryId"])
@@ -111,21 +107,4 @@ export default defineSchema({
   })
     .index("by_order", ["order"])
     .index("by_visible_and_order", ["visible", "order"]),
-
-  /**
-   * Staging for the one-off import from the old Django site: rows land here
-   * with `npx convex import --table importRows` and `importer:start` turns
-   * them into posts, albums and staff (see scripts/import-django.mts).
-   */
-  importRows: defineTable({
-    kind: v.union(
-      v.literal("category"),
-      v.literal("post"),
-      v.literal("gallery"),
-      v.literal("museum"),
-      v.literal("staff"),
-    ),
-    legacyId: v.number(),
-    data: v.any(),
-  }).index("by_kind_and_legacyId", ["kind", "legacyId"]),
 });

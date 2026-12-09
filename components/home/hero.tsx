@@ -9,7 +9,7 @@ import { Container } from "@/components/site/section";
 import { getLatestPosts } from "@/lib/news";
 
 /**
- * Old-site hero: the terrain image, a centred uppercase title, the scrolling
+ * Home hero: the terrain image, a centred uppercase title, the scrolling
  * admissions ribbon, the latest news as a carousel, and the stats band along the bottom,
  * all inside the first screen on desktop.
  */
@@ -58,8 +58,8 @@ export async function Hero() {
         </h1>
 
         {/*
-          The old site's scrolling admissions ribbon (a <marquee>): one link, two copies of the
-          text on a loop. It always scrolls, as it did there; hovering or focusing it stops it.
+          Scrolling admissions ribbon: one link, two copies of the text on a loop.
+          Hovering or focusing it stops it.
         */}
         <Link
           href="/admissions"
@@ -96,7 +96,7 @@ export async function Hero() {
       </Container>
 
       {/*
-        Stats band over the bottom of the image. On wide screens, as on the old site, hovering a
+        Stats band over the bottom of the image. On wide screens, hovering a
         stat slides a white panel up behind it and a photo up and out above it, fading in.
       */}
       <ul className="grid grid-cols-2 border-t border-white/15 bg-black/30 backdrop-blur-[2px] lg:grid-cols-4 lg:bg-transparent lg:backdrop-blur-none">

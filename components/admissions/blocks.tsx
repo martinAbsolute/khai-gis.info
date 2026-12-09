@@ -24,7 +24,6 @@ export async function DocumentCards({ documents }: { documents: ProgramDocument[
               href={doc.href}
               target="_blank"
               rel="noopener noreferrer"
-              // Solid green cards, as on the old site.
               className="group flex h-full flex-col gap-3 bg-primary p-5 text-primary-foreground transition-colors hover:bg-[#276f2a]"
             >
               <div className="flex items-start justify-between gap-3">

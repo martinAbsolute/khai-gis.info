@@ -14,7 +14,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-/** Old-site footer: a dark call-back band, then centred links, socials and copyright. */
+/** Footer: a dark call-back band, then centred links, socials and copyright. */
 export async function SiteFooter() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations("Footer");

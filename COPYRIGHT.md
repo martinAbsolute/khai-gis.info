@@ -31,12 +31,10 @@ holders. Content includes, but is not limited to:
 
 - everything under `public/` (images, photographs, videos, brochures, PDFs and
   other documents), except the generated `public/vendor/` directory;
-- page text and data in `lib/content/`, the UI copy in `messages/`, and
-  `scripts/import-django.overrides.json`;
+- page text and data in `lib/content/` and the UI copy in `messages/`;
 - the department's name, logos and visual identity;
 - everything stored in the Convex database and in Vercel Blob (news, galleries,
-  museum, staff profiles, uploaded media), and anything imported from the old
-  khai-gis.info site.
+  museum, staff profiles, uploaded media).
 
 Names, logos and trademarks of KhAI, partner organizations and other third
 parties belong to their respective owners and are shown with their permission

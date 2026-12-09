@@ -6,7 +6,7 @@ import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/com
 import { cn } from "@/lib/utils";
 
 /**
- * The hero's latest news, as on the old site (slick): three tiles on wide screens, two on
+ * The hero's latest news: three tiles on wide screens, two on
  * tablets, one on phones, sliding on by itself every few seconds and draggable with the mouse
  * or a finger. It pauses while hovered or focused, so a link can be read and clicked.
  */

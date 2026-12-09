@@ -67,7 +67,7 @@
 }
 
 /*
- * KhAI GIS palette, taken from the old site. Light only.
+ * KhAI GIS palette. Light only.
  * - brand:       #4caf50, the logo green: bars, icons, numbers on dark
  * - primary:     a deeper green that passes WCAG AA with white text
  * - brand-blue:  #449bc1, uppercase section titles (large text only)
@@ -107,7 +107,7 @@
   --chart-3: #2e8532;
   --chart-4: #2c6f8f;
   --chart-5: #a5d6a7;
-  /* Square corners everywhere, as on the old site: every vendored component reads this. */
+  /* Square corners everywhere: every vendored component reads this. */
   --radius: 0;
   --sidebar: #fafafa;
   --sidebar-foreground: #222222;
@@ -186,7 +186,7 @@
   .prose-copy {
     @apply max-w-[68ch] space-y-4 text-base leading-relaxed text-muted-foreground;
   }
-  /* Inline links in running text: the old site's crimson. */
+  /* Inline links in running text: crimson. */
   .prose-copy a {
     @apply text-brand-red underline-offset-4 hover:underline;
   }

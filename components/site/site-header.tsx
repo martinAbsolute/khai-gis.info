@@ -272,7 +272,7 @@ function MobileMenu({ pathname }: { pathname: string }) {
           <Separator />
           <div className="flex items-center justify-between px-1">
             <SocialLinks />
-            <LanguageSwitch layout="inline" />
+            <LanguageSwitch />
           </div>
         </nav>
       </SheetContent>

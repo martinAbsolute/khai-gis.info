@@ -98,11 +98,16 @@ async function deliver(
     console.error("[mail] RESEND_API_KEY is not set; connect the Resend integration to this project");
     return { ok: false, error: "failed" };
   }
+  const recipients = mailRecipients();
+  if (recipients.length === 0) {
+    console.error("[mail] CONTACT_RECIPIENTS is not set; add the comma-separated list in Vercel");
+    return { ok: false, error: "failed" };
+  }
 
   try {
     const { error } = await new Resend(apiKey).emails.send({
       from: mailFrom(),
-      to: mailRecipients(),
+      to: recipients,
       replyTo: mail.replyTo,
       subject: mail.subject,
       html: renderMailHtml(mail.content),

@@ -17,7 +17,6 @@ export async function DocumentCards({ documents }: { documents: ProgramDocument[
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {documents.map((doc) => {
-        const isPdfOnSite = doc.href.startsWith("/");
         return (
           <li key={doc.href}>
             <a
@@ -45,7 +44,7 @@ export async function DocumentCards({ documents }: { documents: ProgramDocument[
                 ))}
               </dl>
               <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold tracking-wider uppercase">
-                {isPdfOnSite ? t("openPdf") : "khai.edu"}
+                {t("openPdf")}
                 <ArrowUpRightIcon
                   className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

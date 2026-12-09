@@ -81,7 +81,7 @@ export const bachelor = {
     },
     {
       kind: "entrance",
-      href: "https://khai.edu/files/uploads/vstup/praila-priyomu/034_khai_dodatok_4.pdf",
+      href: "/docs/abit/vstup-b-dodatok-4.pdf",
       rows: [
         { label: degree, value: L("бакалавр", "bachelor's") },
         {
@@ -281,7 +281,7 @@ export const master = {
     },
     {
       kind: "entrance",
-      href: "https://khai.edu/files/uploads/vstup/programi-vstupnikh/magistri/pvv_stupen-magistr_g18_407-s.pdf",
+      href: "/docs/abit/vstup-m-g18.pdf",
       rows: [
         { label: degree, value: L("магістр", "master's") },
         { label: specialty, value: g18 },
@@ -290,7 +290,7 @@ export const master = {
     },
     {
       kind: "entrance",
-      href: "https://khai.edu/files/uploads/vstup/programi-vstupnikh/magistri/pvv_stupen-magistr_e4_407-s.pdf",
+      href: "/docs/abit/vstup-m-e4.pdf",
       rows: [
         { label: degree, value: L("магістр", "master's") },
         { label: specialty, value: e4 },
@@ -382,7 +382,7 @@ export const phd = {
     },
     {
       kind: "entrance",
-      href: "https://khai.edu/files/uploads/vstup/programi-vstupnikh/aspiranti/pvv_stupen_doktor_filosofiyi_e4_407-s.pdf",
+      href: "/docs/abit/vstup-phd-e4.pdf",
       rows: [
         { label: degree, value: L("доктор філософії", "Doctor of Philosophy") },
         { label: specialty, value: e4 },

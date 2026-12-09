@@ -25,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#fafafa" };
  */
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <html lang="uk" className={fontVariables}>
+    <html lang="uk" className={fontVariables} data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-muted">
         <Suspense>
           <ConvexAuthNextjsServerProvider>

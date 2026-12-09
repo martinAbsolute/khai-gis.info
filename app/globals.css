@@ -132,7 +132,7 @@
     }
   }
   html {
-    @apply scroll-pt-[calc(var(--header-h)+1rem)] font-sans antialiased;
+    @apply font-sans antialiased;
     scroll-behavior: smooth;
     /* Reserve the scrollbar's width so short pages don't shift the header sideways. */
     scrollbar-gutter: stable;
@@ -141,6 +141,15 @@
     html {
       scroll-behavior: auto;
     }
+  }
+  /*
+    Anchor targets (/#about, /admissions#master) stop below the sticky header. This is a margin
+    on the targets, not scroll-padding on <html>: Next.js measures a new page's top against the
+    root scroll-padding, and with the header's height there it treated every page top as out of
+    view and scrolled the page down on navigation.
+  */
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
   }
   body {
     @apply bg-background text-foreground;

@@ -59,6 +59,15 @@ export function SiteHeader() {
   const pathname = usePathname();
   const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
+  // The open dropdown. Base UI keeps it open across client-side navigation (the header never
+  // remounts), so picking a link, or arriving on another page any other way, closes it.
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const closeMenu = () => setOpenMenu(null);
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpenMenu(null);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -111,6 +120,7 @@ export function SiteHeader() {
           render={<Link href={link.href} />}
           active={active}
           aria-current={active ? "page" : undefined}
+          onClick={closeMenu}
           className="data-active:text-primary"
         >
           {t(link.key)}
@@ -134,24 +144,30 @@ export function SiteHeader() {
           Both logos are always loaded and stacked; switching between the white one (over the
           home hero) and the dark one only crossfades, so the header never flashes or resizes.
         */}
-        <Link href="/" className="relative grid shrink-0 rounded-md" aria-label={t("home")}>
+        <Link href="/" className="relative mr-4 grid shrink-0 rounded-md py-1" aria-label={t("home")}>
           <Logo
             inverted
             eager
             alt=""
-            className={cn("col-start-1 row-start-1 h-12 transition-opacity duration-300 xl:h-16", !transparent && "opacity-0")}
+            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13", !transparent && "opacity-0")}
           />
           <Logo
             eager
             alt={tc("department")}
-            className={cn("col-start-1 row-start-1 h-12 transition-opacity duration-300 xl:h-16", transparent && "opacity-0")}
+            className={cn("col-start-1 row-start-1 h-10 transition-opacity duration-300 xl:h-13", transparent && "opacity-0")}
           />
         </Link>
 
-        <NavigationMenu aria-label={t("mainNav")} className="ml-auto hidden xl:flex" align="center">
+        <NavigationMenu
+          aria-label={t("mainNav")}
+          className="ml-auto hidden xl:flex"
+          align="center"
+          value={openMenu}
+          onValueChange={(value) => setOpenMenu((value as string | null) ?? null)}
+        >
           <NavigationMenuList className="gap-1">
             {navLink(admissionsLink)}
-            <NavigationMenuItem>
+            <NavigationMenuItem value="department">
               <NavigationMenuTrigger className={linkClass(groupActive(departmentLinks))}>
                 {t("department")}
               </NavigationMenuTrigger>
@@ -161,7 +177,7 @@ export function SiteHeader() {
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
-            <NavigationMenuItem>
+            <NavigationMenuItem value="students">
               <NavigationMenuTrigger className={linkClass(groupActive(studentLinks))}>
                 {t("students")}
               </NavigationMenuTrigger>
@@ -178,6 +194,7 @@ export function SiteHeader() {
                           href={project.href}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={closeMenu}
                           className="items-start justify-between gap-3 leading-snug"
                         >
                           {project.title[locale]}
@@ -196,7 +213,7 @@ export function SiteHeader() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="ml-auto flex items-center gap-2 xl:ml-2">
+        <div className="-mr-2 ml-auto flex items-center gap-1 xl:mr-0 xl:ml-2 xl:gap-2">
           <SocialLinks
             className="hidden xl:flex"
             itemClassName={transparent ? "text-white hover:text-brand" : "text-foreground/60 hover:text-primary"}
@@ -233,10 +250,10 @@ function MobileMenu({ pathname }: { pathname: string }) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
-          <Button variant="ghost" size="icon" className="xl:hidden hover:bg-current/10 hover:text-current" aria-label={t("openMenu")} />
+          <Button variant="ghost" size="icon" className="size-11 xl:hidden hover:bg-current/10 hover:text-current" aria-label={t("openMenu")} />
         }
       >
-        <MenuIcon className="size-5" />
+        <MenuIcon className="size-6" />
       </SheetTrigger>
       <SheetContent
         side="right"
@@ -246,8 +263,8 @@ function MobileMenu({ pathname }: { pathname: string }) {
         {/* Same height as the site header, with the close button where the menu button was. */}
         <SheetHeader className="sticky top-0 z-10 h-(--header-h) shrink-0 flex-row items-center justify-between border-b bg-popover px-4 py-0">
           <SheetTitle className="font-heading text-base">{t("menu")}</SheetTitle>
-          <SheetClose render={<Button variant="ghost" size="icon" aria-label={t("closeMenu")} />}>
-            <XIcon className="size-5" />
+          <SheetClose render={<Button variant="ghost" size="icon" className="size-11" aria-label={t("closeMenu")} />}>
+            <XIcon className="size-6" />
           </SheetClose>
         </SheetHeader>
         <nav aria-label={t("mainNav")} className="flex flex-col gap-4 p-4">

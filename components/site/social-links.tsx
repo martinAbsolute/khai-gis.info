@@ -26,7 +26,7 @@ export function SocialLinks({
             aria-label={item.label}
             title={item.label}
             className={cn(
-              "inline-flex size-9 items-center justify-center rounded-full transition-colors hover:bg-current/10",
+              "inline-flex size-11 items-center justify-center rounded-full xl:size-9 transition-colors hover:bg-current/10",
               itemClassName,
             )}
           >

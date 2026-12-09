@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 /** Shown for URLs that match no route. Bilingual, since the locale is unknown here. */
 export default function GlobalNotFound() {
   return (
-    <html lang="uk" className={fontVariables}>
+    <html lang="uk" className={fontVariables} data-scroll-behavior="smooth">
       <body className="grid min-h-dvh place-items-center bg-ink px-6 text-center text-ink-foreground">
         <main className="flex max-w-lg flex-col items-center gap-6">
           <p className="font-heading text-7xl font-black text-brand">404</p>

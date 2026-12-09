@@ -188,4 +188,69 @@
   .prose-copy ul > li {
     @apply relative pl-5 before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand;
   }
+  /*
+   * Rich text from the admin editor (Tiptap), on post pages and inside the
+   * editor itself, so editors see what visitors will see.
+   */
+  .rich-text {
+    @apply text-base leading-relaxed text-muted-foreground;
+  }
+  .rich-text > * + * {
+    @apply mt-4;
+  }
+  .rich-text :where(h2, h3, h4) {
+    @apply mt-8 font-heading leading-tight font-extrabold text-foreground uppercase;
+  }
+  .rich-text h2 {
+    @apply text-xl;
+  }
+  .rich-text h3 {
+    @apply text-lg;
+  }
+  .rich-text h4 {
+    @apply text-base;
+  }
+  .rich-text :where(strong, b) {
+    @apply font-semibold text-foreground;
+  }
+  .rich-text a {
+    @apply text-brand-red underline-offset-4 hover:underline;
+  }
+  .rich-text ul {
+    @apply list-none space-y-2 pl-0;
+  }
+  .rich-text ul > li {
+    @apply relative pl-5 before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-brand;
+  }
+  .rich-text ol {
+    @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary;
+  }
+  .rich-text li > p {
+    @apply m-0;
+  }
+  .rich-text blockquote {
+    @apply border-l-4 border-brand bg-muted/60 px-5 py-3 text-foreground italic;
+  }
+  .rich-text hr {
+    @apply my-8 border-border;
+  }
+  .rich-text img {
+    @apply h-auto max-w-full;
+  }
+  .rich-text iframe {
+    @apply aspect-video h-auto w-full;
+  }
+  .rich-text table {
+    @apply block w-full overflow-x-auto border-collapse text-sm sm:table;
+  }
+  .rich-text :where(th, td) {
+    @apply border px-3 py-2 text-left align-top;
+  }
+  .rich-text th {
+    @apply bg-muted font-semibold text-foreground;
+  }
+  .rich-text :where(th, td) > p {
+    @apply m-0;
+  }
 }
+

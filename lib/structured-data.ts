@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { bachelor, faqs, master, phd } from "@/lib/content/admissions";
-import { staff } from "@/lib/content/home";
+import { getVisibleStaff } from "@/lib/content-source";
 import { absoluteUrl, ogImageUrl, seoPages, type SeoPage } from "@/lib/seo";
 import { contact, siteUrl, social } from "@/lib/site";
 
@@ -131,13 +131,14 @@ function programs(locale: Locale): Node[] {
   });
 }
 
-function people(locale: Locale): Node[] {
+async function people(locale: Locale): Promise<Node[]> {
+  const staff = await getVisibleStaff(locale);
   return staff.map((person) => ({
     "@type": "Person",
-    name: person.name[locale],
-    jobTitle: person.role[locale],
-    ...(person.degree ? { honorificSuffix: person.degree[locale] } : {}),
-    image: `${siteUrl}${person.photo}`,
+    name: person.name,
+    jobTitle: person.role,
+    ...(person.degree ? { honorificSuffix: person.degree } : {}),
+    ...(person.photo ? { image: person.photo.url.startsWith("/") ? `${siteUrl}${person.photo.url}` : person.photo.url } : {}),
     worksFor: { "@id": ids.organization },
   }));
 }
@@ -157,7 +158,7 @@ export async function pageGraph(locale: Locale, page: SeoPage): Promise<Node> {
 
   if (page === "admissions") extra.mainEntity = faqEntities(locale);
   if (page === "home") {
-    nodes.push(...programs(locale), ...people(locale));
+    nodes.push(...programs(locale), ...(await people(locale)));
   }
 
   const graph = [

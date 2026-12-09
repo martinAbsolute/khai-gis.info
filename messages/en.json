@@ -142,19 +142,32 @@
       "international": "International relations",
       "articles": "Articles",
       "studentLife": "Student life"
-    }
+    },
+    "pages": "News pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "page": "Page {n}",
+    "backToNews": "All news",
+    "photos": "Photos",
+    "files": "Files",
+    "share": "Share"
   },
   "Gallery": {
     "title": "Gallery",
     "description": "Photo albums from events, celebrations and studies at KhAI Department 407.",
     "emptyTitle": "Albums are on their way",
-    "emptyText": "Photos from department events will be here soon."
+    "emptyText": "Photos from department events will be here soon.",
+    "photoCount": "{count, plural, one {# photo} other {# photos}}",
+    "other": "Other albums",
+    "backToGallery": "All albums"
   },
   "Museum": {
     "title": "Museum",
     "description": "Exhibits of the KhAI Department 407 museum: a history of geodetic and cartographic instruments.",
     "emptyTitle": "The exhibition is being prepared",
-    "emptyText": "Museum exhibits will be here soon."
+    "emptyText": "Museum exhibits will be here soon.",
+    "exhibitCount": "{count, plural, one {# exhibit} other {# exhibits}}",
+    "backToMuseum": "All collections"
   },
   "Admissions": {
     "title": "Admissions",

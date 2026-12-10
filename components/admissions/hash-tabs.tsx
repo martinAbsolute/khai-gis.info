@@ -115,6 +115,10 @@ export function HashTabs({
             className={cn(
               "h-auto! w-full [scrollbar-width:none] flex-row justify-start gap-0 overflow-x-auto rounded-none bg-transparent p-0 px-2 sm:px-4 [&::-webkit-scrollbar]:hidden",
               "lg:flex-col lg:overflow-visible lg:border lg:border-t-0 lg:px-0",
+              // The server can't know the viewport and renders the vertical (desktop) orientation.
+              // Lay out by breakpoint instead, so phones don't get a column that snaps to a row
+              // after hydration and shoves the page.
+              "group-data-vertical/tabs:flex-row lg:group-data-vertical/tabs:flex-col",
             )}
           >
             {tabs.map(({ value: v, label: l, icon }) => (
@@ -127,6 +131,8 @@ export function HashTabs({
                   "before:absolute before:inset-x-3 before:bottom-0 before:h-[3px] before:origin-center before:scale-x-0 before:bg-brand before:transition-transform data-active:before:scale-x-100",
                   "lg:h-auto lg:w-full lg:justify-start lg:gap-4 lg:px-5 lg:py-3 lg:text-left lg:whitespace-normal lg:not-last:border-b lg:data-active:bg-secondary lg:[&_img]:size-11",
                   "lg:before:inset-x-auto lg:before:inset-y-0 lg:before:left-0 lg:before:h-auto lg:before:w-[3px] lg:before:scale-x-100 lg:before:scale-y-0 lg:data-active:before:scale-y-100",
+                  // Same as the list: sized by breakpoint, not by orientation.
+                  "group-data-vertical/tabs:w-auto group-data-vertical/tabs:justify-center lg:group-data-vertical/tabs:w-full lg:group-data-vertical/tabs:justify-start",
                 )}
               >
                 {icon}

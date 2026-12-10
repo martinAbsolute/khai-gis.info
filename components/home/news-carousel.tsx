@@ -48,27 +48,31 @@ export function NewsCarousel({ children, label }: { children: ReactNode; label: 
         ))}
       </CarouselContent>
 
-      {snapCount > 1 ? (
-        <div className="mt-4 flex justify-center gap-2">
-          {Array.from({ length: snapCount }, (_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => api?.scrollTo(i)}
-              aria-label={`${i + 1} / ${snapCount}`}
-              aria-current={i === current ? "true" : undefined}
-              className="group flex h-5 items-center outline-none"
-            >
-              <span
-                className={cn(
-                  "block h-1 w-6 transition-colors duration-300 group-focus-visible:ring-2 group-focus-visible:ring-white",
-                  i === current ? "bg-brand" : "bg-white/35 group-hover:bg-white/60",
-                )}
-              />
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {/*
+        The dots are only known once Embla has measured the slides, after hydration. Their row
+        is always there, so it doesn't push the centred hero content (the title above all) up on load.
+      */}
+      <div className="mt-4 flex h-5 justify-center gap-2">
+        {snapCount > 1
+          ? Array.from({ length: snapCount }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => api?.scrollTo(i)}
+                aria-label={`${i + 1} / ${snapCount}`}
+                aria-current={i === current ? "true" : undefined}
+                className="group flex h-5 items-center outline-none"
+              >
+                <span
+                  className={cn(
+                    "block h-1 w-6 transition-colors duration-300 group-focus-visible:ring-2 group-focus-visible:ring-white",
+                    i === current ? "bg-brand" : "bg-white/35 group-hover:bg-white/60",
+                  )}
+                />
+              </button>
+            ))
+          : null}
+      </div>
     </Carousel>
   );
 }

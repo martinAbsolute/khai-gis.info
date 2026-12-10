@@ -267,6 +267,12 @@
     "date": "{date}",
     "back": "Back to home"
   },
+  "Error": {
+    "title": "This page didn't load",
+    "text": "The connection seems to have dropped. Please try again in a moment.",
+    "retry": "Try again",
+    "home": "Home page"
+  },
   "NotFound": {
     "title": "Page not found",
     "text": "It may have moved, or the address may contain a typo.",

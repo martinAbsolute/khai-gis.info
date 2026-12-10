@@ -370,9 +370,7 @@ function AlbumForm({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Видалити «{form.titleUk}»?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Альбом зникне із сайту. Цю дію не можна скасувати.
-            </AlertDialogDescription>
+            <AlertDialogDescription>Альбом зникне із сайту. Цю дію не можна скасувати.</AlertDialogDescription>
           </AlertDialogHeader>
           {items.length > 0 ? (
             <Alert variant="destructive">

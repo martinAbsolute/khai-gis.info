@@ -74,7 +74,9 @@ export async function Hero() {
           >
             {[0, 1].map((copy) => (
               <span key={copy} className="flex h-11 shrink-0 items-center gap-4 pr-6 leading-none whitespace-nowrap">
-                <span>{t.rich("ribbon", { b: (chunks) => <span className="font-semibold text-brand">{chunks}</span> })}</span>
+                <span>
+                  {t.rich("ribbon", { b: (chunks) => <span className="font-semibold text-brand">{chunks}</span> })}
+                </span>
                 <span className="inline-flex items-center gap-1.5 border border-white/30 px-2.5 py-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white uppercase transition-colors group-hover:border-brand group-hover:bg-brand">
                   {t("admissionsCta")}
                   <ArrowRightIcon className="size-3.5" />

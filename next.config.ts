@@ -21,6 +21,18 @@ const formerPages: Array<[from: string, to: string]> = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  cacheLife: {
+    /**
+     * Published content from Convex (lib/content-source.ts). Tags refresh it on every change;
+     * this re-checks hourly in the background as a backstop, and keeps serving the last good
+     * copy for up to 30 days while a refresh fails (Convex down, say) rather than erroring.
+     */
+    content: {
+      stale: 5 * 60,
+      revalidate: 60 * 60,
+      expire: 30 * 24 * 60 * 60,
+    },
+  },
   partialPrefetching: true,
   trailingSlash: false,
   images: {

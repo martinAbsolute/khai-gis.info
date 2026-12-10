@@ -10,8 +10,10 @@
 
 import type * as albums from "../albums.js";
 import type * as auth from "../auth.js";
+import type * as cli from "../cli.js";
 import type * as dashboard from "../dashboard.js";
 import type * as lib_access from "../lib/access.js";
+import type * as lib_accounts from "../lib/accounts.js";
 import type * as lib_preview from "../lib/preview.js";
 import type * as lib_publishing from "../lib/publishing.js";
 import type * as lib_slug from "../lib/slug.js";
@@ -31,8 +33,10 @@ import type {
 declare const fullApi: ApiFromModules<{
   albums: typeof albums;
   auth: typeof auth;
+  cli: typeof cli;
   dashboard: typeof dashboard;
   "lib/access": typeof lib_access;
+  "lib/accounts": typeof lib_accounts;
   "lib/preview": typeof lib_preview;
   "lib/publishing": typeof lib_publishing;
   "lib/slug": typeof lib_slug;

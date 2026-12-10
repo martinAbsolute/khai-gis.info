@@ -23,12 +23,14 @@ prerenders pages from Convex queries.
 
 News, galleries, museum and staff are edited at `/admin` and stored in Convex.
 Photos and files go to Vercel Blob. Every signed-in user is an editor, and
-admins can also manage editors. Admins are created only from the CLI:
+admins can also manage editors. Admins are managed only by hand, with the
+internal mutations in `convex/cli.ts` (`createAdmin`, `deleteAdmin`, `setRole`,
+`setPassword`), which nothing in the app calls:
 
 ```bash
-npx convex run users:createAdmin '{"username":"…","password":"…"}'                                 # development
-npx convex run --prod users:createAdmin '{"username":"…","password":"…"}'                          # production
-npx convex run --deployment preview/<branch> users:createAdmin '{"username":"…","password":"…"}'   # a preview
+npx convex run cli:createAdmin '{"username":"…","password":"…"}'                                 # development
+npx convex run --prod cli:createAdmin '{"username":"…","password":"…"}'                          # production
+npx convex run --deployment preview/<branch> cli:createAdmin '{"username":"…","password":"…"}'   # a preview
 ```
 
 Environment variables are listed in `.env.example`. `REVALIDATE_SECRET` is set

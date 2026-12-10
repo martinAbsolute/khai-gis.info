@@ -1,22 +1,16 @@
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { DEFAULT_MIN_PASSWORD_LENGTH } from "@convex-dev/auth/methods/username-password";
 import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { internalMutation, mutation, query, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 import { requireAdmin } from "./lib/access";
+import { deleteAccount, insertAccount, revokeAllSessions, setPasswordOrThrow, usernameOf } from "./lib/accounts";
 
 /*
  * Accounts. Every account is an editor; admins also manage accounts.
  *
- * - Admins are created and promoted only from the CLI:
- *     npx convex run users:createAdmin '{"username":"…","password":"…","notes":"…"}'
- *     npx convex run users:setRole '{"username":"…","role":"admin"}'
- * - In /admin, admins create, annotate, reset and remove *editors*.
- *
- * Passwords are set with the password component's `_internal_dangerous_setPassword`,
- * which replaces a user's password without proof. It is called only from
- * here: by an admin for an editor, or from the CLI.
+ * - In /admin, admins create, annotate, reset and remove *editors* (below).
+ * - Admins are created, deleted and promoted only by hand: see cli.ts.
  */
 
 const role = v.union(v.literal("admin"), v.literal("editor"));
@@ -58,50 +52,6 @@ export const onSignIn = internalMutation({
 });
 
 // ---------------------------------------------------------------- helpers
-
-async function usernameOf(ctx: QueryCtx | MutationCtx, userId: Id<"users">) {
-  return await ctx.runQuery(components.authUsername.public.getUsername, { userId });
-}
-
-async function findUserId(ctx: MutationCtx, username: string): Promise<Id<"users"> | null> {
-  const id = await ctx.runQuery(components.authUsername.public.getUserIdByUsername, { username });
-  return id as Id<"users"> | null;
-}
-
-/** Inserts a user with a username and password, or throws a ConvexError with the reason. */
-async function insertAccount(
-  ctx: MutationCtx,
-  args: { username: string; password: string; notes?: string; role: "admin" | "editor"; createdBy?: Id<"users"> },
-): Promise<Id<"users">> {
-  const notes = args.notes?.trim() || undefined;
-  const userId = await ctx.db.insert("users", { role: args.role, notes, createdBy: args.createdBy });
-  const named = await ctx.runMutation(components.authUsername.public.setUsername, {
-    userId,
-    username: args.username,
-  });
-  // Throwing rolls back the whole mutation, including the insert above.
-  if (!named.success) throw new ConvexError({ code: "USERNAME" as const, ...named.userError });
-  await setPasswordOrThrow(ctx, userId, args.password);
-  return userId;
-}
-
-async function setPasswordOrThrow(ctx: MutationCtx, userId: Id<"users">, password: string) {
-  const result = await ctx.runMutation(components.authPassword.public._internal_dangerous_setPassword, {
-    userId,
-    password,
-    minimumLength: DEFAULT_MIN_PASSWORD_LENGTH,
-  });
-  if (!result.success) throw new ConvexError({ code: "PASSWORD" as const, ...result.userError });
-}
-
-async function revokeAllSessions(ctx: MutationCtx, userId: Id<"users">) {
-  const sessions = await ctx.runQuery(components.auth.public.listSessions, { userId });
-  if (sessions.length > 0) {
-    await ctx.runMutation(components.auth.public.revokeSessions, {
-      sessionIds: sessions.map((s) => s.sessionId),
-    });
-  }
-}
 
 /** The editor an admin acts on: must exist, must not be an admin, must not be the caller. */
 async function editorTarget(ctx: MutationCtx, adminId: Id<"users">, userId: Id<"users">) {
@@ -218,47 +168,7 @@ export const remove = mutation({
   handler: async (ctx, args) => {
     const admin = await requireAdmin(ctx);
     const target = await editorTarget(ctx, admin._id, args.userId);
-    await revokeAllSessions(ctx, target._id);
-    await ctx.runMutation(components.authUsername.public.deleteUsername, { userId: target._id });
-    // A random password makes the orphaned hash useless even if the id were reused.
-    await setPasswordOrThrow(ctx, target._id, crypto.randomUUID() + crypto.randomUUID());
-    await ctx.db.delete("users", target._id);
-    return null;
-  },
-});
-
-// ---------------------------------------------------------------- CLI only
-
-/** `npx convex run users:createAdmin '{"username":"…","password":"…","notes":"…"}'` */
-export const createAdmin = internalMutation({
-  args: { username: v.string(), password: v.string(), notes: v.optional(v.string()) },
-  returns: v.id("users"),
-  handler: async (ctx, args) => {
-    return await insertAccount(ctx, { ...args, role: "admin" });
-  },
-});
-
-/** `npx convex run users:setRole '{"username":"…","role":"admin"}'` */
-export const setRole = internalMutation({
-  args: { username: v.string(), role },
-  returns: v.null(),
-  handler: async (ctx, args) => {
-    const userId = await findUserId(ctx, args.username);
-    if (userId === null) throw new ConvexError({ code: "NOT_FOUND" as const });
-    await ctx.db.patch("users", userId, { role: args.role });
-    return null;
-  },
-});
-
-/** `npx convex run users:setPassword '{"username":"…","password":"…"}'` (any account, signs it out) */
-export const setPassword = internalMutation({
-  args: { username: v.string(), password: v.string() },
-  returns: v.null(),
-  handler: async (ctx, args) => {
-    const userId = await findUserId(ctx, args.username);
-    if (userId === null) throw new ConvexError({ code: "NOT_FOUND" as const });
-    await setPasswordOrThrow(ctx, userId, args.password);
-    await revokeAllSessions(ctx, userId);
+    await deleteAccount(ctx, target._id);
     return null;
   },
 });

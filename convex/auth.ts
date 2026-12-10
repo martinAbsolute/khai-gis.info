@@ -9,7 +9,7 @@ export const { signOut, refreshSession, isAuthenticated } = auth;
  * Username + password. There is no public sign-up: `signUpWithUsernamePassword`
  * is deliberately not exported (so it is not a registered function and the
  * Next.js sign-in proxy refuses it). Accounts are created by admins in /admin
- * (users.createEditor) or from the CLI (users.createAdmin).
+ * (users.createEditor) or by hand (cli.createAdmin).
  */
 export const { signInWithUsernamePassword, changePassword } = setupUsernamePassword(auth, {
   component: components.authPassword,

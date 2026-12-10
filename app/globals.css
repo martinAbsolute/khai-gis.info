@@ -268,3 +268,9 @@
     @apply m-0;
   }
 }
+
+/* Square checkboxes. The vendored checkbox hard-codes rounded-[4px] rather than
+   reading --radius; an unlayered rule outranks that utility. */
+[data-slot="checkbox"] {
+  border-radius: 0;
+}

@@ -74,7 +74,7 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
           />
         </InputGroup>
         <NativeSelect
-          className="h-10 sm:w-44"
+          className="w-full sm:w-44 [&_select]:h-10"
           value={status}
           onChange={(e) => setStatus(e.target.value as typeof status)}
           aria-label="Статус"
@@ -86,7 +86,7 @@ export function AlbumList({ kind }: { kind: AlbumKind }) {
         </NativeSelect>
         {kind === "gallery" ? (
           <NativeSelect
-            className="h-10 sm:w-52"
+            className="w-full sm:w-52 [&_select]:h-10"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label="Категорія"

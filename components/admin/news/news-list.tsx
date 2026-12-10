@@ -47,7 +47,7 @@ export function NewsList() {
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
-          <TabsList className="h-10 w-full overflow-x-auto md:w-fit">
+          <TabsList className="h-10 w-full overflow-x-auto overflow-y-hidden group-data-horizontal/tabs:h-10 md:w-fit">
             <FilterTab value="all" label="Усі" count={total} />
             <FilterTab value="published" label="Опубліковані" count={counts?.published} />
             <FilterTab value="scheduled" label="Заплановані" count={counts?.scheduled} />

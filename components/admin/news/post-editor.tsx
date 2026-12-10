@@ -342,7 +342,7 @@ function PostForm({ post }: { post: Doc<"posts"> | null }) {
                   <FieldLabel htmlFor="post-category">Рубрика</FieldLabel>
                   <NativeSelect
                     id="post-category"
-                    className="h-10 w-full"
+                    className="w-full [&_select]:h-10"
                     value={form.category}
                     onChange={(e) => set("category", e.target.value as NewsCategory)}
                   >

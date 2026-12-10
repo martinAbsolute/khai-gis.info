@@ -63,29 +63,31 @@ export async function Hero() {
         */}
         <Link
           href="/admissions"
-          className="group relative block w-full max-w-4xl overflow-hidden bg-black/35 [mask-image:linear-gradient(90deg,transparent,black_4%,black_96%,transparent)] py-2 text-base font-bold text-brand backdrop-blur-[2px] transition-colors hover:bg-black/50 sm:text-lg 2xl:max-w-5xl"
+          className="group relative block w-full max-w-4xl overflow-hidden bg-black/40 [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)] text-[0.9375rem] font-normal text-white/85 backdrop-blur-[2px] transition-colors hover:bg-black/55 sm:text-base 2xl:max-w-5xl"
         >
           <span className="sr-only">
-            {t("ribbon")}. {t("admissionsCta")}
+            {t.rich("ribbon", { b: (chunks) => chunks })}. {t("admissionsCta")}
           </span>
           <span
             aria-hidden="true"
             className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-visible:[animation-play-state:paused]"
           >
             {[0, 1].map((copy) => (
-              <span key={copy} className="flex shrink-0 items-center gap-3 pr-16 whitespace-nowrap">
-                {t("ribbon")}
-                <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-white uppercase">
+              <span key={copy} className="flex h-11 shrink-0 items-center gap-4 pr-6 leading-none whitespace-nowrap">
+                <span>{t.rich("ribbon", { b: (chunks) => <span className="font-semibold text-brand">{chunks}</span> })}</span>
+                <span className="inline-flex items-center gap-1.5 border border-white/30 px-2.5 py-1.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-white uppercase transition-colors group-hover:border-brand group-hover:bg-brand">
                   {t("admissionsCta")}
-                  <ArrowRightIcon className="size-4" />
+                  <ArrowRightIcon className="size-3.5" />
                 </span>
+                <span className="size-1.5 shrink-0 bg-brand" />
               </span>
             ))}
           </span>
         </Link>
 
         {posts.length > 0 ? (
-          <div className="w-full max-w-5xl 2xl:max-w-6xl">
+          // Wider (so taller) where the screen has height to spare, still fitting the first screen at 1280x720.
+          <div className="w-full max-w-5xl lg:max-w-[clamp(64rem,calc(100svh*1.42),80rem)]">
             <NewsCarousel label={t("latestNews")}>
               {posts.map((post) => (
                 <NewsCard key={post.slug} post={post} variant="hero" />

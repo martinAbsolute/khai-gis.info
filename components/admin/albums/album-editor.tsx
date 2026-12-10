@@ -15,6 +15,7 @@ import {
   SaveIcon,
   StarIcon,
   Trash2Icon,
+  TriangleAlertIcon,
   XIcon,
 } from "lucide-react";
 import { api } from "@/convex/_generated/api";
@@ -45,6 +46,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -222,7 +224,7 @@ function AlbumForm({
               <DropdownMenuContent align="end">
                 <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
                   <Trash2Icon />
-                  Видалити разом з усіма фото
+                  Видалити
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -324,7 +326,7 @@ function AlbumForm({
                   <FieldLabel htmlFor="album-category">Категорія</FieldLabel>
                   <NativeSelect
                     id="album-category"
-                    className="h-10 w-full"
+                    className="w-full [&_select]:h-10"
                     value={form.categoryId}
                     onChange={(e) => set("categoryId", e.target.value)}
                   >
@@ -369,9 +371,19 @@ function AlbumForm({
           <AlertDialogHeader>
             <AlertDialogTitle>Видалити «{form.titleUk}»?</AlertDialogTitle>
             <AlertDialogDescription>
-              Альбом і {countLabel(kind, items.length)} зникнуть із сайту. Цю дію не можна скасувати.
+              Альбом зникне із сайту. Цю дію не можна скасувати.
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {items.length > 0 ? (
+            <Alert variant="destructive">
+              <TriangleAlertIcon />
+              <AlertTitle>{kind === "gallery" ? "Фото" : "Експонати"} теж буде видалено</AlertTitle>
+              <AlertDescription>
+                Разом з альбомом назавжди зникне {countLabel(kind, items.length)}. Якщо вони ще потрібні, спершу
+                збережіть їх.
+              </AlertDescription>
+            </Alert>
+          ) : null}
           <AlertDialogFooter>
             <AlertDialogCancel className="h-10">Скасувати</AlertDialogCancel>
             <AlertDialogAction variant="destructive" className="h-10" onClick={onDelete}>

@@ -88,7 +88,7 @@ export function UsersScreen() {
   return (
     <AdminPage
       title="Користувачі"
-      description="Усі, хто може входити в редакторську. Редактори керують вмістом сайту; адміністратори також додають і видаляють редакторів. Адміністраторів призначають лише з консолі Convex."
+      description="Усі, хто може входити в редакторську та керувати вмістом сайту."
       actions={
         <Button className="h-10 px-4" onClick={() => setDialog({ kind: "create" })}>
           <PlusIcon />

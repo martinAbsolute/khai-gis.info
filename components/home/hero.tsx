@@ -22,7 +22,7 @@ export async function Hero() {
     { value: "62", label: t("stats.disciplines"), href: "#about" },
     { value: "21", label: t("stats.years"), href: "#about" },
     { value: t("stats.firstPlaces"), label: t("stats.firstPlacesLabel"), href: "#partners" },
-    { value: "600+", label: t("stats.graduates"), href: "#programs" },
+    { value: "1000+", label: t("stats.graduates"), href: "#programs" },
   ];
 
   return (

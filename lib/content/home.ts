@@ -102,8 +102,8 @@ export const studyTopics: Localized[] = [
 
 export const history: Localized[] = [
   {
-    uk: "Кафедру заснував видатний діяч і новатор у сфері геоінформаційних технологій, професор, доктор технічних наук, лауреат Державної премії України Григорій Якович Красовський, який ішов до цієї мети 18 років з моменту відкриття спеціальності у 2004 році.",
-    en: "The department was founded by Grigory Krasovskii, an outstanding innovator in geoinformation technology, Professor, Doctor of Technical Sciences and Laureate of the State Prize of Ukraine, who worked towards this goal for 18 years after the specialty opened in 2004.",
+    uk: "Кафедру заснував видатний діяч і новатор у сфері геоінформаційних технологій, професор, доктор технічних наук, лауреат Державної премії України Григорій Якович Красовський (6 серпня 1946 — 18 вересня 2018), який ішов до цієї мети 18 років з моменту відкриття спеціальності у 2004 році.",
+    en: "The department was founded by Grigory Krasovskii (6 August 1946 – 18 September 2018), an outstanding innovator in geoinformation technology, Professor, Doctor of Technical Sciences and Laureate of the State Prize of Ukraine, who worked towards this goal for 18 years after the specialty opened in 2004.",
   },
   {
     uk: "Перший набір студентів за напрямом «Геодезія, картографія та землеустрій» відбувся у 2004 році. Тоді спеціальність базувалася на кафедрі виробництва радіоелектронних систем літальних апаратів факультету № 5 «Радіотехнічних систем літальних апаратів».",

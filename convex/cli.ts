@@ -1,6 +1,7 @@
 import { ConvexError, v } from "convex/values";
 import { internalMutation } from "./_generated/server";
 import { deleteAccount, findUserId, insertAccount, revokeAllSessions, setPasswordOrThrow } from "./lib/accounts";
+import { revalidate } from "./lib/publishing";
 
 /*
  * RUN BY HAND ONLY. Nothing in the app calls these: they are internal, so the
@@ -12,6 +13,7 @@ import { deleteAccount, findUserId, insertAccount, revokeAllSessions, setPasswor
  *   npx convex run cli:deleteAdmin '{"username":"…"}'
  *   npx convex run cli:setRole '{"username":"…","role":"admin"}'
  *   npx convex run cli:setPassword '{"username":"…","password":"…"}'
+ *   npx convex run cli:setStaffVisible '{"nameUk":"…","visible":false}'
  *
  * Editors are managed by admins in /admin (users.ts).
  */
@@ -63,6 +65,20 @@ export const setPassword = internalMutation({
     if (userId === null) throw new ConvexError({ code: "NOT_FOUND" as const });
     await setPasswordOrThrow(ctx, userId, args.password);
     await revokeAllSessions(ctx, userId);
+    return null;
+  },
+});
+
+/** Show or hide a person in the home page staff carousel, by exact Ukrainian name. */
+export const setStaffVisible = internalMutation({
+  args: { nameUk: v.string(), visible: v.boolean() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const staff = await ctx.db.query("staff").withIndex("by_order").take(200);
+    const matches = staff.filter((member) => member.name.uk === args.nameUk);
+    if (matches.length !== 1) throw new ConvexError({ code: "NOT_FOUND" as const });
+    await ctx.db.patch("staff", matches[0]._id, { visible: args.visible, updatedAt: Date.now() });
+    await revalidate(ctx, "staff");
     return null;
   },
 });

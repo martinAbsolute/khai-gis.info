@@ -181,9 +181,47 @@ export async function AboutSection() {
 
   const panels = [
     {
+      value: "history",
+      label: t("tabHistory"),
+      image: { src: "/images/home/about-history.png", height: 556, alt: t("imageAlt2") },
+      content: (
+        <div className="prose-copy">
+          {/* The founder's portrait, next to the paragraph about him. */}
+          <Image
+            src="/images/staff/krasovski.jpg"
+            alt={t("founderAlt")}
+            width={250}
+            height={320}
+            sizes="10rem"
+            className="float-left mr-5 mb-2 h-auto w-28 border sm:w-40"
+          />
+          {history.map((paragraph, index) => (
+            <p key={index}>{paragraph[locale]}</p>
+          ))}
+        </div>
+      ),
+    },
+    {
+      value: "study",
+      label: t("tabStudy"),
+      image: { src: "/images/home/about-2.png", height: 685, alt: t("imageAlt3") },
+      content: (
+        <ul className="grid gap-x-6 gap-y-2 text-muted-foreground sm:grid-cols-2">
+          {studyTopics.map((topic) => (
+            <li
+              key={topic.uk}
+              className="relative pl-4 text-sm leading-relaxed before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:bg-brand"
+            >
+              {topic[locale]}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
       value: "department",
       label: t("tabDepartment"),
-      image: { src: "/images/home/about-1.png", alt: t("imageAlt1") },
+      image: { src: "/images/home/about-1.png", height: 685, alt: t("imageAlt1") },
       content: (
         <div className="prose-copy">
           <p>{t("p1")}</p>
@@ -196,35 +234,6 @@ export async function AboutSection() {
           </p>
           <p>{t.rich("p4", { viu: external("https://www.viu.ca/") })}</p>
         </div>
-      ),
-    },
-    {
-      value: "history",
-      label: t("tabHistory"),
-      image: { src: "/images/home/about-3.png", alt: t("imageAlt2") },
-      content: (
-        <div className="prose-copy">
-          {history.map((paragraph, index) => (
-            <p key={index}>{paragraph[locale]}</p>
-          ))}
-        </div>
-      ),
-    },
-    {
-      value: "study",
-      label: t("tabStudy"),
-      image: { src: "/images/home/about-2.png", alt: t("imageAlt3") },
-      content: (
-        <ul className="grid gap-x-6 gap-y-2 text-muted-foreground sm:grid-cols-2">
-          {studyTopics.map((topic) => (
-            <li
-              key={topic.uk}
-              className="relative pl-4 text-sm leading-relaxed before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:bg-brand"
-            >
-              {topic[locale]}
-            </li>
-          ))}
-        </ul>
       ),
     },
   ];
@@ -253,7 +262,7 @@ export async function AboutSection() {
                   src={panel.image.src}
                   alt={panel.image.alt}
                   width={432}
-                  height={685}
+                  height={panel.image.height}
                   sizes="(min-width: 640px) 26rem, 85vw"
                   className="relative h-auto w-full"
                 />
